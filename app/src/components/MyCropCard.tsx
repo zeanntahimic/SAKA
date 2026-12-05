@@ -56,8 +56,9 @@ export function MyCropCard({ entry, today, busy, onEditDate, onRemove, onHarvest
           </AppText>
           {/* Hidden crops stay in My Crops (CLAUDE.md "Hidden crops"). */}
           {hidden ? <Tag label={t('crop.notAvailable')} tone="beige" /> : null}
+          {/* Under the name, not beside it: some stage words are long in Cebuano. */}
+          <Tag label={t(`myCrops.stage.${stage}`)} tone={stageTone[stage]} />
         </View>
-        <Tag label={t(`myCrops.stage.${stage}`)} tone={stageTone[stage]} />
       </View>
 
       <ProgressBar percent={percent} color={stage === 'growing' ? colors.primary : colors.warning} />

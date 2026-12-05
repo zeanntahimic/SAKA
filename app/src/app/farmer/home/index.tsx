@@ -157,13 +157,14 @@ export default function FarmerHomeScreen() {
               onPress={() => router.push({ pathname: '/farmer/crops/[id]', params: { id: String(crop.crop_id) } })}
               style={styles.seasonRow}>
               <Letter name={name} />
-              <View style={{ flex: 1, gap: 2 }}>
+              {/* The advice tag sits under the name: in Cebuano it is too long to fit beside it. */}
+              <View style={{ flex: 1, gap: spacing.xs }}>
                 <AppText style={{ fontWeight: '700' }}>{name}</AppText>
                 <AppText variant="small" muted>
                   {t('home.seasonStartsNow')}
                 </AppText>
+                {advice ? <Tag label={t(advice.key)} tone={advice.tone} /> : null}
               </View>
-              {advice ? <Tag label={t(advice.key)} tone={advice.tone} /> : null}
             </Pressable>
           );
         })
@@ -184,7 +185,7 @@ function Letter({ name }: { name: string }) {
 function SectionTitle({ title, action, onAction }: { title: string; action: string; onAction: () => void }) {
   return (
     <View style={styles.sectionTitle}>
-      <AppText variant="heading" accessibilityRole="header">
+      <AppText variant="heading" accessibilityRole="header" style={{ flexShrink: 1 }}>
         {title}
       </AppText>
       <Pressable accessibilityRole="button" onPress={onAction} style={styles.sectionAction}>
@@ -198,7 +199,7 @@ const styles = StyleSheet.create({
   alert: { padding: spacing.md, gap: spacing.xs, borderRadius: radii.card, borderWidth: 1 },
   storm: { backgroundColor: colors.dangerSoft, borderColor: colors.error },
   caution: { backgroundColor: colors.warningSoft, borderColor: colors.warning },
-  sectionTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  sectionTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   alertsButton: {
     minHeight: minTouchSize,
     justifyContent: 'center',

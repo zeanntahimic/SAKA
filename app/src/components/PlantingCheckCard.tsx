@@ -53,7 +53,7 @@ export function PlantingCheckCard({ crop }: { crop: Crop }) {
 
   return (
     <Card style={{ gap: spacing.sm }}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm }}>
         <AppText variant="heading">{t('weather.plantingCheck')}</AppText>
         {check?.available ? <Tag label={t(weatherResultKey[check.result])} tone={resultTone[check.result]} /> : null}
       </View>

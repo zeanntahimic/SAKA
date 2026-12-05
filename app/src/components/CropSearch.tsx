@@ -29,6 +29,7 @@ import { SavedCropsList } from './SavedCropsList';
 import { SegmentedControl } from './SegmentedControl';
 import { TextField } from './TextField';
 import { colors, minTouchSize, radius, spacing } from './theme';
+import { cropTypeKey, harvestTimeKey } from '@/i18n/keys';
 
 /** Wait this long after the last key press before counting a search that found nothing. */
 const NO_RESULT_DELAY_MS = 1500;
@@ -131,20 +132,20 @@ export function CropSearch({ onOpenCrop }: { onOpenCrop: (cropId: number) => voi
           onChange={(value) => setFilter('season', value)}
         />
         <FilterDropdown
-          title={t('crops.cropType')}
-          options={CROP_TYPES.map((value) => ({ value, label: t(`crops.type.${value}`) }))}
+          title={t('search.type')}
+          options={CROP_TYPES.map((value) => ({ value, label: t(cropTypeKey[value]) }))}
           selected={filters.cropType}
           onChange={(value) => setFilter('cropType', value)}
         />
         <FilterDropdown
-          title={t('crops.harvestTime')}
-          options={HARVEST_TIMES.map((value) => ({ value, label: t(`crops.harvest.${value}`) }))}
+          title={t('search.harvestTime')}
+          options={HARVEST_TIMES.map((value) => ({ value, label: t(harvestTimeKey[value]) }))}
           selected={filters.harvestTime}
           onChange={(value) => setFilter('harvestTime', value)}
         />
       </FilterRow>
       {hasFilters ? (
-        <BigButton variant="link" label={t('crops.clearAll')} onPress={() => setFilters(NO_FILTERS)} />
+        <BigButton variant="link" label={t('common.clearAll')} onPress={() => setFilters(NO_FILTERS)} />
       ) : null}
 
       {library.offline && library.lastUpdated ? (
@@ -156,11 +157,11 @@ export function CropSearch({ onOpenCrop }: { onOpenCrop: (cropId: number) => voi
       ) : library.offline && !library.lastUpdated ? (
         <>
           <OfflineBanner text={t('crops.offlineNeverLoaded')} />
-          <BigButton variant="secondary" label={t('crops.tryAgain')} onPress={library.refresh} />
+          <BigButton variant="secondary" label={t('common.tryAgain')} onPress={library.refresh} />
         </>
       ) : results.length === 0 ? (
         <AppText variant="heading" accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>
-          {t('crops.nothingFound')}
+          {t('search.nothingFound')}
         </AppText>
       ) : (
         <>

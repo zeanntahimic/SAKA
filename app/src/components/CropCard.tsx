@@ -9,14 +9,15 @@ import { useSettings } from '@/state/settings';
 import { AppText } from './AppText';
 import { Tag } from './Tag';
 import { cardShadow, colors, minTouchSize, radii, radius, spacing } from './theme';
+import { cropTypeKey } from '@/i18n/keys';
 
 export function CropCard({ crop, onPress }: { crop: Crop; onPress: () => void }) {
   const { t } = useTranslation();
   const { language } = useSettings();
   const name = cropName(crop, language);
-  const subtitle = [...otherNames(crop, language), t(`crops.type.${crop.crop_type}`)].join(' · ');
+  const subtitle = [...otherNames(crop, language), t(cropTypeKey[crop.crop_type])].join(' · ');
   const season = t(`crops.bestSeasonValue.${crop.best_season}`);
-  const days = t('crops.days', { count: crop.days_to_harvest });
+  const days = t('common.days', { count: crop.days_to_harvest });
 
   return (
     <Pressable

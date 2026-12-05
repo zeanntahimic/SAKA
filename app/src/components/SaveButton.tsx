@@ -29,7 +29,7 @@ export function SaveButton({ cropId }: { cropId: number }) {
   const isSaved = saved.isSaved(cropId);
 
   function tell(result: SaveResult) {
-    if (result === 'offline') Alert.alert(t('saved.needsInternet'));
+    if (result === 'offline') Alert.alert(t('common.needsInternet'));
     if (result === 'failed') Alert.alert(t('saved.failed'));
   }
 
@@ -47,7 +47,7 @@ export function SaveButton({ cropId }: { cropId: number }) {
     if (keepOffline !== null) await run(() => saved.save(cropId, keepOffline));
   }
 
-  const label = isSaved ? t('saved.saved') : t('saved.save');
+  const label = isSaved ? t('crop.saved') : t('crop.save');
   return (
     <>
       <Pressable

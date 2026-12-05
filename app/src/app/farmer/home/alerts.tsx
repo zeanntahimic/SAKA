@@ -76,7 +76,7 @@ export default function AlertsScreen() {
   const groups: { label: string; items: Notification[] }[] = [];
   for (const item of shown) {
     const day = toIsoDate(new Date(item.send_time));
-    const label = day === today ? t('alerts.today') : day === yesterday ? t('alerts.yesterday') : t('alerts.earlier');
+    const label = day === today ? t('common.today') : day === yesterday ? t('alerts.yesterday') : t('alerts.earlier');
     const last = groups[groups.length - 1];
     if (last?.label === label) last.items.push(item);
     else groups.push({ label, items: [item] });
@@ -92,7 +92,7 @@ export default function AlertsScreen() {
         onChange={setFilter}
       />
 
-      {offline ? <OfflineBanner text={t('saved.needsInternet')} /> : null}
+      {offline ? <OfflineBanner text={t('common.needsInternet')} /> : null}
 
       {items === null && !offline ? (
         <AppText muted>{t('crops.loading')}</AppText>

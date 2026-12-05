@@ -24,7 +24,7 @@ export default function PlantCropScreen() {
     return (
       <Screen>
         <BackHeader title={t('myCrops.plantingDate')} />
-        <AppText muted>{t('crops.notFound')}</AppText>
+        <AppText muted>{t('crop.notAvailableNow')}</AppText>
       </Screen>
     );
   }

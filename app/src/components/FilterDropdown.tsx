@@ -61,7 +61,7 @@ export function FilterDropdown<T extends string>({ title, options, selected, onC
           <Pressable
             style={StyleSheet.absoluteFill}
             accessibilityRole="button"
-            accessibilityLabel={t('settings.cancel')}
+            accessibilityLabel={t('common.cancel')}
             onPress={() => setOpen(false)}
           />
           <SafeAreaView edges={['bottom']} style={styles.sheet}>
@@ -93,7 +93,7 @@ export function FilterDropdown<T extends string>({ title, options, selected, onC
                 );
               })}
             </ScrollView>
-            <BigButton variant="secondary" label={t('settings.cancel')} onPress={() => setOpen(false)} />
+            <BigButton variant="secondary" label={t('common.cancel')} onPress={() => setOpen(false)} />
           </SafeAreaView>
         </View>
       </Modal>

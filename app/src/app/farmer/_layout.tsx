@@ -15,7 +15,7 @@ export default function FarmerTabs() {
   return (
     <NativeTabs backgroundColor={colors.surface} labelStyle={{ selected: { color: colors.primary } }}>
       <NativeTabs.Trigger name="home">
-        <NativeTabs.Trigger.Label>{t('tabs.home')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('nav.home')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="crops">
@@ -23,11 +23,11 @@ export default function FarmerTabs() {
         <NativeTabs.Trigger.Icon sf="leaf.fill" md="grass" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="my-crops">
-        <NativeTabs.Trigger.Label>{t('tabs.myCrops')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('nav.myCrops')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="list.bullet" md="potted_plant" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Label>{t('tabs.settings')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('nav.settings')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="gearshape.fill" md="settings" />
       </NativeTabs.Trigger>
     </NativeTabs>

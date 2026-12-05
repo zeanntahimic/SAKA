@@ -22,6 +22,7 @@ import { ErrorText } from './ErrorText';
 import { ForecastNote } from './ForecastNote';
 import { Tag } from './Tag';
 import { spacing } from './theme';
+import { weatherResultKey } from '@/i18n/keys';
 
 export function PlantingCheckCard({ crop }: { crop: Crop }) {
   const { t } = useTranslation();
@@ -43,7 +44,7 @@ export function PlantingCheckCard({ crop }: { crop: Crop }) {
       setCheck(await checkPlanting(crop.crop_id));
     } catch (problem) {
       const code = problem instanceof ApiError ? problem.code : 'unknown';
-      setError(code === 'network' ? t('saved.needsInternet') : problem instanceof ApiError ? problem.message : t('errors.unknown'));
+      setError(code === 'network' ? t('common.needsInternet') : problem instanceof ApiError ? problem.message : t('errors.unknown'));
     }
     setBusy(false);
   }
@@ -54,7 +55,7 @@ export function PlantingCheckCard({ crop }: { crop: Crop }) {
     <Card style={{ gap: spacing.sm }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm }}>
         <AppText variant="heading">{t('weather.plantingCheck')}</AppText>
-        {check?.available ? <Tag label={t(`weather.result.${check.result}`)} tone={resultTone[check.result]} /> : null}
+        {check?.available ? <Tag label={t(weatherResultKey[check.result])} tone={resultTone[check.result]} /> : null}
       </View>
 
       {check === null ? (
@@ -77,7 +78,7 @@ export function PlantingCheckCard({ crop }: { crop: Crop }) {
       {check?.available === false ? null : (
         <BigButton
           variant="secondary"
-          label={busy ? t('auth.pleaseWait') : check ? t('weather.checkAgain') : t('weather.checkPlanting')}
+          label={busy ? t('auth.pleaseWait') : check ? t('weather.checkAgain') : t('crop.checkPlanting')}
           onPress={run}
           disabled={busy}
         />

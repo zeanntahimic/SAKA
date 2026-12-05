@@ -55,7 +55,7 @@ export function MyCropCard({ entry, today, busy, onEditDate, onRemove, onHarvest
             {t('myCrops.planted', { date: formatDay(entry.planting_date, t) })}
           </AppText>
           {/* Hidden crops stay in My Crops (CLAUDE.md "Hidden crops"). */}
-          {hidden ? <Tag label={t('saved.noLongerAvailable')} tone="beige" /> : null}
+          {hidden ? <Tag label={t('crop.notAvailable')} tone="beige" /> : null}
         </View>
         <Tag label={t(`myCrops.stage.${stage}`)} tone={stageTone[stage]} />
       </View>
@@ -70,7 +70,7 @@ export function MyCropCard({ entry, today, busy, onEditDate, onRemove, onHarvest
         </AppText>
       </View>
 
-      <BigButton label={t('weather.checkHarvest')} onPress={onCheckHarvest} disabled={busy} />
+      <BigButton label={t('myCrops.checkHarvest')} onPress={onCheckHarvest} disabled={busy} />
       <View style={styles.buttons}>
         {stage !== 'growing' ? (
           <View style={{ flexGrow: 1 }}>
@@ -81,7 +81,7 @@ export function MyCropCard({ entry, today, busy, onEditDate, onRemove, onHarvest
           <BigButton variant="secondary" label={t('myCrops.editDate')} onPress={onEditDate} disabled={busy} />
         </View>
         <View style={{ flexGrow: 1 }}>
-          <BigButton variant="link" label={t('myCrops.remove')} onPress={onRemove} disabled={busy} />
+          <BigButton variant="link" label={t('common.remove')} onPress={onRemove} disabled={busy} />
         </View>
       </View>
     </Card>

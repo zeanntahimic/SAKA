@@ -18,7 +18,7 @@ export function BasicSettings() {
   // Log out asks first (CLAUDE.md section 5, Settings > Account).
   function confirmLogOut() {
     Alert.alert(t('settings.logOutConfirmTitle'), t('settings.logOutConfirmBody'), [
-      { text: t('settings.cancel'), style: 'cancel' },
+      { text: t('common.cancel'), style: 'cancel' },
       { text: t('settings.logOut'), style: 'destructive', onPress: () => void logOut() },
     ]);
   }
@@ -26,9 +26,9 @@ export function BasicSettings() {
   return (
     <View style={{ gap: spacing.lg }}>
       <View style={{ gap: spacing.sm }}>
-        <AppText variant="heading">{t('language.label')}</AppText>
+        <AppText variant="heading">{t('settings.language')}</AppText>
         <ChoiceChips
-          accessibilityLabel={t('language.label')}
+          accessibilityLabel={t('settings.language')}
           options={[
             { value: 'English', label: t('language.english') },
             { value: 'Cebu-Bisaya', label: t('language.cebuano') },
@@ -43,8 +43,8 @@ export function BasicSettings() {
         <ChoiceChips
           accessibilityLabel={t('settings.textSize')}
           options={[
-            { value: 'Normal', label: t('settings.normal') },
-            { value: 'Large', label: t('settings.large') },
+            { value: 'Normal', label: t('settings.textNormal') },
+            { value: 'Large', label: t('settings.textLarge') },
           ]}
           selected={textSize}
           onChange={setTextSize}

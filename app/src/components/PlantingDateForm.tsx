@@ -69,7 +69,7 @@ export function PlantingDateForm({ crop, initialDate, submitLabel, onSubmit }: P
         <ChoiceChips
           accessibilityLabel={t('myCrops.whenPlanted')}
           options={[
-            { value: 'today', label: t('myCrops.today') },
+            { value: 'today', label: t('common.today') },
             { value: 'yesterday', label: t('myCrops.yesterday') },
           ]}
           selected={quickPick}
@@ -91,7 +91,7 @@ export function PlantingDateForm({ crop, initialDate, submitLabel, onSubmit }: P
             backgroundColor: colors.codeBox,
           }}>
           <AppText variant="small" muted>
-            {t('myCrops.estimatedHarvest')}
+            {t('myCrops.estimatedHarvestLabel')}
           </AppText>
           <AppText variant="heading">
             {t('myCrops.harvestWindow', { from: formatDay(earlyStart, t), to: formatDay(harvest, t) })}

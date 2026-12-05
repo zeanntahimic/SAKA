@@ -15,7 +15,7 @@ export function ForecastNote({ forecastDate, outdated }: { forecastDate: string;
   if (outdated) return <OfflineBanner text={t('weather.lastSavedForecast', { date })} />;
   return (
     <AppText variant="small" muted>
-      {t('weather.forecastFrom', { date })}
+      {t('ai.forecastDate', { date })}
     </AppText>
   );
 }

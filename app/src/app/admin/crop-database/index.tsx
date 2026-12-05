@@ -76,13 +76,13 @@ export default function AdminCropDatabaseScreen() {
           onChange={setFilter}
         />
 
-        {offline ? <OfflineBanner text={t('saved.needsInternet')} /> : null}
+        {offline ? <OfflineBanner text={t('common.needsInternet')} /> : null}
 
         {crops === null && !offline ? (
           <AppText muted>{t('crops.loading')}</AppText>
         ) : crops !== null && shown.length === 0 ? (
           <AppText variant="heading" style={{ textAlign: 'center' }}>
-            {t('crops.nothingFound')}
+            {t('search.nothingFound')}
           </AppText>
         ) : (
           shown.map((crop) => (

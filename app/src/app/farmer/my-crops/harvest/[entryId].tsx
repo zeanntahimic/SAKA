@@ -28,6 +28,7 @@ import { percentGrown } from '@/lib/myCropStage';
 import { checkHarvest, resultTone, weekdayName, type HarvestCheck } from '@/lib/weatherCheck';
 import { useMyCrops } from '@/state/myCrops';
 import { useSettings } from '@/state/settings';
+import { adviceKey, weatherResultKey } from '@/i18n/keys';
 
 export default function CheckHarvestScreen() {
   const { t } = useTranslation();
@@ -46,7 +47,7 @@ export default function CheckHarvestScreen() {
       .catch((problem) =>
         setError(
           problem instanceof ApiError && problem.code === 'network'
-            ? t('saved.needsInternet')
+            ? t('common.needsInternet')
             : problem instanceof ApiError
               ? problem.message
               : t('errors.unknown'),
@@ -57,8 +58,8 @@ export default function CheckHarvestScreen() {
   if (!entry) {
     return (
       <Screen>
-        <BackHeader title={t('weather.checkHarvestTitle')} />
-        <AppText muted>{t('crops.notFound')}</AppText>
+        <BackHeader title={t('myCrops.checkHarvest')} />
+        <AppText muted>{t('crop.notAvailableNow')}</AppText>
       </Screen>
     );
   }
@@ -81,7 +82,7 @@ export default function CheckHarvestScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Screen>
-        <BackHeader title={t('weather.checkHarvestTitle')} />
+        <BackHeader title={t('myCrops.checkHarvest')} />
 
         <Card style={{ gap: spacing.sm }}>
           <AppText variant="heading">{name}</AppText>
@@ -106,7 +107,7 @@ export default function CheckHarvestScreen() {
         ) : check ? (
           <>
             <Card style={{ alignItems: 'center', gap: spacing.sm }}>
-              <Tag label={t(`weather.result.${check.result}`)} tone={resultTone[check.result]} />
+              <Tag label={t(weatherResultKey[check.result])} tone={resultTone[check.result]} />
               <AppText variant="title" accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>
                 {t(`weather.harvestHeadline.${check.result}`)}
               </AppText>
@@ -126,7 +127,7 @@ export default function CheckHarvestScreen() {
                 </AppText>
                 <AppText>{t('weather.stormBody')}</AppText>
                 {check.advice ? (
-                  <AppText style={{ fontWeight: '700' }}>{t(`weather.advice.${check.advice}`)}</AppText>
+                  <AppText style={{ fontWeight: '700' }}>{t(adviceKey[check.advice])}</AppText>
                 ) : null}
               </View>
             ) : null}

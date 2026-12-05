@@ -38,8 +38,8 @@ export default function MyCropsScreen() {
 
   function confirmRemove(entryId: number) {
     Alert.alert(t('myCrops.removeTitle'), t('myCrops.removeBody'), [
-      { text: t('settings.cancel'), style: 'cancel' },
-      { text: t('myCrops.remove'), style: 'destructive', onPress: () => run(entryId, () => myCrops.remove(entryId)) },
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.remove'), style: 'destructive', onPress: () => run(entryId, () => myCrops.remove(entryId)) },
     ]);
   }
 
@@ -52,7 +52,7 @@ export default function MyCropsScreen() {
     <Screen>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <AppText variant="title" accessibilityRole="header">
-          {t('tabs.myCrops')}
+          {t('nav.myCrops')}
         </AppText>
         {myCrops.items.length > 0 ? (
           <AppText muted>{t('myCrops.countPlanted', { count: myCrops.items.length })}</AppText>
@@ -79,7 +79,7 @@ export default function MyCropsScreen() {
       ) : myCrops.items.length === 0 ? (
         <View style={{ gap: spacing.md }}>
           <AppText muted style={{ textAlign: 'center' }}>
-            {t('myCrops.empty')}
+            {t('myCrops.emptyWithHint')}
           </AppText>
           <BigButton variant="secondary" label={t('myCrops.findCrops')} onPress={() => router.navigate('/farmer/crops')} />
         </View>

@@ -1,8 +1,9 @@
 /**
  * Translations. Every word on screen comes from en.json (English) or ceb.json (Cebu-Bisaya).
- * ceb.json has the same keys as en.json (6 Dec 2026). Its Cebuano must be checked by a native
- * speaker on the team: docs/translations/cebuano_review_app.csv. Any key missing from ceb.json
- * falls back to English. Add every new key to BOTH files.
+ * The files are the team's translation files (6 Dec 2026), plus the texts the screens needed that
+ * they did not have. Notes: docs/translations/I18N_NOTES.md; review sheet for a native speaker:
+ * docs/translations/cebuano_review.csv. A key missing from ceb.json falls back to English.
+ * Add every new key to BOTH files. Values from the database/backend -> keys: ./keys.ts.
  *
  * In a screen:  const { t } = useTranslation();  ...  t('tabs.home')
  */

@@ -48,10 +48,10 @@ export function CropDetails({ cropId }: { cropId: number }) {
   const back = (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={t('crops.back')}
+      accessibilityLabel={t('common.back')}
       onPress={() => router.back()}
       style={styles.backButton}>
-      <AppText style={{ color: colors.onPrimary, fontWeight: '700' }}>{'‹ ' + t('crops.back')}</AppText>
+      <AppText style={{ color: colors.onPrimary, fontWeight: '700' }}>{'‹ ' + t('common.back')}</AppText>
     </Pressable>
   );
 
@@ -60,7 +60,7 @@ export function CropDetails({ cropId }: { cropId: number }) {
       <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.primaryDark }]} edges={['top']}>
         <View style={styles.header}>{back}</View>
         <View style={styles.body}>
-          <AppText muted>{crop === null ? t('crops.notFound') : t('crops.loading')}</AppText>
+          <AppText muted>{crop === null ? t('crop.notAvailableNow') : t('crops.loading')}</AppText>
         </View>
       </SafeAreaView>
     );
@@ -96,8 +96,8 @@ export function CropDetails({ cropId }: { cropId: number }) {
 
         <View style={styles.body}>
           <View style={styles.facts}>
-            <Fact value={t(`crops.bestSeasonValue.${crop.best_season}`)} label={t('crops.bestSeason')} />
-            <Fact value={t('crops.days', { count: crop.days_to_harvest })} label={t('crops.toHarvest')} />
+            <Fact value={t(`crops.bestSeasonValue.${crop.best_season}`)} label={t('crop.bestSeason')} />
+            <Fact value={t('common.days', { count: crop.days_to_harvest })} label={t('crops.toHarvest')} />
             <Fact
               value={
                 hasTemp
@@ -125,7 +125,7 @@ export function CropDetails({ cropId }: { cropId: number }) {
 
           {crop.photo_source ? (
             <AppText variant="small" muted>
-              {t('crops.photoSource', { source: crop.photo_source })}
+              {t('crop.photoSource', { source: crop.photo_source })}
             </AppText>
           ) : null}
         </View>

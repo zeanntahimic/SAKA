@@ -1,6 +1,10 @@
 # SAKA translations (add this section to CLAUDE.md or keep beside it)
 
-Files: `app/src/i18n/en.json` and `app/src/i18n/ceb.json` (same keys in both; 350 keys).
+Files: `app/src/i18n/en.json` and `app/src/i18n/ceb.json` (same keys in both).
+Since 6 Dec 2026 these ARE the app's files: the team's 350 keys come first, unchanged; after them come
+204 keys the screens need that the team file did not have (marked "yes" in the last column of
+`cebuano_review.csv`). Values from the database or backend (crop type, harvest time group, weather
+result, storm advice) are turned into keys by `app/src/i18n/keys.ts`.
 Cebuano was written by Claude and **must be checked by a native Cebuano speaker** on the team before the demo, especially farming terms.
 
 ## Language codes

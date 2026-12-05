@@ -28,7 +28,7 @@ export function SavedCropsList({ onOpenCrop }: { onOpenCrop: (cropId: number) =>
 
   async function remove(cropId: number) {
     const result = await saved.unsave(cropId);
-    if (result === 'offline') Alert.alert(t('saved.needsInternet'));
+    if (result === 'offline') Alert.alert(t('common.needsInternet'));
     if (result === 'failed') Alert.alert(t('saved.removeFailed'));
   }
 
@@ -42,7 +42,7 @@ export function SavedCropsList({ onOpenCrop }: { onOpenCrop: (cropId: number) =>
         <AppText muted>{t('crops.loading')}</AppText>
       ) : saved.items.length === 0 ? (
         <AppText muted style={{ textAlign: 'center' }}>
-          {t('saved.empty')}
+          {t('saved.emptyWithHint')}
         </AppText>
       ) : (
         saved.items.map((item) => {
@@ -57,11 +57,11 @@ export function SavedCropsList({ onOpenCrop }: { onOpenCrop: (cropId: number) =>
                   <AppText variant="heading" muted>
                     {item.crop ? cropName(item.crop, language) : '—'}
                   </AppText>
-                  <Tag label={t('saved.noLongerAvailable')} tone="beige" />
+                  <Tag label={t('crop.notAvailable')} tone="beige" />
                 </View>
               )}
               <View style={styles.removeRow}>
-                <BigButton variant="link" label={t('saved.remove')} onPress={() => remove(item.crop_id)} />
+                <BigButton variant="link" label={t('common.remove')} onPress={() => remove(item.crop_id)} />
               </View>
             </View>
           );

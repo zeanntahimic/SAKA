@@ -30,9 +30,9 @@ import { useSettings } from '@/state/settings';
 
 /** Same advice words as the seasonal planting alerts (CLAUDE.md "Seasonal planting alerts"). */
 const plantingAdvice: Record<WeatherLevel, { key: string; tone: 'green' | 'orange' | 'red' }> = {
-  Clear: { key: 'home.goodTimeToPlant', tone: 'green' },
-  Caution: { key: 'home.plantWithCare', tone: 'orange' },
-  Storm: { key: 'home.waitBeforePlanting', tone: 'red' },
+  Clear: { key: 'weather.planting.good', tone: 'green' },
+  Caution: { key: 'weather.planting.care', tone: 'orange' },
+  Storm: { key: 'weather.planting.wait', tone: 'red' },
 };
 
 const MY_CROPS_SHOWN = 3;
@@ -54,7 +54,7 @@ export default function FarmerHomeScreen() {
       })
       .catch((problem) =>
         setWeatherError(
-          problem instanceof ApiError && problem.code !== 'network' ? problem.message : t('saved.needsInternet'),
+          problem instanceof ApiError && problem.code !== 'network' ? problem.message : t('common.needsInternet'),
         ),
       );
   }, [t]);
@@ -87,7 +87,7 @@ export default function FarmerHomeScreen() {
       ) : weatherError ? (
         <Card>
           <AppText>{weatherError}</AppText>
-          <BigButton variant="secondary" label={t('crops.tryAgain')} onPress={loadWeather} />
+          <BigButton variant="secondary" label={t('common.tryAgain')} onPress={loadWeather} />
         </Card>
       ) : (
         <AppText muted>{t('weather.checking')}</AppText>
@@ -109,7 +109,7 @@ export default function FarmerHomeScreen() {
       ) : null}
 
       <SectionTitle
-        title={t('tabs.myCrops')}
+        title={t('nav.myCrops')}
         action={t('home.seeAll')}
         onAction={() => router.navigate('/farmer/my-crops')}
       />

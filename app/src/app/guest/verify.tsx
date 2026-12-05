@@ -64,7 +64,7 @@ export default function VerifyScreen() {
 
   async function verify() {
     setError(null);
-    if (!/^\d{6}$/.test(code)) return setError(t('auth.enterCode'));
+    if (!/^\d{6}$/.test(code)) return setError(t('auth.enterCodeTitle'));
     setBusy(true);
     try {
       const tokens = await apiPost<Tokens>('/auth/verify-otp', { phone_number: phone, code });
@@ -121,7 +121,7 @@ export default function VerifyScreen() {
 
       <Card>
         <View style={{ gap: spacing.xs + 2 }}>
-          <FieldLabel text={t('auth.enterCode')} />
+          <FieldLabel text={t('auth.enterCodeTitle')} />
           <OtpBoxes
             value={code}
             onChange={setCode}
@@ -135,7 +135,7 @@ export default function VerifyScreen() {
 
         {resendSecondsLeft > 0 ? (
           <AppText style={styles.resendWait}>
-            {t('auth.resendIn', { time: formatSeconds(resendSecondsLeft) })}
+            {t('auth.resendInTime', { time: formatSeconds(resendSecondsLeft) })}
           </AppText>
         ) : (
           <BigButton variant="secondary" label={t('auth.resend')} onPress={resend} disabled={busy} />

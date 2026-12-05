@@ -12,7 +12,7 @@ export function BackHeader({ title }: { title: string }) {
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t('crops.back')}
+        accessibilityLabel={t('common.back')}
         onPress={() => router.back()}
         style={{ minWidth: minTouchSize, minHeight: minTouchSize, justifyContent: 'center' }}>
         <AppText variant="title">‹</AppText>

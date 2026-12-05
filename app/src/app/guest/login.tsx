@@ -145,7 +145,7 @@ export default function LoginScreen() {
             style={styles.logo}
             contentFit="contain"
             accessible
-            accessibilityLabel={t('app.name')}
+            accessibilityLabel={t('common.appName')}
           />
           <AppText variant="small" style={styles.onGreenFaint}>
             {t('app.subtitle')}
@@ -158,7 +158,7 @@ export default function LoginScreen() {
 
         <ChoiceChips
           tone="onDark"
-          accessibilityLabel={t('language.label')}
+          accessibilityLabel={t('settings.language')}
           options={[
             { value: 'English', label: t('language.english') },
             { value: 'Cebu-Bisaya', label: t('language.cebuano') },
@@ -173,17 +173,17 @@ export default function LoginScreen() {
           <SegmentedControl
             accessibilityLabel={t('login.logInOrSignUp')}
             options={[
-              { value: 'login', label: t('auth.logIn') },
-              { value: 'signup', label: t('auth.signUp') },
+              { value: 'login', label: t('welcome.logIn') },
+              { value: 'signup', label: t('welcome.signUp') },
             ]}
             selected={mode}
             onChange={switchMode}
           />
 
           <TextField
-            label={t('auth.mobileNumber')}
+            label={t('auth.phoneLabel')}
             prefix="+63"
-            placeholder={t('auth.phonePlaceholder')}
+            placeholder={t('auth.phonePlaceholderAfter63')}
             keyboardType="number-pad"
             textContentType="telephoneNumber"
             autoComplete="tel"
@@ -197,15 +197,15 @@ export default function LoginScreen() {
           {mode === 'signup' ? (
             <>
               <View style={{ gap: spacing.xs + 2 }}>
-                <FieldLabel text={t('auth.farmLocation')} />
+                <FieldLabel text={t('signup.farmLocation')} />
                 {locations === null ? (
                   <AppText muted>{t('auth.loadingLocations')}</AppText>
                 ) : (
                   <View style={styles.locationRow}>
                     <SelectField
-                      label={t('auth.province')}
-                      placeholder={t('auth.province')}
-                      cancelLabel={t('settings.cancel')}
+                      label={t('signup.province')}
+                      placeholder={t('signup.province')}
+                      cancelLabel={t('common.cancel')}
                       options={provinces.map((p) => ({ value: p, label: p }))}
                       selected={province}
                       onChange={(p) => {
@@ -214,9 +214,9 @@ export default function LoginScreen() {
                       }}
                     />
                     <SelectField
-                      label={t('auth.cityMunicipality')}
-                      placeholder={t('auth.cityMunicipality')}
-                      cancelLabel={t('settings.cancel')}
+                      label={t('signup.cityMunicipality')}
+                      placeholder={t('signup.cityMunicipality')}
+                      cancelLabel={t('common.cancel')}
                       options={cities.map((c) => ({ value: c.psgc_code, label: c.city_municipality }))}
                       selected={psgcCode}
                       onChange={setPsgcCode}
@@ -234,7 +234,7 @@ export default function LoginScreen() {
                   checked={smsAlerts}
                   onChange={setSmsAlerts}
                 />
-                <Checkbox label={t('auth.terms')} checked={termsAccepted} onChange={setTermsAccepted} />
+                <Checkbox label={t('signup.acceptTerms')} checked={termsAccepted} onChange={setTermsAccepted} />
                 {error?.field === 'terms' ? <ErrorText text={error.text} /> : null}
               </View>
             </>
@@ -243,13 +243,13 @@ export default function LoginScreen() {
           {error?.field === 'form' ? <ErrorText text={error.text} /> : null}
 
           <BigButton
-            label={busy ? t('auth.pleaseWait') : mode === 'signup' ? t('auth.createAccount') : t('auth.sendCode')}
+            label={busy ? t('auth.pleaseWait') : mode === 'signup' ? t('signup.create') : t('auth.sendCode')}
             onPress={submit}
             disabled={busy}
           />
         </Card>
 
-        <BigButton variant="link" label={t('login.continueAsGuest')} onPress={() => router.push('/guest/browse')} />
+        <BigButton variant="link" label={t('welcome.continueAsGuest')} onPress={() => router.push('/guest/browse')} />
 
         {/* TEMPORARY, development only: see src/components/DevTestLogin.tsx. */}
         <DevTestLogin />

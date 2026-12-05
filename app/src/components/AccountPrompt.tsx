@@ -38,8 +38,8 @@ function PromptContent({ feature, returnToCropId, onClose }: Props) {
         {t(`accountOnly.${feature}.title`)}
       </AppText>
       <AppText>{t(`accountOnly.${feature}.body`)}</AppText>
-      <BigButton label={t('auth.signUp')} onPress={() => goTo('signup')} />
-      <BigButton variant="secondary" label={t('auth.logIn')} onPress={() => goTo('login')} />
+      <BigButton label={t('welcome.signUp')} onPress={() => goTo('signup')} />
+      <BigButton variant="secondary" label={t('welcome.logIn')} onPress={() => goTo('login')} />
       {onClose ? <BigButton variant="link" label={t('accountOnly.notNow')} onPress={onClose} /> : null}
     </Card>
   );

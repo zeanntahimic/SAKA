@@ -19,7 +19,7 @@ export function chooseOfflineAccess(setting: OfflineSetting, t: TFunction): Prom
       t('saved.askOfflineTitle'),
       t('saved.askOfflineBody'),
       [
-        { text: t('settings.cancel'), style: 'cancel', onPress: () => resolve(null) },
+        { text: t('common.cancel'), style: 'cancel', onPress: () => resolve(null) },
         { text: t('saved.notOffline'), onPress: () => resolve(false) },
         { text: t('saved.keepOffline'), onPress: () => resolve(true) },
       ],

@@ -42,7 +42,7 @@ export default function LaunchScreen() {
         style={styles.logo}
         contentFit="contain"
         accessible
-        accessibilityLabel={t('app.name')}
+        accessibilityLabel={t('common.appName')}
       />
       <AppText muted>{t('app.tagline')}</AppText>
       <AppText variant="small" muted style={styles.languages}>

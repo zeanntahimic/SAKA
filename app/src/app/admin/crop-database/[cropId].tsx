@@ -23,6 +23,7 @@ import { colors, spacing } from '@/components/theme';
 import { ApiError, apiPatch, apiPost } from '@/lib/api';
 import { CROP_TYPES, type Crop, type CropType, type Season } from '@/lib/cropSearch';
 import { supabase } from '@/lib/supabase';
+import { cropTypeKey } from '@/i18n/keys';
 
 type Form = {
   name_english: string;
@@ -146,7 +147,7 @@ export default function EditCropScreen() {
       if (!(problem instanceof ApiError)) {
         setError(t('errors.unknown'));
       } else if (problem.code === 'network') {
-        setError(t('saved.needsInternet'));
+        setError(t('common.needsInternet'));
       } else if (problem.code === 'changed_by_other') {
         // Two admins editing: show the latest version to review (CLAUDE.md "Crops").
         const latest = problem.details.crop as Crop;
@@ -175,7 +176,7 @@ export default function EditCropScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Screen>
-        <BackHeader title={isNew ? t('admin.addCropTitle') : t('admin.editCrop')} />
+        <BackHeader title={isNew ? t('admin.addCrop') : t('admin.editCrop')} />
 
         <TextField label={t('admin.field.name_english')} value={form.name_english} onChangeText={(v) => set('name_english', v)} error={fieldError('name_english')} />
         <TextField label={t('admin.field.name_filipino')} value={form.name_filipino} onChangeText={(v) => set('name_filipino', v)} error={fieldError('name_filipino')} />
@@ -188,10 +189,10 @@ export default function EditCropScreen() {
         />
 
         <View style={{ gap: spacing.xs }}>
-          <FieldLabel text={t('crops.cropType')} />
+          <FieldLabel text={t('search.type')} />
           <ChoiceChips
-            accessibilityLabel={t('crops.cropType')}
-            options={CROP_TYPES.map((value) => ({ value, label: t(`crops.type.${value}`) }))}
+            accessibilityLabel={t('search.type')}
+            options={CROP_TYPES.map((value) => ({ value, label: t(cropTypeKey[value]) }))}
             selected={form.crop_type}
             onChange={(value) => set('crop_type', value)}
           />
@@ -199,9 +200,9 @@ export default function EditCropScreen() {
         </View>
 
         <View style={{ gap: spacing.xs }}>
-          <FieldLabel text={t('crops.bestSeason')} />
+          <FieldLabel text={t('crop.bestSeason')} />
           <ChoiceChips
-            accessibilityLabel={t('crops.bestSeason')}
+            accessibilityLabel={t('crop.bestSeason')}
             options={(['Rainy', 'Dry', 'Both'] as const).map((value) => ({ value, label: t(`crops.bestSeasonValue.${value}`) }))}
             selected={form.best_season}
             onChange={(value) => set('best_season', value)}
@@ -211,18 +212,18 @@ export default function EditCropScreen() {
 
         <View style={{ gap: spacing.xs }}>
           <SelectField
-            label={t('admin.field.planting_season_start')}
+            label={t('crop.plantingStarts')}
             placeholder={t('admin.chooseMonth')}
             options={months}
             selected={form.planting_season_start || null}
             onChange={(value) => set('planting_season_start', value)}
-            cancelLabel={t('settings.cancel')}
+            cancelLabel={t('common.cancel')}
           />
           {fieldError('planting_season_start') ? <ErrorText text={fieldError('planting_season_start')!} /> : null}
         </View>
 
         <TextField
-          label={t('admin.field.days_to_harvest')}
+          label={t('admin.field.daysToHarvest')}
           keyboardType="number-pad"
           value={form.days_to_harvest}
           onChangeText={(v) => set('days_to_harvest', v)}

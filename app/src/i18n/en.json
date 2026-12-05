@@ -11,7 +11,6 @@
   },
   "login": {
     "continueAsGuest": "Continue as Guest",
-    "comingNext": "Log in and sign up with your mobile number are being built next.",
     "logInOrSignUp": "Log in or sign up"
   },
   "tabs": {
@@ -24,7 +23,11 @@
     "title": "Settings",
     "textSize": "Text size",
     "normal": "Normal",
-    "large": "Large"
+    "large": "Large",
+    "logOut": "Log out",
+    "logOutConfirmTitle": "Log out?",
+    "logOutConfirmBody": "You can log in again with your mobile number.",
+    "cancel": "Cancel"
   },
   "placeholder": {
     "comingSoon": "This screen is being built."
@@ -32,11 +35,46 @@
   "masterAdmin": {
     "notInMvp": "The Master Admin dashboard is not part of the MVP yet."
   },
-  "dev": {
-    "title": "Developer preview",
-    "note": "Only in development. Removed when log in is built.",
-    "previewFarmer": "Preview farmer screens",
-    "previewAdmin": "Preview admin screens",
-    "exitPreview": "Exit preview"
+  "auth": {
+    "logIn": "Log In",
+    "signUp": "Sign Up",
+    "mobileNumber": "Mobile number",
+    "phonePlaceholder": "9XX XXX XXXX",
+    "sendCode": "Send code",
+    "createAccount": "Create account",
+    "pleaseWait": "Please wait...",
+    "farmLocation": "Farm location",
+    "province": "Province",
+    "cityMunicipality": "City or municipality",
+    "loadingLocations": "Loading places...",
+    "smsAlerts": "Send me free SMS alerts",
+    "smsAlertsHint": "Weather, planting season and harvest texts",
+    "terms": "I agree to the Terms of Service and Privacy Policy",
+    "verifyTitle": "Verify your number",
+    "enterCode": "Enter the 6-digit code",
+    "sentTo": "We sent a code by SMS to {{phone}}",
+    "codeLabel": "6-digit code",
+    "resendIn": "Resend code in {{time}}",
+    "resend": "Resend code",
+    "didntGetIt": "Didn't get it?",
+    "didntGetItBody": "You can ask for a new code every 60 seconds. After 5 wrong tries, codes pause for 15 minutes.",
+    "verify": "Verify",
+    "changeNumber": "Change number",
+    "lockedTitle": "Too many wrong tries",
+    "lockedBody": "You entered the wrong code 5 times. Codes are paused for 15 minutes.",
+    "tryAgainIn": "Try again in",
+    "unlocksAt": "Unlocks at {{time}}"
+  },
+  "errors": {
+    "invalid_phone": "Please enter a valid, registered mobile number",
+    "no_account": "This number has no account. Please sign up.",
+    "has_account": "This number already has an account. Please log in.",
+    "terms_required": "Please accept the Terms of Service and Privacy Policy.",
+    "location_required": "Please choose your farm location.",
+    "wrong_code": "Wrong or expired code. You have {{triesLeft}} tries left.",
+    "resend_too_soon": "Please wait before asking for a new code.",
+    "sms_failed": "We couldn't send the code. Please try again.",
+    "network": "Can't reach SAKA. Check your internet connection and try again.",
+    "unknown": "Something went wrong. Please try again."
   }
 }

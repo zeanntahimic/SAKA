@@ -17,6 +17,8 @@ def _required(name: str) -> str:
 
 SUPABASE_URL = _required("SUPABASE_URL")
 SUPABASE_SECRET_KEY = _required("SUPABASE_SECRET_KEY")
+# Used only for one-time Supabase Auth calls (sending and checking phone codes).
+SUPABASE_PUBLISHABLE_KEY = _required("SUPABASE_PUBLISHABLE_KEY")
 
 # Everything in SAKA runs on Philippine time (CLAUDE.md section 3).
 TIME_ZONE = "Asia/Manila"

@@ -13,6 +13,7 @@ export const colors = {
   borderLight: '#D0D3CC',
   primary: '#3D5A35',
   onPrimary: '#FFFFFF',
+  error: '#B3261E',
 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;

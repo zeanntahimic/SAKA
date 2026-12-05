@@ -16,8 +16,8 @@ export type AppRole = 'guest' | 'farmer' | 'admin' | 'master_admin';
 type Session = {
   ready: boolean; // false while we are still checking the saved login
   role: AppRole;
-  /** TEMPORARY (development only): look at farmer/admin screens before log in exists. Remove in UC1. */
-  setPreviewRole: (role: AppRole | null) => void;
+  /** Log out: forget the saved login on this phone. The role guard then shows the log in page. */
+  logOut: () => Promise<void>;
 };
 
 const SessionContext = createContext<Session | null>(null);
@@ -42,25 +42,26 @@ async function loadRole(userId: string | undefined): Promise<AppRole> {
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
-  const [accountRole, setAccountRole] = useState<AppRole>('guest');
-  const [previewRole, setPreviewRole] = useState<AppRole | null>(null);
+  const [role, setRole] = useState<AppRole>('guest');
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {
-      setAccountRole(await loadRole(data.session?.user.id));
+      setRole(await loadRole(data.session?.user.id));
       setReady(true);
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      loadRole(session?.user.id).then(setAccountRole);
+      // Supabase asks not to call it again inside this callback, so load the role just after.
+      setTimeout(() => loadRole(session?.user.id).then(setRole), 0);
     });
     return () => listener.subscription.unsubscribe();
   }, []);
 
-  const role = __DEV__ && previewRole ? previewRole : accountRole;
+  async function logOut() {
+    // TODO (UC2/UC3): also clear the offline library and saved lists from the phone (CLAUDE.md section 5).
+    await supabase.auth.signOut();
+  }
 
-  return (
-    <SessionContext.Provider value={{ ready, role, setPreviewRole }}>{children}</SessionContext.Provider>
-  );
+  return <SessionContext.Provider value={{ ready, role, logOut }}>{children}</SessionContext.Provider>;
 }
 
 export function useSession(): Session {

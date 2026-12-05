@@ -1,6 +1,6 @@
-/** Language and Text size controls, shared by the farmer and admin Settings screens. */
+/** Language, Text size and Log out, shared by the farmer and admin Settings screens. */
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { useSession } from '@/state/session';
 import { useSettings } from '@/state/settings';
@@ -13,7 +13,15 @@ import { spacing } from './theme';
 export function BasicSettings() {
   const { t } = useTranslation();
   const { language, setLanguage, textSize, setTextSize } = useSettings();
-  const { setPreviewRole } = useSession();
+  const { logOut } = useSession();
+
+  // Log out asks first (CLAUDE.md section 5, Settings > Account).
+  function confirmLogOut() {
+    Alert.alert(t('settings.logOutConfirmTitle'), t('settings.logOutConfirmBody'), [
+      { text: t('settings.cancel'), style: 'cancel' },
+      { text: t('settings.logOut'), style: 'destructive', onPress: () => void logOut() },
+    ]);
+  }
 
   return (
     <View style={{ gap: spacing.lg }}>
@@ -43,10 +51,7 @@ export function BasicSettings() {
         />
       </View>
 
-      {/* TEMPORARY: development-only way back to the log in screen. Remove in UC1. */}
-      {__DEV__ ? (
-        <BigButton variant="secondary" label={t('dev.exitPreview')} onPress={() => setPreviewRole(null)} />
-      ) : null}
+      <BigButton variant="secondary" label={t('settings.logOut')} onPress={confirmLogOut} />
     </View>
   );
 }

@@ -101,21 +101,25 @@ export function FilterDropdown<T extends string>({ title, options, selected, onC
   );
 }
 
-/** Puts the filter buttons side by side; they wrap to a new line when the text is Large. */
+/**
+ * Puts the filter buttons side by side in one row, each the same width.
+ * A label too long for its button (Large text, long Cebuano words) ends with "…".
+ */
 export function FilterRow({ children }: { children: React.ReactNode }) {
   return <View style={styles.row}>{children}</View>;
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  row: { flexDirection: 'row', gap: spacing.xs },
   button: {
-    flexGrow: 1,
+    flex: 1,
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.xs,
     minHeight: minTouchSize,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
     borderRadius: radii.chip,
     borderWidth: 1,
     borderColor: colors.border,

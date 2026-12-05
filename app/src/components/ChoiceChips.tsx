@@ -55,7 +55,7 @@ export function ChoiceChips<T extends string>({
   );
 }
 
-/** Shared with FilterChips so both look the same. */
+/** Chip look (also used by other chip rows). */
 export const chipStyles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {

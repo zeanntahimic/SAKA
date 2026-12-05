@@ -23,7 +23,7 @@ import {
 import { AppText } from './AppText';
 import { BigButton } from './BigButton';
 import { CropCard } from './CropCard';
-import { FilterChips } from './FilterChips';
+import { FilterDropdown, FilterRow } from './FilterDropdown';
 import { OfflineBanner } from './OfflineBanner';
 import { SavedCropsList } from './SavedCropsList';
 import { SegmentedControl } from './SegmentedControl';
@@ -123,24 +123,26 @@ export function CropSearch({ onOpenCrop }: { onOpenCrop: (cropId: number) => voi
         ) : null}
       </View>
 
-      <FilterChips
-        title={t('crops.season')}
-        options={(['Rainy', 'Dry'] as const).map((value) => ({ value, label: t(`crops.seasonFilter.${value}`) }))}
-        selected={filters.season}
-        onChange={(value) => setFilter('season', value)}
-      />
-      <FilterChips
-        title={t('crops.cropType')}
-        options={CROP_TYPES.map((value) => ({ value, label: t(`crops.type.${value}`) }))}
-        selected={filters.cropType}
-        onChange={(value) => setFilter('cropType', value)}
-      />
-      <FilterChips
-        title={t('crops.harvestTime')}
-        options={HARVEST_TIMES.map((value) => ({ value, label: t(`crops.harvest.${value}`) }))}
-        selected={filters.harvestTime}
-        onChange={(value) => setFilter('harvestTime', value)}
-      />
+      <FilterRow>
+        <FilterDropdown
+          title={t('crops.season')}
+          options={(['Rainy', 'Dry'] as const).map((value) => ({ value, label: t(`crops.seasonFilter.${value}`) }))}
+          selected={filters.season}
+          onChange={(value) => setFilter('season', value)}
+        />
+        <FilterDropdown
+          title={t('crops.cropType')}
+          options={CROP_TYPES.map((value) => ({ value, label: t(`crops.type.${value}`) }))}
+          selected={filters.cropType}
+          onChange={(value) => setFilter('cropType', value)}
+        />
+        <FilterDropdown
+          title={t('crops.harvestTime')}
+          options={HARVEST_TIMES.map((value) => ({ value, label: t(`crops.harvest.${value}`) }))}
+          selected={filters.harvestTime}
+          onChange={(value) => setFilter('harvestTime', value)}
+        />
+      </FilterRow>
       {hasFilters ? (
         <BigButton variant="link" label={t('crops.clearAll')} onPress={() => setFilters(NO_FILTERS)} />
       ) : null}

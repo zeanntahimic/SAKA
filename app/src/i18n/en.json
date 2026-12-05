@@ -84,6 +84,8 @@
     "season": "Season",
     "cropType": "Crop type",
     "harvestTime": "Harvest time",
+    "filterAny": "Any",
+    "filterHint": "Opens the list of choices",
     "seasonFilter": {
       "Rainy": "Rainy season",
       "Dry": "Dry season"

@@ -22,10 +22,10 @@ insert into public.app_config (key, value, description) values
   ('clear_wind',           39,   'All-clear only when wind is below this many km/h (UC12).'),
   ('clear_rain',           7.5,  'All-clear only when rain is below this many mm per hour (UC12).'),
   ('early_harvest_share',  0.15, 'Early-harvest window = last 15% of the harvest time; "Harvest early if mature" at 85% (UC12, UC17).'),
-  -- TODO(team): not decided yet. CLAUDE.md says the planting check uses the 7-day forecast
-  -- and the storm check looks at the next 3 days; confirm before filling these in.
-  ('planting_window_days', null, 'TODO: days of forecast used by the planting check.'),
-  ('harvest_window_days',  null, 'TODO: days of forecast used by the harvest check.');
+  -- Team decision 5 Dec 2026 (UC9): the planting check looks at the 7-day forecast;
+  -- the harvest check looks for a storm in the next 3 days, like the storm alerts (UC12).
+  ('planting_window_days', 7,    'Days of forecast used by the planting check (UC9).'),
+  ('harvest_window_days',  3,    'Days ahead the harvest check looks for a storm (UC9, same as storm alerts).');
 
 -- ---------------------------------------------------------------------------
 -- Usual season months (used by the Season Check Service to make season_periods)

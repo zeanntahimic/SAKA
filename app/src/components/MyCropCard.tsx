@@ -1,4 +1,4 @@
-/** One planted crop in My Crops (wireframe wf_05, Figma draft "05 My Crops"). */
+/** One planted crop in My Crops (wireframe wf_05, Figma draft "05 My Crops"), with "Check harvest" (UC9). */
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -30,9 +30,10 @@ type Props = {
   onEditDate: () => void;
   onRemove: () => void;
   onHarvested: () => void;
+  onCheckHarvest: () => void;
 };
 
-export function MyCropCard({ entry, today, busy, onEditDate, onRemove, onHarvested }: Props) {
+export function MyCropCard({ entry, today, busy, onEditDate, onRemove, onHarvested, onCheckHarvest }: Props) {
   const { t } = useTranslation();
   const { language } = useSettings();
   const stage = stageOf(entry, today);
@@ -69,10 +70,11 @@ export function MyCropCard({ entry, today, busy, onEditDate, onRemove, onHarvest
         </AppText>
       </View>
 
+      <BigButton label={t('weather.checkHarvest')} onPress={onCheckHarvest} disabled={busy} />
       <View style={styles.buttons}>
         {stage !== 'growing' ? (
           <View style={{ flexGrow: 1 }}>
-            <BigButton label={t('myCrops.harvested')} onPress={onHarvested} disabled={busy} />
+            <BigButton variant="secondary" label={t('myCrops.harvested')} onPress={onHarvested} disabled={busy} />
           </View>
         ) : null}
         <View style={{ flexGrow: 1 }}>

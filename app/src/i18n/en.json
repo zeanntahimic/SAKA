@@ -176,6 +176,10 @@
     "myCrops": {
       "title": "Track your planted crops",
       "body": "Add the crops you planted to My Crops. SAKA works out the harvest date and reminds you before it. You need a free account."
+    },
+    "checkPlanting": {
+      "title": "Check the weather before planting",
+      "body": "SAKA compares the next 7 days of weather at your farm with what this crop needs, and tells you if it is a good time to plant. You need a free account."
     }
   },
   "myCrops": {
@@ -245,5 +249,62 @@
     "Nov",
     "Dec"
   ],
-  "dayShort": "{{month}} {{day}}"
+  "dayShort": "{{month}} {{day}}",
+  "weather": {
+    "plantingCheck": "Planting check",
+    "plantingCheckIntro": "See if the next 7 days of weather at your farm suit this crop.",
+    "checkPlanting": "Check planting",
+    "checkAgain": "Check again",
+    "notAvailable": "Weather check is not available for this crop.",
+    "nextDays_one": "Next {{count}} day: {{min}}–{{max}}°C and {{rain}} mm rain.",
+    "nextDays_other": "Next {{count}} days: {{min}}–{{max}}°C and {{rain}} mm rain.",
+    "reason": {
+      "ideal": "Within {{crop}}'s ideal range. A good time to plant.",
+      "caution": "Strong wind or heavy rain is possible. Plant with care.",
+      "notIdeal_one": "{{count}} day is outside {{crop}}'s ideal temperature or rainfall. Plant with care.",
+      "notIdeal_other": "{{count}} days are outside {{crop}}'s ideal temperature or rainfall. Plant with care.",
+      "storm": "A storm is forecast. Wait before planting."
+    },
+    "result": {
+      "Recommended": "Recommended",
+      "Moderately Recommended": "Moderately Recommended",
+      "Not Recommended": "Not Recommended",
+      "Not Recommended yet": "Not Recommended yet"
+    },
+    "forecastFrom": "Forecast from {{date}}",
+    "lastSavedForecast": "We couldn't get a new forecast. Using the last saved forecast from {{date}}.",
+    "dateTime": "{{day}}, {{time}} {{half}}",
+    "checkHarvest": "Check harvest",
+    "checkHarvestTitle": "Check harvest",
+    "checking": "Checking the weather...",
+    "plantedDay": "Planted {{date}} · Day {{day}}",
+    "harvestHeadline": {
+      "Recommended": "Ready to harvest",
+      "Moderately Recommended": "Harvest early",
+      "Not Recommended yet": "Not ready yet",
+      "Not Recommended": "Not ready yet"
+    },
+    "harvestIn_one": "Your estimated harvest date is {{date}}, in {{count}} day.",
+    "harvestIn_other": "Your estimated harvest date is {{date}}, in {{count}} days.",
+    "harvestToday": "Your estimated harvest date is today.",
+    "harvestPassed": "Your estimated harvest date was {{date}}.",
+    "stormExpected": "Storm expected {{day}}",
+    "stormBody": "Strong winds or heavy rain are forecast.",
+    "advice": {
+      "Harvest early if mature": "Harvest early if mature.",
+      "Protect your crop": "Protect your crop."
+    },
+    "harvestedNote": "Harvested crops move out of My Crops.",
+    "markHarvested": "Mark as harvested",
+    "notYet": "Not yet"
+  },
+  "weekdays": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ]
 }

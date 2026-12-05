@@ -1,7 +1,7 @@
 /**
  * My Crops (UC4, wireframes wf_05 and wf_05a): planted crops with growth progress and estimated harvest
  * dates, Edit date, Remove (asks first), Harvested, and the auto-clear notice.
- * "Check Harvest" comes with UC9 (Weather-Based Farming Recommendation).
+ * "Check harvest" opens the harvest check (UC9, wireframe wf_18).
  */
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -92,6 +92,9 @@ export default function MyCropsScreen() {
             busy={busyId === entry.entry_id}
             onEditDate={() =>
               router.push({ pathname: '/farmer/my-crops/edit/[entryId]', params: { entryId: String(entry.entry_id) } })
+            }
+            onCheckHarvest={() =>
+              router.push({ pathname: '/farmer/my-crops/harvest/[entryId]', params: { entryId: String(entry.entry_id) } })
             }
             onRemove={() => confirmRemove(entry.entry_id)}
             // Harvested is removed without asking (CLAUDE.md "My Crops").

@@ -4,7 +4,7 @@
  *
  * Save / Saved (UC3) is at the top right.
  * "I planted this" (UC4) is at the bottom.
- * Added later with their use cases: Planting check (UC9), "Get a plan" (UC8).
+ * Planting check (UC9) is under the facts. Added later: "Get a plan" (UC8).
  */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -21,6 +21,7 @@ import { useSettings } from '@/state/settings';
 
 import { AppText } from './AppText';
 import { PlantedButton } from './PlantedButton';
+import { PlantingCheckCard } from './PlantingCheckCard';
 import { SaveButton } from './SaveButton';
 import { cardShadow, colors, headerGradient, minTouchSize, radii, radius, spacing } from './theme';
 
@@ -106,6 +107,8 @@ export function CropDetails({ cropId }: { cropId: number }) {
               label={t('crops.idealTemp')}
             />
           </View>
+
+          <PlantingCheckCard crop={crop} />
 
           <View style={styles.card}>
             <AppText>

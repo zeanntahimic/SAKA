@@ -19,11 +19,12 @@ router = APIRouter(prefix="/usage", tags=["usage"])
 CROP_VIEW = "crop view"
 SAVE = "save"
 SEARCH_NO_RESULTS = "search no results"
-# Recorded by the backend itself (business/my_crops.py), not sent by the app:
+# Recorded by the backend itself (business/my_crops.py and others), not sent by the app:
 ADD_TO_MY_CROPS = "add to My Crops"
 HARVESTED = "harvested"
 REMOVED = "removed"
 AUTO_CLEARED = "auto-cleared"
+WEATHER_CHECK = "weather check"  # business/weather_recommendation.py
 CROP_EVENTS = {CROP_VIEW, SAVE}  # events about one crop: crop_id needed, no search text
 
 MAX_SEARCH_TEXT = 60

@@ -470,7 +470,7 @@ Done: Supabase schema + grants + seed (thresholds, Cebu seasons, 10 locations); 
 **MVP: one complete loop.** A farmer signs up, finds a crop, checks the weather, plants it, tracks it, and gets reminded at harvest; an admin keeps the crop list up to date.
 
 1. ~~Expo app skeleton~~ (done 5 Dec 2026).
-2. ~~UC1 Authentication: farmer sign-up and log in with OTP only~~ (code done 5 Dec 2026: `backend/business/auth.py`, `services/otp.py`, `app/src/app/guest/login.tsx`, `verify.tsx`; the developer preview was removed). Still to test on a phone with Supabase test phone numbers. **Skipped** for now: invite-link admin sign-up, farmer Quick Tour after sign-up, clearing offline data on log out (comes with UC2/UC3).
+2. ~~UC1 Authentication: farmer sign-up and log in with OTP only~~ (code done 5 Dec 2026: `backend/business/auth.py`, `services/otp.py`, `app/src/app/guest/login.tsx`, `verify.tsx`; the developer preview was removed; tested on a phone 5 Dec 2026 with a Supabase test phone number: sign-up, log in, log out, lock after 5 wrong codes). **Skipped** for now: invite-link admin sign-up, farmer Quick Tour after sign-up, clearing offline data on log out (comes with UC2/UC3).
 3. UC2 Searching (search, filters, crop details).
 4. UC3 Saved and Unsaved Crops.
 5. UC4 Track My Crops (harvest math, edit date, remove, harvested, auto-clear).

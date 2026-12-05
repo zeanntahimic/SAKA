@@ -70,24 +70,27 @@ export default function FarmerHomeScreen() {
 
   return (
     <Screen>
-      <View style={styles.sectionTitle}>
-        <AppText variant="title" accessibilityRole="header" style={{ flexShrink: 1 }}>
-          {greeting}
-        </AppText>
-        <View style={styles.headerButtons}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push('/farmer/home/calendar')}
-            style={styles.alertsButton}>
-            <AppText style={{ color: colors.primary, fontWeight: '700' }}>{t('nav.calendar')}</AppText>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push('/farmer/home/alerts')}
-            style={styles.alertsButton}>
-            <AppText style={{ color: colors.primary, fontWeight: '700' }}>{t('alerts.title')}</AppText>
-          </Pressable>
-        </View>
+      <AppText variant="title" accessibilityRole="header">
+        {greeting}
+      </AppText>
+      {/* Calendar and Alerts side by side, the same size, under the greeting. */}
+      <View style={styles.headerButtons}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/farmer/home/calendar')}
+          style={styles.alertsButton}>
+          <AppText numberOfLines={1} style={{ color: colors.primary, fontWeight: '700' }}>
+            {t('nav.calendar')}
+          </AppText>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/farmer/home/alerts')}
+          style={styles.alertsButton}>
+          <AppText numberOfLines={1} style={{ color: colors.primary, fontWeight: '700' }}>
+            {t('alerts.title')}
+          </AppText>
+        </Pressable>
       </View>
 
       {weather ? (
@@ -208,9 +211,11 @@ const styles = StyleSheet.create({
   storm: { backgroundColor: colors.dangerSoft, borderColor: colors.error },
   caution: { backgroundColor: colors.warningSoft, borderColor: colors.warning },
   sectionTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
-  headerButtons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: spacing.sm, flexShrink: 1 },
+  headerButtons: { flexDirection: 'row', gap: spacing.sm },
   alertsButton: {
+    flex: 1,
     minHeight: minTouchSize,
+    alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
     borderRadius: radii.chip,

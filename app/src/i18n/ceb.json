@@ -334,7 +334,18 @@
     "nothingUpcoming": "Walay umaabot sa sunod 30 ka adlaw.",
     "offline": "Wala kay internet. Katapusang na-update ang kalendaryo niadtong {{date}}.",
     "previousMonth": "Miaging bulan",
-    "nextMonth": "Sunod nga bulan"
+    "nextMonth": "Sunod nga bulan",
+    "filterCrop": "Tanom",
+    "filterEvent": "Panghitabo",
+    "filterSeason": "Panahon",
+    "eventCount_one": "{{count}} ka panghitabo",
+    "eventCount_other": "{{count}} ka panghitabo",
+    "inDays_one": "Sa {{count}} ka adlaw",
+    "inDays_other": "Sa {{count}} ka adlaw",
+    "noEventsDay": "Walay panghitabo niini nga adlaw.",
+    "notOnPhone": "Kini nga tanom wala natipigi sa imong telepono.",
+    "eventCount": "{{count}} ka panghitabo",
+    "inDays": "Sa {{count}} ka adlaw"
   },
   "alerts": {
     "title": "Mga Alerto",

@@ -74,12 +74,20 @@ export default function FarmerHomeScreen() {
         <AppText variant="title" accessibilityRole="header" style={{ flexShrink: 1 }}>
           {greeting}
         </AppText>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/farmer/home/alerts')}
-          style={styles.alertsButton}>
-          <AppText style={{ color: colors.primary, fontWeight: '700' }}>{t('alerts.title')}</AppText>
-        </Pressable>
+        <View style={styles.headerButtons}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/farmer/home/calendar')}
+            style={styles.alertsButton}>
+            <AppText style={{ color: colors.primary, fontWeight: '700' }}>{t('nav.calendar')}</AppText>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/farmer/home/alerts')}
+            style={styles.alertsButton}>
+            <AppText style={{ color: colors.primary, fontWeight: '700' }}>{t('alerts.title')}</AppText>
+          </Pressable>
+        </View>
       </View>
 
       {weather ? (
@@ -200,6 +208,7 @@ const styles = StyleSheet.create({
   storm: { backgroundColor: colors.dangerSoft, borderColor: colors.error },
   caution: { backgroundColor: colors.warningSoft, borderColor: colors.warning },
   sectionTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+  headerButtons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: spacing.sm, flexShrink: 1 },
   alertsButton: {
     minHeight: minTouchSize,
     justifyContent: 'center',

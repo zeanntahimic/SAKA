@@ -334,7 +334,18 @@
     "nothingUpcoming": "Nothing coming up in the next 30 days.",
     "offline": "You're offline. Calendar last updated on {{date}}.",
     "previousMonth": "Previous month",
-    "nextMonth": "Next month"
+    "nextMonth": "Next month",
+    "filterCrop": "Crop",
+    "filterEvent": "Event",
+    "filterSeason": "Season",
+    "eventCount_one": "{{count}} event",
+    "eventCount_other": "{{count}} events",
+    "inDays_one": "In {{count}} day",
+    "inDays_other": "In {{count}} days",
+    "noEventsDay": "Nothing on this day.",
+    "notOnPhone": "This crop is not saved on your phone.",
+    "eventCount": "{{count}} events",
+    "inDays": "In {{count}} days"
   },
   "alerts": {
     "title": "Alerts",

@@ -557,3 +557,14 @@ monthsShort,Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | De
 dayShort,{{month}} {{day}},{{month}} {{day}},,,yes
 weekdays,Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday,Domingo | Lunes | Martes | Miyerkules | Huwebes | Biyernes | Sabado,,,yes
 weekdaysMid,Sun | Mon | Tue | Wed | Thu | Fri | Sat,Dom | Lun | Mar | Miy | Huw | Biy | Sab,,,yes
+calendar.filterCrop,Crop,Tanom,,,yes
+calendar.filterEvent,Event,Panghitabo,,,yes
+calendar.filterSeason,Season,Panahon,,,yes
+calendar.eventCount_one,{{count}} event,{{count}} ka panghitabo,,,yes
+calendar.eventCount_other,{{count}} events,{{count}} ka panghitabo,,,yes
+calendar.inDays_one,In {{count}} day,Sa {{count}} ka adlaw,,,yes
+calendar.inDays_other,In {{count}} days,Sa {{count}} ka adlaw,,,yes
+calendar.noEventsDay,Nothing on this day.,Walay panghitabo niini nga adlaw.,,,yes
+calendar.notOnPhone,This crop is not saved on your phone.,Kini nga tanom wala natipigi sa imong telepono.,,,yes
+calendar.eventCount,{{count}} events,{{count}} ka panghitabo,,,yes
+calendar.inDays,In {{count}} days,Sa {{count}} ka adlaw,,,yes

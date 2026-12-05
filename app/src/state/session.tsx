@@ -13,6 +13,7 @@ import { clearCropLibrary } from '@/lib/cropLibrary';
 import { clearMyCropsCopy } from '@/lib/myCropsCopy';
 import { unregisterForPush } from '@/lib/pushNotifications';
 import { clearSavedCropsCopy } from '@/lib/savedCropsCopy';
+import { clearSeasonPeriodsCopy } from '@/lib/seasonPeriods';
 import { supabase } from '@/lib/supabase';
 
 export type AppRole = 'guest' | 'farmer' | 'admin' | 'master_admin';
@@ -79,6 +80,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     clearCropLibrary();
     clearSavedCropsCopy();
     clearMyCropsCopy();
+    clearSeasonPeriodsCopy();
   }
 
   return <SessionContext.Provider value={{ ...account, ready, logOut }}>{children}</SessionContext.Provider>;

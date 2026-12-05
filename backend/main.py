@@ -16,7 +16,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from business import auth, daily_jobs, my_crops, notifications, usage, weather_recommendation
+from business import auth, crops, daily_jobs, my_crops, notifications, usage, weather_recommendation
 from data.supabase_client import get_client
 from services import scheduler
 
@@ -37,6 +37,7 @@ app.include_router(usage.router)
 app.include_router(my_crops.router)
 app.include_router(weather_recommendation.router)
 app.include_router(notifications.router)
+app.include_router(crops.router)
 
 
 @app.get("/health")

@@ -23,3 +23,22 @@ def create_farmer(user_id: str, phone_number: str, psgc_code: str, language: str
 
 def update(user_id: str, fields: dict) -> None:
     get_client().table("users").update(fields).eq("user_id", user_id).execute()
+
+
+def ids_for_farmer_features() -> list[str]:
+    """Farmers and admins (admins also use farmer features): who gets a "New Crop Alert!"."""
+    rows = get_client().table("users").select("user_id").in_("role", ["farmer", "admin"]).execute().data
+    return [row["user_id"] for row in rows]
+
+
+def active_admin_ids() -> list[str]:
+    rows = get_client().table("users").select("user_id").eq("role", "admin").eq("admin_status", "Active").execute().data
+    return [row["user_id"] for row in rows]
+
+
+def display_name(user_id: str) -> str:
+    rows = get_client().table("users").select("first_name, last_name").eq("user_id", user_id).limit(1).execute().data
+    if not rows:
+        return "An admin"
+    name = " ".join(part for part in (rows[0].get("first_name"), rows[0].get("last_name")) if part)
+    return name or "An admin"

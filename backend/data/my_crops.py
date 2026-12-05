@@ -44,3 +44,8 @@ def harvest_on(day: date) -> list[dict]:
         .execute()
         .data
     )
+
+
+def for_crop(crop_id: int) -> list[dict]:
+    """Every farmer's entries of one crop (their harvest dates change when days_to_harvest changes)."""
+    return get_client().table("my_crops").select("*").eq("crop_id", crop_id).execute().data

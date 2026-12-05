@@ -360,5 +360,44 @@
       "auto-cleared": "Removed from My Crops",
       "other": "SAKA"
     }
+  },
+  "admin": {
+    "badge": "ADMIN",
+    "cropDatabase": "Crop Database",
+    "searchCrops": "Search crops",
+    "filter": "Show crops",
+    "filters": {
+      "all": "All {{count}}",
+      "visible": "Visible {{count}}",
+      "hidden": "Hidden {{count}}"
+    },
+    "visible": "Visible",
+    "hidden": "Hidden",
+    "editHint": "Opens the crop to edit",
+    "addCrop": "+ Add crop",
+    "addCropTitle": "Add crop",
+    "editCrop": "Edit crop",
+    "field": {
+      "name_english": "Crop name (English)",
+      "name_filipino": "Filipino name",
+      "name_cebuano": "Cebuano name",
+      "local_names": "Local names (optional)",
+      "planting_season_start": "Planting season starts",
+      "days_to_harvest": "Days to harvest",
+      "ideal_temp_min": "Ideal temp (min °C)",
+      "ideal_temp_max": "Ideal temp (max °C)",
+      "max_rainfall": "Max rainfall (mm per day, optional)",
+      "description_cebuano": "How to grow (Cebuano, optional)"
+    },
+    "localNamesHint": "Separate names with commas",
+    "chooseMonth": "Choose a month",
+    "showToFarmers": "Show to farmers",
+    "hiddenNote": "Hidden crops stay in the database",
+    "saveCrop": "Save crop",
+    "fieldError": {
+      "required": "Please fill this in.",
+      "invalid": "Please check this value.",
+      "duplicate": "Another crop already has this name."
+    }
   }
 }

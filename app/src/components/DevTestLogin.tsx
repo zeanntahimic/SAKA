@@ -6,6 +6,8 @@
  * Shown only when both are true:
  *   - the app runs in development (__DEV__); a real app build never shows it, and
  *   - app/.env.local sets EXPO_PUBLIC_DEV_TEST_PHONE (e.g. +639171234567) and EXPO_PUBLIC_DEV_TEST_CODE.
+ * A second button logs in as the test admin when EXPO_PUBLIC_DEV_TEST_ADMIN_PHONE is set too
+ * (that number must also be a Supabase test number with the same code).
  * Remove before release.
  */
 import { useState } from 'react';
@@ -20,6 +22,7 @@ import { ErrorText } from './ErrorText';
 import { colors, radius, spacing } from './theme';
 
 const TEST_PHONE = process.env.EXPO_PUBLIC_DEV_TEST_PHONE;
+const TEST_ADMIN_PHONE = process.env.EXPO_PUBLIC_DEV_TEST_ADMIN_PHONE;
 const TEST_CODE = process.env.EXPO_PUBLIC_DEV_TEST_CODE;
 
 export function DevTestLogin() {
@@ -28,18 +31,18 @@ export function DevTestLogin() {
 
   if (!__DEV__ || !TEST_PHONE || !TEST_CODE) return null;
 
-  async function logIn() {
+  async function logIn(phone: string) {
     setBusy(true);
     setError(null);
     try {
       try {
-        await apiPost('/auth/request-otp', { phone_number: TEST_PHONE, purpose: 'login' });
+        await apiPost('/auth/request-otp', { phone_number: phone, purpose: 'login' });
       } catch (err) {
         // A code was asked for less than 60 seconds ago: the test code still works, so go on.
         if (!(err instanceof ApiError && err.code === 'resend_too_soon')) throw err;
       }
       const tokens = await apiPost<{ access_token: string; refresh_token: string }>('/auth/verify-otp', {
-        phone_number: TEST_PHONE,
+        phone_number: phone,
         code: TEST_CODE,
       });
       await supabase.auth.setSession(tokens); // the app then opens the farmer screens by itself
@@ -62,7 +65,15 @@ export function DevTestLogin() {
       <AppText variant="small" muted>
         Developer only (not in the real app): log in with the test number {TEST_PHONE}.
       </AppText>
-      <BigButton variant="secondary" label={busy ? 'Logging in...' : 'Test log in'} onPress={logIn} disabled={busy} />
+      <BigButton variant="secondary" label={busy ? 'Logging in...' : 'Test log in'} onPress={() => logIn(TEST_PHONE)} disabled={busy} />
+      {TEST_ADMIN_PHONE ? (
+        <BigButton
+          variant="secondary"
+          label={busy ? 'Logging in...' : 'Test log in (admin)'}
+          onPress={() => logIn(TEST_ADMIN_PHONE)}
+          disabled={busy}
+        />
+      ) : null}
       {error ? <ErrorText text={error} /> : null}
     </View>
   );

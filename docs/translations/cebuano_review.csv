@@ -568,3 +568,6 @@ calendar.noEventsDay,Nothing on this day.,Walay panghitabo niini nga adlaw.,,,ye
 calendar.notOnPhone,This crop is not saved on your phone.,Kini nga tanom wala natipigi sa imong telepono.,,,yes
 calendar.eventCount,{{count}} events,{{count}} ka panghitabo,,,yes
 calendar.inDays,In {{count}} days,Sa {{count}} ka adlaw,,,yes
+alerts.newCount,{{count}} new,{{count}} bag-o,,,yes
+alerts.newCount_one,{{count}} new,{{count}} bag-o,,,yes
+alerts.newCount_other,{{count}} new,{{count}} bag-o,,,yes

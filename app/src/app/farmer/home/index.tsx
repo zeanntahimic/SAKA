@@ -15,6 +15,7 @@ import { AppText } from '@/components/AppText';
 import { BigButton } from '@/components/BigButton';
 import { Card } from '@/components/Card';
 import { HomeWeatherCard } from '@/components/HomeWeatherCard';
+import { IconButton } from '@/components/IconButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { Tag } from '@/components/Tag';
@@ -24,8 +25,10 @@ import { useCropLibrary } from '@/lib/cropLibrary';
 import { cropName } from '@/lib/cropText';
 import { daysBetween, todayIso } from '@/lib/dates';
 import { percentGrown } from '@/lib/myCropStage';
+import { countNewAlerts } from '@/lib/newAlerts';
 import { getHomeWeather, weekdayName, type HomeWeather, type WeatherLevel } from '@/lib/weatherCheck';
 import { useMyCrops } from '@/state/myCrops';
+import { useSession } from '@/state/session';
 import { useSettings } from '@/state/settings';
 
 /** Same advice words as the seasonal planting alerts (CLAUDE.md "Seasonal planting alerts"). */
@@ -62,6 +65,15 @@ export default function FarmerHomeScreen() {
   // Fresh weather each time Home is opened (the backend reuses a forecast for 3 hours, so this is cheap).
   useFocusEffect(loadWeather);
 
+  // The count on the bell, updated each time Home is shown (e.g. after coming back from Alerts).
+  const { userId } = useSession();
+  const [newAlerts, setNewAlerts] = useState(0);
+  useFocusEffect(
+    useCallback(() => {
+      if (userId) countNewAlerts(userId).then(setNewAlerts);
+    }, [userId]),
+  );
+
   const hour = new Date().getHours();
   const greeting = hour < 12 ? t('home.goodMorning') : hour < 18 ? t('home.goodAfternoon') : t('home.goodEvening');
   const month = new Date().getMonth() + 1;
@@ -70,27 +82,24 @@ export default function FarmerHomeScreen() {
 
   return (
     <Screen>
-      <AppText variant="title" accessibilityRole="header">
-        {greeting}
-      </AppText>
-      {/* Calendar and Alerts side by side, the same size, under the greeting. */}
-      <View style={styles.headerButtons}>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/farmer/home/calendar')}
-          style={styles.alertsButton}>
-          <AppText numberOfLines={1} style={{ color: colors.primary, fontWeight: '700' }}>
-            {t('nav.calendar')}
-          </AppText>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/farmer/home/alerts')}
-          style={styles.alertsButton}>
-          <AppText numberOfLines={1} style={{ color: colors.primary, fontWeight: '700' }}>
-            {t('alerts.title')}
-          </AppText>
-        </Pressable>
+      {/* Greeting on the left; Calendar and the Alerts bell (with the count of new alerts) on the right, as in Figma "02 Home". */}
+      <View style={styles.sectionTitle}>
+        <AppText variant="title" accessibilityRole="header" style={{ flexShrink: 1 }}>
+          {greeting}
+        </AppText>
+        <View style={styles.headerButtons}>
+          <IconButton
+            icon={{ ios: 'calendar', android: 'calendar_month', web: 'calendar_month' }}
+            label={t('nav.calendar')}
+            onPress={() => router.push('/farmer/home/calendar')}
+          />
+          <IconButton
+            icon={{ ios: 'bell', android: 'notifications', web: 'notifications' }}
+            label={newAlerts > 0 ? `${t('alerts.title')}, ${t('alerts.newCount', { count: newAlerts })}` : t('alerts.title')}
+            badge={newAlerts}
+            onPress={() => router.push('/farmer/home/alerts')}
+          />
+        </View>
       </View>
 
       {weather ? (
@@ -212,16 +221,6 @@ const styles = StyleSheet.create({
   caution: { backgroundColor: colors.warningSoft, borderColor: colors.warning },
   sectionTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   headerButtons: { flexDirection: 'row', gap: spacing.sm },
-  alertsButton: {
-    flex: 1,
-    minHeight: minTouchSize,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-    borderRadius: radii.chip,
-    backgroundColor: colors.surface,
-    boxShadow: cardShadow,
-  },
   sectionAction: { minHeight: minTouchSize, justifyContent: 'center', paddingLeft: spacing.md },
   cropTile: {
     width: 150,

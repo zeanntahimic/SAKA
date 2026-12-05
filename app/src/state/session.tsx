@@ -11,6 +11,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 
 import { clearCropLibrary } from '@/lib/cropLibrary';
 import { clearMyCropsCopy } from '@/lib/myCropsCopy';
+import { clearAlertsSeen } from '@/lib/newAlerts';
 import { unregisterForPush } from '@/lib/pushNotifications';
 import { clearSavedCropsCopy } from '@/lib/savedCropsCopy';
 import { clearSeasonPeriodsCopy } from '@/lib/seasonPeriods';
@@ -81,6 +82,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     clearSavedCropsCopy();
     clearMyCropsCopy();
     clearSeasonPeriodsCopy();
+    clearAlertsSeen();
   }
 
   return <SessionContext.Provider value={{ ...account, ready, logOut }}>{children}</SessionContext.Provider>;

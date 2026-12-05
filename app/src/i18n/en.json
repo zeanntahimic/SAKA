@@ -371,7 +371,10 @@
       "all-clear": "All clear",
       "season alert": "Planting season starts",
       "other": "SAKA"
-    }
+    },
+    "newCount": "{{count}} new",
+    "newCount_one": "{{count}} new",
+    "newCount_other": "{{count}} new"
   },
   "push": {
     "harvestIn3Days": "{{crop}} will be ready to harvest in 3 days.",

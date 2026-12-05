@@ -371,7 +371,10 @@
       "all-clear": "Normal na ang panahon",
       "season alert": "Nagsugod na ang panahon sa pagtanom",
       "other": "SAKA"
-    }
+    },
+    "newCount": "{{count}} bag-o",
+    "newCount_one": "{{count}} bag-o",
+    "newCount_other": "{{count}} bag-o"
   },
   "push": {
     "harvestIn3Days": "Ang {{crop}} maani na sulod sa 3 ka adlaw.",

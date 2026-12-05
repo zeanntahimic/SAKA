@@ -18,6 +18,7 @@ import { Screen } from '@/components/Screen';
 import { cardShadow, colors, minTouchSize, radii, spacing } from '@/components/theme';
 import { addDays, todayIso, toIsoDate } from '@/lib/dates';
 import { formatDay } from '@/lib/formatDay';
+import { markAlertsSeen } from '@/lib/newAlerts';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/state/session';
 
@@ -65,7 +66,10 @@ export default function AlertsScreen() {
         .limit(SHOWN),
     ).then(({ data, error }) => {
       setOffline(!!error);
-      if (!error) setItems((data ?? []) as Notification[]);
+      if (!error) {
+        setItems((data ?? []) as Notification[]);
+        markAlertsSeen(userId); // the red count on the Home bell goes back to 0
+      }
     });
   }, [userId]);
 

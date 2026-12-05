@@ -27,7 +27,7 @@ def due_for_auto_clear(today: date) -> list[dict]:
     return (
         get_client()
         .table("my_crops")
-        .select("entry_id, user_id, crop_id, users(psgc_code)")
+        .select("entry_id, user_id, crop_id, users(psgc_code), crops(name_english, name_cebuano)")
         .lte("auto_clear_date", today.isoformat())
         .execute()
         .data
@@ -35,5 +35,12 @@ def due_for_auto_clear(today: date) -> list[dict]:
 
 
 def harvest_on(day: date) -> list[dict]:
-    """Entries whose estimated harvest date is `day`."""
-    return get_client().table("my_crops").select("*").eq("estimated_harvest_date", day.isoformat()).execute().data
+    """Entries whose estimated harvest date is `day`, with the crop's names."""
+    return (
+        get_client()
+        .table("my_crops")
+        .select("*, crops(name_english, name_cebuano)")
+        .eq("estimated_harvest_date", day.isoformat())
+        .execute()
+        .data
+    )

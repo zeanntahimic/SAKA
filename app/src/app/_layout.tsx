@@ -7,6 +7,9 @@ import '@/i18n';
 
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+
+import { listenForNotificationTaps, registerForPush } from '@/lib/pushNotifications';
 
 import { MyCropsProvider } from '@/state/myCrops';
 import { SavedCropsProvider } from '@/state/savedCrops';
@@ -14,7 +17,14 @@ import { SessionProvider, useSession } from '@/state/session';
 import { SettingsProvider } from '@/state/settings';
 
 function RoleRoutes() {
-  const { role } = useSession();
+  const { role, userId } = useSession();
+
+  // Push notifications (UC5): register this phone after log in; open the right screen when one is tapped.
+  useEffect(() => {
+    if (userId) registerForPush();
+  }, [userId]);
+  useEffect(() => listenForNotificationTaps(), []);
+
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />

@@ -11,6 +11,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 
 import { clearCropLibrary } from '@/lib/cropLibrary';
 import { clearMyCropsCopy } from '@/lib/myCropsCopy';
+import { unregisterForPush } from '@/lib/pushNotifications';
 import { clearSavedCropsCopy } from '@/lib/savedCropsCopy';
 import { supabase } from '@/lib/supabase';
 
@@ -71,7 +72,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function logOut() {
-    // Logging out clears the offline crop library and saved lists (Saved Crops, My Crops) from the phone.
+    // Logging out clears the offline crop library and saved lists (Saved Crops, My Crops) from the phone,
+    // and this phone stops getting the user's push notifications (done first, while still logged in).
+    await unregisterForPush();
     await supabase.auth.signOut();
     clearCropLibrary();
     clearSavedCropsCopy();

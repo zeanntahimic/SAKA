@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 import main
 from access import CurrentUser, get_current_user
 from business import my_crops as mc
-from data import app_config, crops, my_crops, usage_events
+from data import app_config, crops, harvest_reminders, my_crops, usage_events
 from services import clock
 
 TODAY = date(2026, 12, 5)
@@ -62,6 +62,8 @@ class FakeDb:
         monkeypatch.setattr(my_crops, "update", self.update)
         monkeypatch.setattr(my_crops, "delete", lambda entry_id: self.entries.pop(entry_id))
         monkeypatch.setattr(usage_events, "add", lambda **event: self.events.append(event))
+        self.reminders: dict[int, list] = {}
+        monkeypatch.setattr(harvest_reminders, "replace_for_entry", lambda entry_id, rows: self.reminders.__setitem__(entry_id, rows))
 
     def add(self, entry):
         entry = {**entry, "entry_id": self.next_id}
@@ -171,3 +173,18 @@ def test_warning_goes_to_entries_harvested_23_days_ago(monkeypatch):
     monkeypatch.setattr(my_crops, "harvest_on", lambda day: asked.append(day) or [])
     mc.entries_to_warn(TODAY)
     assert asked == [date(2026, 11, 12)]
+
+
+def test_adding_schedules_the_two_harvest_reminders(db):
+    entry = client.post("/my-crops", json={"crop_id": 4, "planting_date": "2026-12-01"}).json()["entry"]  # harvest 5 Jan
+    assert [(row["reminder_type"], row["send_date"]) for row in db.reminders[entry["entry_id"]]] == [
+        ("3 days before", "2027-01-02"),
+        ("on the date", "2027-01-05"),
+    ]
+
+
+def test_editing_the_date_moves_the_reminders_and_skips_past_days(db):
+    entry = client.post("/my-crops", json={"crop_id": 4, "planting_date": "2026-12-01"}).json()["entry"]
+    client.patch(f"/my-crops/{entry['entry_id']}", json={"planting_date": "2026-11-02"})  # harvest 7 Dec 2026
+    # "3 days before" (4 Dec) has passed, so only the harvest-day reminder is kept.
+    assert db.reminders[entry["entry_id"]] == [{"entry_id": entry["entry_id"], "reminder_type": "on the date", "send_date": "2026-12-07"}]

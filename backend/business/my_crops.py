@@ -10,7 +10,8 @@ Rules:
   * The same crop can be added more than once (separate entries).
 
 The app reads its own entries straight from Supabase; every change goes through these routes.
-The 6:00 AM warning push and the daily auto-clear run are scheduled in UC5 (services/scheduler.py).
+Harvest reminders are scheduled here (business/harvest_notifications.py); the 6:00 AM warning push
+and the daily auto-clear run in business/daily_jobs.py (UC5).
 """
 
 import math
@@ -20,7 +21,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from access import FARMER, CurrentUser, require
-from business import usage
+from business import harvest_notifications, usage
 from data import app_config, crops, my_crops, usage_events
 from services import clock
 
@@ -108,6 +109,7 @@ def add_planted_crop(body: AddRequest, user: CurrentUser = Depends(require(FARME
             **dates,
         }
     )
+    harvest_notifications.schedule_for_entry(entry, today)
     record(usage.ADD_TO_MY_CROPS, crop["crop_id"], user.psgc_code)
     already_ready = date.fromisoformat(dates["estimated_harvest_date"]) < today
     return {"entry": entry, "already_ready": already_ready, "message": ALREADY_READY if already_ready else None}
@@ -122,6 +124,7 @@ def edit_planting_date(entry_id: int, body: EditDateRequest, user: CurrentUser =
     crop = crops.get(entry["crop_id"])
     dates = harvest_dates(planting_date, crop["days_to_harvest"], early_share())
     updated = my_crops.update(entry_id, {**dates, "status": GROWING})
+    harvest_notifications.schedule_for_entry(updated, today)
     already_ready = date.fromisoformat(dates["estimated_harvest_date"]) < today
     return {"entry": updated, "already_ready": already_ready, "message": ALREADY_READY if already_ready else None}
 
@@ -157,7 +160,7 @@ def keep_tracking(entry_id: int, user: CurrentUser = Depends(require(FARMER))):
 
 
 # ---------------------------------------------------------------------------
-# Daily jobs (run by the Scheduler from UC5)
+# Daily jobs (run at 6:00 AM by business/daily_jobs.py)
 # ---------------------------------------------------------------------------
 
 

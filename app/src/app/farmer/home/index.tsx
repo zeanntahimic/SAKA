@@ -2,7 +2,8 @@
  * Farmer home (wireframe wf_02, Figma draft "02 Home"): greeting, weather for the farm location with the
  * next four days, a storm warning (SAKA's own thresholds, next 3 days), a short list of My Crops with
  * days left to harvest, and crops whose planting season starts this month.
- * Not here yet (their features come later): the notification bell (Alerts), "Suggest a crop" (UC7),
+ * "Alerts" at the top right opens the notifications list (wf_07, UC5).
+ * Not here yet (their features come later): "Suggest a crop" (UC7),
  * and the farmer's name (farmers do not enter a name at sign-up).
  */
 import { router, useFocusEffect } from 'expo-router';
@@ -69,9 +70,17 @@ export default function FarmerHomeScreen() {
 
   return (
     <Screen>
-      <AppText variant="title" accessibilityRole="header">
-        {greeting}
-      </AppText>
+      <View style={styles.sectionTitle}>
+        <AppText variant="title" accessibilityRole="header" style={{ flexShrink: 1 }}>
+          {greeting}
+        </AppText>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/farmer/home/alerts')}
+          style={styles.alertsButton}>
+          <AppText style={{ color: colors.primary, fontWeight: '700' }}>{t('alerts.title')}</AppText>
+        </Pressable>
+      </View>
 
       {weather ? (
         <HomeWeatherCard weather={weather} />
@@ -190,6 +199,14 @@ const styles = StyleSheet.create({
   storm: { backgroundColor: colors.dangerSoft, borderColor: colors.error },
   caution: { backgroundColor: colors.warningSoft, borderColor: colors.warning },
   sectionTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  alertsButton: {
+    minHeight: minTouchSize,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.md,
+    borderRadius: radii.chip,
+    backgroundColor: colors.surface,
+    boxShadow: cardShadow,
+  },
   sectionAction: { minHeight: minTouchSize, justifyContent: 'center', paddingLeft: spacing.md },
   cropTile: {
     width: 150,

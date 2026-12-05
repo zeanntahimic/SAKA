@@ -339,5 +339,26 @@
     "Thu",
     "Fri",
     "Sat"
-  ]
+  ],
+  "alerts": {
+    "title": "Alerts",
+    "filter": "Show alerts",
+    "filters": {
+      "all": "All",
+      "weather": "Weather",
+      "harvest": "Harvest",
+      "season": "Season"
+    },
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier",
+    "none": "No alerts yet. Harvest reminders and weather alerts will show here.",
+    "noneForFilter": "No alerts of this kind yet.",
+    "type": {
+      "harvest reminder": "Harvest reminder",
+      "auto-clear warning": "Did you harvest?",
+      "auto-cleared": "Removed from My Crops",
+      "other": "SAKA"
+    }
+  }
 }

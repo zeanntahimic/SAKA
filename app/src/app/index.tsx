@@ -1,7 +1,8 @@
 /**
- * Launch screen (wireframe wf_00): logo, name and tagline, then it moves on to the
+ * Launch screen (wireframe wf_00): SAKA logo and tagline, then it moves on to the
  * first screen for the user's role (the log in page for guests).
  */
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -27,10 +28,13 @@ export default function LaunchScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.logo}>
-        <AppText variant="small">LOGO</AppText>
-      </View>
-      <AppText variant="title">{t('app.name')}</AppText>
+      <Image
+        source={require('../../assets/brand/saka_logo_green.svg')}
+        style={styles.logo}
+        contentFit="contain"
+        accessible
+        accessibilityLabel={t('app.name')}
+      />
       <AppText muted>{t('app.tagline')}</AppText>
       <AppText variant="small" muted style={styles.languages}>
         {t('language.english')} · {t('language.cebuano')}
@@ -49,15 +53,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     padding: spacing.lg,
   },
-  logo: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.sm,
-  },
+  logo: { width: 228, height: 68, marginBottom: spacing.sm }, // same shape as the logo file: 221.3 x 66
   languages: { marginTop: spacing.xl },
 });

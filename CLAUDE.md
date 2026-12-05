@@ -491,5 +491,6 @@ Write small tests for the rule engine, harvest date math, OTP limits, auto-clear
 - Use the exact user-facing messages quoted in this file (translate to Cebu-Bisaya in `ceb.json`; keep English as written).
 - No emoji in the UI. Accessible controls (real buttons, labels, ≥44 px).
 - Look: colors, corner rounding and shadows in `app/src/components/theme.ts` come from the old Figma draft (frame "01 Welcome – Log In / Sign Up", 5 Dec 2026); icons from the draft are in `app/assets/icons/`. Content still follows the wireframes and this file. Text stays larger than the draft (farmers), and the phone's own font is used (Inter not added).
+- Logo: the team's SAKA logo files are in `app/assets/brand/` (brand green `#3F5A36`). App icon = `app_icon_1024`, Android adaptive foreground = `android_adaptive_foreground_1024` on `#3F5A36`, splash = `saka_icon_white` on `#3F5A36`, log in header = `saka_logo_white`, launch screen = `saka_logo_green`, browser tab = `app_icon_rounded_1024`. PNGs in `app/assets/images/` were made from these SVGs; remake them if the logo changes.
 - Never put API keys in the app; AI, SMS and push keys live only in the backend `.env`.
 - Keep the layer rule: screens → backend business modules → services → data repositories.

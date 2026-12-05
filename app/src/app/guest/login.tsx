@@ -137,18 +137,17 @@ export default function LoginScreen() {
       keyboardShouldPersistTaps="handled">
       {/* Green header: logo, name, tagline, language */}
       <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
-        <View style={styles.brand}>
-          <View style={styles.logoTile}>
-            <Image source={require('../../../assets/icons/seedling.svg')} style={styles.logo} contentFit="contain" />
-          </View>
-          <View>
-            <AppText variant="heading" style={styles.brandName}>
-              {t('app.name')}
-            </AppText>
-            <AppText variant="small" style={styles.onGreenFaint}>
-              {t('app.subtitle')}
-            </AppText>
-          </View>
+        <View style={{ gap: spacing.xs }}>
+          <Image
+            source={require('../../../assets/brand/saka_logo_white.svg')}
+            style={styles.logo}
+            contentFit="contain"
+            accessible
+            accessibilityLabel={t('app.name')}
+          />
+          <AppText variant="small" style={styles.onGreenFaint}>
+            {t('app.subtitle')}
+          </AppText>
         </View>
 
         <AppText variant="title" accessibilityRole="header" style={styles.onGreen}>
@@ -265,17 +264,7 @@ const styles = StyleSheet.create({
     paddingBottom: 72, // the green continues behind the top of the card, like the design
     gap: spacing.md,
   },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2 },
-  logoTile: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logo: { width: 26, height: 26 }, // the icon's own size in the design
-  brandName: { color: colors.onPrimary, fontSize: 24, fontWeight: '800', letterSpacing: 1 },
+  logo: { width: 161, height: 48 }, // SAKA logo (plant + name), same shape as the file: 221.3 x 66
   onGreen: { color: colors.onPrimary },
   onGreenFaint: { color: colors.onPrimary, opacity: 0.85 },
   body: { marginTop: -56, paddingHorizontal: spacing.md, gap: spacing.sm },

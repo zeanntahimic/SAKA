@@ -19,7 +19,6 @@ export const colors = {
   primarySoft: '#EEF4EA', // light green boxes, Log In / Sign Up switch
   codeBox: '#F2F9EE', // filled code boxes
   codeBoxBorder: '#9CCB8A',
-  accent: '#F4C542', // yellow logo tile
   onPrimary: '#FFFFFF',
   onPrimaryFaint: 'rgba(255,255,255,0.4)', // chip borders on the green header
   tag: '#F0E6D9', // beige tags (days to harvest)

@@ -5,7 +5,7 @@
  */
 import type { TFunction } from 'i18next';
 
-import { apiPost } from './api';
+import { apiGet, apiPost } from './api';
 
 export type WeatherResult = 'Recommended' | 'Moderately Recommended' | 'Not Recommended' | 'Not Recommended yet';
 export type WeatherLevel = 'Clear' | 'Caution' | 'Storm';
@@ -43,6 +43,22 @@ export function checkPlanting(cropId: number): Promise<PlantingCheck> {
 
 export function checkHarvest(entryId: number): Promise<HarvestCheck> {
   return apiPost<HarvestCheck>('/weather/harvest-check', { entry_id: entryId });
+}
+
+/** The home screen weather (wireframe wf_02). Not recorded as a weather check. */
+export type HomeWeather = {
+  location: { city_municipality: string | null; province: string | null };
+  now: { temperature: number | null; rain: number | null; wind: number | null };
+  days: { date: string; temp_max: number; temp_min: number; rain_total: number }[];
+  /** Level for the next 3 days, and when the first storm hour is (null when no storm). */
+  storm_level: WeatherLevel;
+  storm_expected: string | null;
+  /** Level for the next 7 days: the advice next to "In season this month" crops. */
+  planting_level: WeatherLevel;
+} & ForecastInfo;
+
+export function getHomeWeather(): Promise<HomeWeather> {
+  return apiGet<HomeWeather>('/weather/home');
 }
 
 /** Tag color for each result. */

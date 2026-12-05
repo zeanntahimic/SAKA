@@ -29,6 +29,10 @@ export class ApiError extends Error {
   }
 }
 
+export function apiGet<T>(path: string): Promise<T> {
+  return apiRequest<T>('GET', path);
+}
+
 export function apiPost<T>(path: string, body?: unknown): Promise<T> {
   return apiRequest<T>('POST', path, body);
 }
@@ -41,7 +45,7 @@ export function apiDelete(path: string): Promise<void> {
   return apiRequest<void>('DELETE', path);
 }
 
-async function apiRequest<T>(method: 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
+async function apiRequest<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
 

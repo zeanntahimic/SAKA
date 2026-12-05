@@ -171,3 +171,28 @@ def test_storm_after_3_days_does_not_count(fakes):
 def test_someone_elses_entry_is_404(fakes):
     add_entry(fakes, "2026-11-03", "2026-12-08", "2026-12-02", user="someone-else")
     assert client.post("/weather/harvest-check", json={"entry_id": 7}).status_code == 404
+
+
+# --- Home screen weather ------------------------------------------------------------------
+
+
+def test_home_weather_shows_now_four_days_and_levels(fakes):
+    row = saved_forecast(temp=28)
+    row["hourly_temperature"][9] = 29  # this hour
+    row["hourly_wind"][9 + 50] = 45    # caution in 50 hours (inside the 3 days)
+    fakes.forecast = row
+    body = client.get("/weather/home").json()
+    assert body["now"]["temperature"] == 29
+    assert [day["date"] for day in body["days"]] == ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"]
+    assert body["storm_level"] == "Caution" and body["storm_expected"] is None
+    assert body["planting_level"] == "Caution"
+    assert fakes.checks == [] and fakes.events == []  # not a weather check
+
+
+def test_home_weather_storm_gives_its_time(fakes):
+    row = saved_forecast()
+    row["hourly_wind"][9 + 20] = 80
+    fakes.forecast = row
+    body = client.get("/weather/home").json()
+    assert body["storm_level"] == "Storm"
+    assert datetime.fromisoformat(body["storm_expected"]) == datetime(2026, 12, 6, 5, tzinfo=clock.MANILA)

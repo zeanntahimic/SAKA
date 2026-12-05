@@ -9,7 +9,7 @@ The push copy of the result (sendResult) is added with the Push Notification Ser
 and the SMS copy with UC10.
 """
 
-from datetime import date
+from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -17,7 +17,7 @@ from pydantic import BaseModel
 from access import FARMER, CurrentUser, require
 from business import usage
 from business.my_crops import early_share, own_entry_or_404
-from data import app_config, crops, usage_events, weather_checks
+from data import app_config, crops, locations, usage_events, weather_checks
 from services import clock, weather_data, weather_rules
 from services.weather_rules import Thresholds
 
@@ -134,3 +134,53 @@ def crop_storm_advice(entry: dict, today: date) -> str:
     harvest = date.fromisoformat(entry["estimated_harvest_date"])
     total = max((harvest - planted).days, 1)
     return weather_rules.crop_advice((today - planted).days / total, early_share())
+
+
+# ---------------------------------------------------------------------------
+# Home screen weather (wireframe wf_02). Not a "weather check": nothing is recorded.
+# ---------------------------------------------------------------------------
+
+HOME_FORECAST_DAYS = 4  # the wireframe shows a four-day forecast; the rules still use 7 days (CLAUDE.md section 10)
+
+
+@router.get("/home")
+def home_weather(user: CurrentUser = Depends(require(FARMER))):
+    """Weather for the farmer's location: now, the next 4 days, the storm level for the next 3 days,
+    and the 7-day level used for the "In season this month" advice."""
+    forecast = forecast_for(user)
+    location = locations.get(user.psgc_code) or {}
+    now = clock.now()
+    limits = thresholds()
+
+    current = forecast.next_hours(now, 1)
+    upcoming = forecast.next_hours(now, window_days("harvest_window_days", DEFAULT_HARVEST_DAYS) * 24)
+    storm_hour = weather_rules.first_storm_hour(upcoming["wind"], upcoming["rain"], limits)
+    week = forecast.next_days(now.date(), window_days("planting_window_days", DEFAULT_PLANTING_DAYS))
+
+    days = []
+    for offset in range(1, HOME_FORECAST_DAYS + 1):
+        day = now.date() + timedelta(days=offset)
+        hours = forecast.next_days(day, 1)
+        if hours["temperature"]:
+            days.append(
+                {
+                    "date": day.isoformat(),
+                    "temp_max": round(max(hours["temperature"])),
+                    "temp_min": round(min(hours["temperature"])),
+                    "rain_total": round(sum(hours["rain"])),
+                }
+            )
+
+    return {
+        "location": {"city_municipality": location.get("city_municipality"), "province": location.get("province")},
+        "now": {
+            "temperature": round(current["temperature"][0]) if current["temperature"] else None,
+            "rain": round(current["rain"][0], 1) if current["rain"] else None,
+            "wind": round(current["wind"][0]) if current["wind"] else None,
+        },
+        "days": days,
+        "storm_level": weather_rules.weather_level(upcoming["wind"], upcoming["rain"], limits),
+        "storm_expected": forecast.time_of_hour(now, storm_hour).isoformat() if storm_hour is not None else None,
+        "planting_level": weather_rules.weather_level(week["wind"], week["rain"], limits),
+        **forecast_info(forecast),
+    }

@@ -306,5 +306,38 @@
     "Thursday",
     "Friday",
     "Saturday"
+  ],
+  "home": {
+    "goodMorning": "Good morning",
+    "goodAfternoon": "Good afternoon",
+    "goodEvening": "Good evening",
+    "placeToday": "{{place}} · Today",
+    "rainWind": "Rain {{rain}} mm · Wind {{wind}} km/h",
+    "rainMm": "{{mm}} mm",
+    "weatherSummary": "{{place}} today: {{temp}} degrees, rain {{rain}} millimeters, wind {{wind}} kilometers per hour.",
+    "cautionTitle": "Strong wind or heavy rain possible",
+    "cautionBody": "Check on your crops in the next few days.",
+    "stormBody": "Strong winds or heavy rain are forecast. Harvest mature crops early and protect your crops.",
+    "openMyCrops": "Opens My Crops",
+    "seeAll": "See all",
+    "noCropsYet": "No crops in My Crops yet. Find a crop you planted and tap \"I planted this\".",
+    "harvestIn_one": "Harvest in {{count}} day",
+    "harvestIn_other": "Harvest in {{count}} days",
+    "inSeason": "In season this month",
+    "browse": "Browse",
+    "nothingInSeason": "No crop's planting season starts this month.",
+    "seasonStartsNow": "Planting season starts now",
+    "goodTimeToPlant": "Good time to plant",
+    "plantWithCare": "Plant with care",
+    "waitBeforePlanting": "Wait before planting"
+  },
+  "weekdaysMid": [
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
   ]
 }

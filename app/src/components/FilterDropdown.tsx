@@ -44,6 +44,8 @@ export function FilterDropdown<T extends string>({ title, options, selected, onC
         <AppText
           variant="small"
           numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.6}
           style={[{ flexShrink: 1, fontWeight: '700' }, isOn && { color: colors.onPrimary }]}>
           {current?.label ?? title}
         </AppText>
@@ -103,7 +105,7 @@ export function FilterDropdown<T extends string>({ title, options, selected, onC
 
 /**
  * Puts the filter buttons side by side in one row, each the same width.
- * A label too long for its button (Large text, long Cebuano words) ends with "…".
+ * A label too long for its button (Large text, long Cebuano words) gets a smaller font so it shows in full.
  */
 export function FilterRow({ children }: { children: React.ReactNode }) {
   return <View style={styles.row}>{children}</View>;

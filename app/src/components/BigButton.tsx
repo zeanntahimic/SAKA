@@ -1,13 +1,13 @@
 /**
- * The large buttons from the wireframes ("Send code", "Create account", "+ Add to My Crops").
- *   primary   = the main action on a screen (filled)
- *   secondary = other actions (outlined)
- *   link      = small text action ("Continue as Guest")
+ * The large buttons from the design ("Send code", "Create Account", "Continue as Guest").
+ *   primary   = the main action on a screen (filled green)
+ *   secondary = other actions (green outline)
+ *   link      = text-only action ("Continue as Guest")
  */
 import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from './AppText';
-import { colors, minTouchSize, radius, spacing } from './theme';
+import { colors, minTouchSize, radii, spacing } from './theme';
 
 type Props = {
   label: string;
@@ -26,17 +26,10 @@ export function BigButton({ label, onPress, variant = 'primary', disabled = fals
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
-        variant === 'primary' && styles.primary,
-        variant === 'secondary' && styles.secondary,
-        variant === 'link' && styles.link,
+        styles[variant],
         (pressed || disabled) && { opacity: disabled ? 0.4 : 0.7 },
       ]}>
-      <AppText
-        style={[
-          styles.label,
-          variant === 'primary' && { color: colors.onPrimary },
-          variant === 'link' && styles.linkLabel,
-        ]}>
+      <AppText style={[styles.label, { color: variant === 'primary' ? colors.onPrimary : colors.primary }]}>
         {label}
       </AppText>
     </Pressable>
@@ -46,14 +39,13 @@ export function BigButton({ label, onPress, variant = 'primary', disabled = fals
 const styles = StyleSheet.create({
   base: {
     minHeight: minTouchSize,
-    borderRadius: radius,
+    borderRadius: radii.button,
     paddingHorizontal: spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
   primary: { backgroundColor: colors.primary },
-  secondary: { borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface },
+  secondary: { borderWidth: 1.5, borderColor: colors.primary, backgroundColor: colors.surface },
   link: { backgroundColor: 'transparent' },
   label: { fontWeight: '700', textAlign: 'center' },
-  linkLabel: { textDecorationLine: 'underline' },
 });

@@ -8,7 +8,7 @@ import { useSettings } from '@/state/settings';
 
 import { AppText } from './AppText';
 import { Tag } from './Tag';
-import { colors, minTouchSize, radius, spacing } from './theme';
+import { cardShadow, colors, minTouchSize, radii, radius, spacing } from './theme';
 
 export function CropCard({ crop, onPress }: { crop: Crop; onPress: () => void }) {
   const { t } = useTranslation();
@@ -51,7 +51,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.md,
     minHeight: minTouchSize,
-    borderRadius: radius + 4,
+    borderRadius: radii.card,
+    boxShadow: cardShadow,
     backgroundColor: colors.surface,
   },
   picture: {

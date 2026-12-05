@@ -1,11 +1,11 @@
-/** A labelled text box with large text, like "Mobile number" in the wireframes. */
+/** A labelled text box, like "Mobile number" in the design: light box, optional "+63 |" prefix. */
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { useSettings } from '@/state/settings';
 
 import { AppText } from './AppText';
 import { ErrorText } from './ErrorText';
-import { colors, fontSizes, minTouchSize, radius, spacing, textScale } from './theme';
+import { colors, fontSizes, minTouchSize, radii, spacing, textScale } from './theme';
 
 type Props = TextInputProps & {
   label: string;
@@ -17,15 +17,18 @@ type Props = TextInputProps & {
 export function TextField({ label, prefix, error, style, ...rest }: Props) {
   const { textSize } = useSettings();
   return (
-    <View style={{ gap: spacing.xs }}>
-      <AppText variant="small" muted>
-        {label}
-      </AppText>
+    <View style={{ gap: spacing.xs + 2 }}>
+      <FieldLabel text={label} />
       <View style={[styles.box, error ? styles.boxError : null]}>
-        {prefix ? <AppText style={styles.prefix}>{prefix}</AppText> : null}
+        {prefix ? (
+          <>
+            <AppText style={styles.prefix}>{prefix}</AppText>
+            <View style={styles.divider} />
+          </>
+        ) : null}
         <TextInput
           accessibilityLabel={label}
-          placeholderTextColor={colors.textMuted}
+          placeholderTextColor={colors.placeholder}
           style={[styles.input, { fontSize: fontSizes.body * textScale[textSize] }, style]}
           {...rest}
         />
@@ -35,19 +38,33 @@ export function TextField({ label, prefix, error, style, ...rest }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+/** The small bold label above a field ("Mobile number", "Farm location"). */
+export function FieldLabel({ text }: { text: string }) {
+  return (
+    <AppText variant="small" style={{ fontWeight: '700', color: colors.label }}>
+      {text}
+    </AppText>
+  );
+}
+
+export const fieldStyles = StyleSheet.create({
   box: {
     minHeight: minTouchSize,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius,
-    backgroundColor: colors.surface,
-    paddingHorizontal: spacing.md,
+    borderRadius: radii.input,
+    backgroundColor: colors.inputBackground,
+    paddingHorizontal: spacing.md - 2,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: spacing.sm + 2,
   },
-  boxError: { borderColor: colors.error },
-  prefix: { fontWeight: '700' },
+});
+
+const styles = StyleSheet.create({
+  box: fieldStyles.box,
+  boxError: { borderColor: colors.error, borderWidth: 1.5 },
+  prefix: { fontWeight: '600' },
+  divider: { width: 1, height: 22, backgroundColor: colors.border },
   input: { flex: 1, color: colors.text, paddingVertical: spacing.sm },
 });

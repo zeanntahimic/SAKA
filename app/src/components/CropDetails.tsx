@@ -18,7 +18,7 @@ import { recordUsage } from '@/lib/usage';
 import { useSettings } from '@/state/settings';
 
 import { AppText } from './AppText';
-import { colors, minTouchSize, radius, spacing } from './theme';
+import { cardShadow, colors, headerGradient, minTouchSize, radii, radius, spacing } from './theme';
 
 export function CropDetails({ cropId }: { cropId: number }) {
   const { t } = useTranslation();
@@ -52,7 +52,7 @@ export function CropDetails({ cropId }: { cropId: number }) {
 
   if (!crop) {
     return (
-      <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.primary }]} edges={['top']}>
+      <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.primaryDark }]} edges={['top']}>
         <View style={styles.header}>{back}</View>
         <View style={styles.body}>
           <AppText muted>{crop === null ? t('crops.notFound') : t('crops.loading')}</AppText>
@@ -69,7 +69,7 @@ export function CropDetails({ cropId }: { cropId: number }) {
   const hasTemp = crop.ideal_temp_min !== null && crop.ideal_temp_max !== null;
 
   return (
-    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.primary }]} edges={['top']}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.primaryDark }]} edges={['top']}>
       <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ flexGrow: 1 }}>
         <View style={styles.header}>
           {back}
@@ -138,7 +138,7 @@ function Fact({ value, label }: { value: string; label: string }) {
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   header: {
-    backgroundColor: colors.primary,
+    backgroundImage: headerGradient,
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.lg,
     gap: spacing.xs,
@@ -152,7 +152,9 @@ const styles = StyleSheet.create({
     padding: spacing.sm + 4,
     borderRadius: radius,
     backgroundColor: colors.surface,
+    boxShadow: cardShadow,
     gap: 2,
   },
-  card: { padding: spacing.md, borderRadius: radius + 4, backgroundColor: colors.surface, gap: spacing.xs },
+  card: { padding: spacing.md, borderRadius: radii.card,
+    boxShadow: cardShadow, backgroundColor: colors.surface, gap: spacing.xs },
 });

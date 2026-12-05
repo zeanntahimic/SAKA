@@ -1,24 +1,29 @@
 /**
- * Log In / Sign Up (wireframes wf_01 and wf_01b, UC1).
+ * Log In / Sign Up (wireframes wf_01 and wf_01b, UC1). Look: Figma draft frame "01 Welcome – Log In / Sign Up".
  *
  * Log In: mobile number -> "Send code" -> verify screen.
  * Sign Up: mobile number + farm location + optional SMS alerts + Terms -> "Create account" -> verify screen.
  * The backend (backend/business/auth.py) checks everything again and sends the SMS code.
  */
-import { router } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { Image } from 'expo-image';
+import { router, useFocusEffect } from 'expo-router';
+import { setStatusBarStyle } from 'expo-status-bar';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
 import { BigButton } from '@/components/BigButton';
+import { Card } from '@/components/Card';
 import { Checkbox } from '@/components/Checkbox';
-import { DevTestLogin } from '@/components/DevTestLogin';
 import { ChoiceChips } from '@/components/ChoiceChips';
+import { DevTestLogin } from '@/components/DevTestLogin';
 import { ErrorText } from '@/components/ErrorText';
-import { Screen } from '@/components/Screen';
-import { TextField } from '@/components/TextField';
-import { spacing } from '@/components/theme';
+import { SegmentedControl } from '@/components/SegmentedControl';
+import { SelectField } from '@/components/SelectField';
+import { FieldLabel, TextField } from '@/components/TextField';
+import { colors, headerGradient, spacing } from '@/components/theme';
 import { ApiError, apiPost } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { useSettings } from '@/state/settings';
@@ -38,6 +43,7 @@ function fieldFor(code: string): ErrorField {
 export default function LoginScreen() {
   const { t } = useTranslation();
   const { language, setLanguage } = useSettings();
+  const insets = useSafeAreaInsets();
 
   const [mode, setMode] = useState<Mode>('login');
   const [digits, setDigits] = useState(''); // the 10 digits after +63, e.g. "9171234567"
@@ -50,6 +56,14 @@ export default function LoginScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ field: ErrorField; text: string } | null>(null);
 
+  // White status bar text on the green header while this screen is showing.
+  useFocusEffect(
+    useCallback(() => {
+      setStatusBarStyle('light');
+      return () => setStatusBarStyle('dark');
+    }, []),
+  );
+
   // Farm locations come from the "locations" table (guests may read it).
   useEffect(() => {
     if (mode !== 'signup' || locations) return;
@@ -57,7 +71,13 @@ export default function LoginScreen() {
       .from('locations')
       .select('psgc_code, province, city_municipality')
       .order('city_municipality')
-      .then(({ data }) => setLocations(data ?? []));
+      .then(({ data }) => {
+        const rows = data ?? [];
+        setLocations(rows);
+        // With only one province in the list (Cebu for now), choose it already.
+        const provinceNames = [...new Set(rows.map((row) => row.province))];
+        if (provinceNames.length === 1) setProvince(provinceNames[0]);
+      });
   }, [mode, locations]);
 
   const provinces = useMemo(() => [...new Set((locations ?? []).map((l) => l.province))], [locations]);
@@ -111,20 +131,32 @@ export default function LoginScreen() {
   }
 
   return (
-    <Screen>
-      <View>
-        <AppText variant="heading">{t('app.name')}</AppText>
-        <AppText variant="small" muted>
-          {t('app.subtitle')}
-        </AppText>
-      </View>
-      <AppText variant="title">{t('app.tagline')}</AppText>
+    <ScrollView
+      style={styles.page}
+      contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }}
+      keyboardShouldPersistTaps="handled">
+      {/* Green header: logo, name, tagline, language */}
+      <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
+        <View style={styles.brand}>
+          <View style={styles.logoTile}>
+            <Image source={require('../../../assets/icons/seedling.svg')} style={styles.logo} contentFit="contain" />
+          </View>
+          <View>
+            <AppText variant="heading" style={styles.brandName}>
+              {t('app.name')}
+            </AppText>
+            <AppText variant="small" style={styles.onGreenFaint}>
+              {t('app.subtitle')}
+            </AppText>
+          </View>
+        </View>
 
-      <View style={{ gap: spacing.sm }}>
-        <AppText variant="small" muted>
-          {t('language.label')}
+        <AppText variant="title" accessibilityRole="header" style={styles.onGreen}>
+          {t('app.tagline')}
         </AppText>
+
         <ChoiceChips
+          tone="onDark"
           accessibilityLabel={t('language.label')}
           options={[
             { value: 'English', label: t('language.english') },
@@ -135,91 +167,117 @@ export default function LoginScreen() {
         />
       </View>
 
-      <ChoiceChips
-        accessibilityLabel={t('login.logInOrSignUp')}
-        options={[
-          { value: 'login', label: t('auth.logIn') },
-          { value: 'signup', label: t('auth.signUp') },
-        ]}
-        selected={mode}
-        onChange={switchMode}
-      />
-
-      <TextField
-        label={t('auth.mobileNumber')}
-        prefix="+63"
-        placeholder={t('auth.phonePlaceholder')}
-        keyboardType="number-pad"
-        textContentType="telephoneNumber"
-        autoComplete="tel"
-        maxLength={10}
-        value={digits}
-        // Keep digits only, and drop a leading 0 ("0917..." becomes "917...").
-        onChangeText={(text) => setDigits(text.replace(/\D/g, '').replace(/^0/, ''))}
-        error={error?.field === 'phone' ? error.text : null}
-      />
-
-      {mode === 'signup' ? (
-        <>
-          <View style={{ gap: spacing.sm }}>
-            <AppText variant="heading">{t('auth.farmLocation')}</AppText>
-            {locations === null ? (
-              <AppText muted>{t('auth.loadingLocations')}</AppText>
-            ) : (
-              <>
-                <AppText variant="small" muted>
-                  {t('auth.province')}
-                </AppText>
-                <ChoiceChips
-                  accessibilityLabel={t('auth.province')}
-                  options={provinces.map((p) => ({ value: p, label: p }))}
-                  selected={province ?? ''}
-                  onChange={(p) => {
-                    setProvince(p);
-                    setPsgcCode(null);
-                  }}
-                />
-                {province ? (
-                  <>
-                    <AppText variant="small" muted>
-                      {t('auth.cityMunicipality')}
-                    </AppText>
-                    <ChoiceChips
-                      accessibilityLabel={t('auth.cityMunicipality')}
-                      options={cities.map((c) => ({ value: c.psgc_code, label: c.city_municipality }))}
-                      selected={psgcCode ?? ''}
-                      onChange={setPsgcCode}
-                    />
-                  </>
-                ) : null}
-              </>
-            )}
-            {error?.field === 'location' ? <ErrorText text={error.text} /> : null}
-          </View>
-
-          <Checkbox
-            label={t('auth.smsAlerts')}
-            hint={t('auth.smsAlertsHint')}
-            checked={smsAlerts}
-            onChange={setSmsAlerts}
+      <View style={styles.body}>
+        <Card>
+          <SegmentedControl
+            accessibilityLabel={t('login.logInOrSignUp')}
+            options={[
+              { value: 'login', label: t('auth.logIn') },
+              { value: 'signup', label: t('auth.signUp') },
+            ]}
+            selected={mode}
+            onChange={switchMode}
           />
-          <Checkbox label={t('auth.terms')} checked={termsAccepted} onChange={setTermsAccepted} />
-          {error?.field === 'terms' ? <ErrorText text={error.text} /> : null}
-        </>
-      ) : null}
 
-      {error?.field === 'form' ? <ErrorText text={error.text} /> : null}
+          <TextField
+            label={t('auth.mobileNumber')}
+            prefix="+63"
+            placeholder={t('auth.phonePlaceholder')}
+            keyboardType="number-pad"
+            textContentType="telephoneNumber"
+            autoComplete="tel"
+            maxLength={10}
+            value={digits}
+            // Keep digits only, and drop a leading 0 ("0917..." becomes "917...").
+            onChangeText={(text) => setDigits(text.replace(/\D/g, '').replace(/^0/, ''))}
+            error={error?.field === 'phone' ? error.text : null}
+          />
 
-      <BigButton
-        label={busy ? t('auth.pleaseWait') : mode === 'signup' ? t('auth.createAccount') : t('auth.sendCode')}
-        onPress={submit}
-        disabled={busy}
-      />
+          {mode === 'signup' ? (
+            <>
+              <View style={{ gap: spacing.xs + 2 }}>
+                <FieldLabel text={t('auth.farmLocation')} />
+                {locations === null ? (
+                  <AppText muted>{t('auth.loadingLocations')}</AppText>
+                ) : (
+                  <View style={styles.locationRow}>
+                    <SelectField
+                      label={t('auth.province')}
+                      placeholder={t('auth.province')}
+                      cancelLabel={t('settings.cancel')}
+                      options={provinces.map((p) => ({ value: p, label: p }))}
+                      selected={province}
+                      onChange={(p) => {
+                        setProvince(p);
+                        setPsgcCode(null);
+                      }}
+                    />
+                    <SelectField
+                      label={t('auth.cityMunicipality')}
+                      placeholder={t('auth.cityMunicipality')}
+                      cancelLabel={t('settings.cancel')}
+                      options={cities.map((c) => ({ value: c.psgc_code, label: c.city_municipality }))}
+                      selected={psgcCode}
+                      onChange={setPsgcCode}
+                      disabled={!province}
+                    />
+                  </View>
+                )}
+                {error?.field === 'location' ? <ErrorText text={error.text} /> : null}
+              </View>
 
-      <BigButton variant="link" label={t('login.continueAsGuest')} onPress={() => router.push('/guest/browse')} />
+              <View>
+                <Checkbox
+                  label={t('auth.smsAlerts')}
+                  hint={t('auth.smsAlertsHint')}
+                  checked={smsAlerts}
+                  onChange={setSmsAlerts}
+                />
+                <Checkbox label={t('auth.terms')} checked={termsAccepted} onChange={setTermsAccepted} />
+                {error?.field === 'terms' ? <ErrorText text={error.text} /> : null}
+              </View>
+            </>
+          ) : null}
 
-      {/* TEMPORARY, development only: see src/components/DevTestLogin.tsx. */}
-      <DevTestLogin />
-    </Screen>
+          {error?.field === 'form' ? <ErrorText text={error.text} /> : null}
+
+          <BigButton
+            label={busy ? t('auth.pleaseWait') : mode === 'signup' ? t('auth.createAccount') : t('auth.sendCode')}
+            onPress={submit}
+            disabled={busy}
+          />
+        </Card>
+
+        <BigButton variant="link" label={t('login.continueAsGuest')} onPress={() => router.push('/guest/browse')} />
+
+        {/* TEMPORARY, development only: see src/components/DevTestLogin.tsx. */}
+        <DevTestLogin />
+      </View>
+    </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: colors.background },
+  header: {
+    backgroundImage: headerGradient,
+    paddingHorizontal: spacing.md + 6,
+    paddingBottom: 72, // the green continues behind the top of the card, like the design
+    gap: spacing.md,
+  },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2 },
+  logoTile: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  logo: { width: 26, height: 26 }, // the icon's own size in the design
+  brandName: { color: colors.onPrimary, fontSize: 24, fontWeight: '800', letterSpacing: 1 },
+  onGreen: { color: colors.onPrimary },
+  onGreenFaint: { color: colors.onPrimary, opacity: 0.85 },
+  body: { marginTop: -56, paddingHorizontal: spacing.md, gap: spacing.sm },
+  locationRow: { flexDirection: 'row', gap: spacing.sm },
+});

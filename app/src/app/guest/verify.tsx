@@ -14,7 +14,9 @@ import { AppText } from '@/components/AppText';
 import { BigButton } from '@/components/BigButton';
 import { ErrorText } from '@/components/ErrorText';
 import { Screen } from '@/components/Screen';
-import { TextField } from '@/components/TextField';
+import { Card } from '@/components/Card';
+import { OtpBoxes } from '@/components/OtpBoxes';
+import { FieldLabel } from '@/components/TextField';
 import { colors, radius, spacing } from '@/components/theme';
 import { ApiError, apiPost } from '@/lib/api';
 import { formatPhone } from '@/lib/phone';
@@ -95,15 +97,19 @@ export default function VerifyScreen() {
     return (
       <Screen title={t('auth.lockedTitle')}>
         <AppText>{t('auth.lockedBody')}</AppText>
-        <View style={styles.box} accessible accessibilityLabel={`${t('auth.tryAgainIn')} ${formatSeconds(lockSecondsLeft)}`}>
-          <AppText variant="small" muted>
-            {t('auth.tryAgainIn')}
-          </AppText>
-          <AppText variant="title">{formatSeconds(lockSecondsLeft)}</AppText>
+        <Card style={{ alignItems: 'center', gap: spacing.xs }}>
+          <View accessible accessibilityLabel={`${t('auth.tryAgainIn')} ${formatSeconds(lockSecondsLeft)}`} style={{ alignItems: 'center' }}>
+            <AppText variant="small" muted>
+              {t('auth.tryAgainIn')}
+            </AppText>
+            <AppText variant="title" style={{ color: colors.primaryDark, fontSize: 40, lineHeight: 48 }}>
+              {formatSeconds(lockSecondsLeft)}
+            </AppText>
+          </View>
           <AppText variant="small" muted>
             {t('auth.unlocksAt', { time: unlockTime })}
           </AppText>
-        </View>
+        </Card>
         <BigButton variant="secondary" label={t('auth.changeNumber')} onPress={() => router.back()} />
       </Screen>
     );
@@ -113,28 +119,28 @@ export default function VerifyScreen() {
     <Screen title={t('auth.verifyTitle')}>
       <AppText>{t('auth.sentTo', { phone: formatPhone(phone) })}</AppText>
 
-      <TextField
-        label={t('auth.codeLabel')}
-        placeholder="000000"
-        keyboardType="number-pad"
-        textContentType="oneTimeCode"
-        autoComplete="sms-otp"
-        maxLength={6}
-        value={code}
-        onChangeText={(text) => setCode(text.replace(/\D/g, ''))}
-        style={styles.codeInput}
-      />
-      {error ? <ErrorText text={error} /> : null}
+      <Card>
+        <View style={{ gap: spacing.xs + 2 }}>
+          <FieldLabel text={t('auth.enterCode')} />
+          <OtpBoxes
+            value={code}
+            onChange={setCode}
+            accessibilityLabel={t('auth.codeLabel')}
+            hasError={error !== null}
+          />
+        </View>
+        {error ? <ErrorText text={error} /> : null}
 
-      <BigButton label={busy ? t('auth.pleaseWait') : t('auth.verify')} onPress={verify} disabled={busy} />
+        <BigButton label={busy ? t('auth.pleaseWait') : t('auth.verify')} onPress={verify} disabled={busy} />
 
-      {resendSecondsLeft > 0 ? (
-        <AppText muted style={{ textAlign: 'center' }}>
-          {t('auth.resendIn', { time: formatSeconds(resendSecondsLeft) })}
-        </AppText>
-      ) : (
-        <BigButton variant="secondary" label={t('auth.resend')} onPress={resend} disabled={busy} />
-      )}
+        {resendSecondsLeft > 0 ? (
+          <AppText style={styles.resendWait}>
+            {t('auth.resendIn', { time: formatSeconds(resendSecondsLeft) })}
+          </AppText>
+        ) : (
+          <BigButton variant="secondary" label={t('auth.resend')} onPress={resend} disabled={busy} />
+        )}
+      </Card>
 
       <View style={styles.box}>
         <AppText style={{ fontWeight: '700' }}>{t('auth.didntGetIt')}</AppText>
@@ -153,7 +159,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     padding: spacing.md,
     borderRadius: radius,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.primarySoft,
   },
-  codeInput: { letterSpacing: 8, fontWeight: '700' },
+  resendWait: { textAlign: 'center', fontWeight: '600', color: colors.primary },
 });

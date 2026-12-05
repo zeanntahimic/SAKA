@@ -3,7 +3,8 @@
  * planting season start and how to grow. Read from the crop list saved on the phone, so it works offline.
  *
  * Save / Saved (UC3) is at the top right.
- * Added later with their use cases: "I planted this" (UC4), Planting check (UC9), "Get a plan" (UC8).
+ * "I planted this" (UC4) is at the bottom.
+ * Added later with their use cases: Planting check (UC9), "Get a plan" (UC8).
  */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -19,6 +20,7 @@ import { recordUsage } from '@/lib/usage';
 import { useSettings } from '@/state/settings';
 
 import { AppText } from './AppText';
+import { PlantedButton } from './PlantedButton';
 import { SaveButton } from './SaveButton';
 import { cardShadow, colors, headerGradient, minTouchSize, radii, radius, spacing } from './theme';
 
@@ -125,6 +127,7 @@ export function CropDetails({ cropId }: { cropId: number }) {
           ) : null}
         </View>
       </ScrollView>
+      <PlantedButton cropId={crop.crop_id} />
     </SafeAreaView>
   );
 }

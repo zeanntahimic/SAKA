@@ -1,0 +1,39 @@
+"""Data Access Layer for table D7 my_crops."""
+
+from datetime import date
+
+from data.supabase_client import get_client
+
+
+def add(entry: dict) -> dict:
+    return get_client().table("my_crops").insert(entry).execute().data[0]
+
+
+def get(entry_id: int) -> dict | None:
+    rows = get_client().table("my_crops").select("*").eq("entry_id", entry_id).limit(1).execute().data
+    return rows[0] if rows else None
+
+
+def update(entry_id: int, fields: dict) -> dict:
+    return get_client().table("my_crops").update(fields).eq("entry_id", entry_id).execute().data[0]
+
+
+def delete(entry_id: int) -> None:
+    get_client().table("my_crops").delete().eq("entry_id", entry_id).execute()
+
+
+def due_for_auto_clear(today: date) -> list[dict]:
+    """Entries whose auto_clear_date has arrived, with the owner's city (for anonymous usage totals)."""
+    return (
+        get_client()
+        .table("my_crops")
+        .select("entry_id, user_id, crop_id, users(psgc_code)")
+        .lte("auto_clear_date", today.isoformat())
+        .execute()
+        .data
+    )
+
+
+def harvest_on(day: date) -> list[dict]:
+    """Entries whose estimated harvest date is `day`."""
+    return get_client().table("my_crops").select("*").eq("estimated_harvest_date", day.isoformat()).execute().data

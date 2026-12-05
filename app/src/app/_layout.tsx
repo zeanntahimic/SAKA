@@ -8,6 +8,7 @@ import '@/i18n';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { MyCropsProvider } from '@/state/myCrops';
 import { SavedCropsProvider } from '@/state/savedCrops';
 import { SessionProvider, useSession } from '@/state/session';
 import { SettingsProvider } from '@/state/settings';
@@ -35,8 +36,10 @@ export default function RootLayout() {
     <SettingsProvider>
       <SessionProvider>
         <SavedCropsProvider>
-          <StatusBar style="dark" />
-          <RoleRoutes />
+          <MyCropsProvider>
+            <StatusBar style="dark" />
+            <RoleRoutes />
+          </MyCropsProvider>
         </SavedCropsProvider>
       </SessionProvider>
     </SettingsProvider>

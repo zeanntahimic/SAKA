@@ -14,7 +14,7 @@ import { Card } from './Card';
 import { spacing } from './theme';
 
 /** Which feature the guest tried. Each has its own title and explanation in the translation files. */
-export type AccountFeature = 'save' | 'savedCrops';
+export type AccountFeature = 'save' | 'savedCrops' | 'myCrops';
 
 type Props = {
   feature: AccountFeature;

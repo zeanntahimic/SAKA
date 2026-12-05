@@ -172,6 +172,78 @@
       "title": "Your saved crops",
       "body": "Save crops you are interested in, then open their growing guides quickly from here, even without internet. You need a free account."
     },
-    "notNow": "Not now"
-  }
+    "notNow": "Not now",
+    "myCrops": {
+      "title": "Track your planted crops",
+      "body": "Add the crops you planted to My Crops. SAKA works out the harvest date and reminds you before it. You need a free account."
+    }
+  },
+  "myCrops": {
+    "iPlantedThis": "I planted this",
+    "plantingDate": "Planting date",
+    "daysToHarvest_one": "{{count}} day to harvest",
+    "daysToHarvest_other": "{{count}} days to harvest",
+    "whenPlanted": "When did you plant it?",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "estimatedHarvest": "Estimated harvest",
+    "harvestWindow": "{{from}} to {{to}}",
+    "reminderNote": "We'll remind you at 6 AM, 3 days before and on the day.",
+    "alreadyReady": "This crop should already be ready to harvest.",
+    "invalidDate": "Please enter a valid planting date",
+    "addToMyCrops": "+ Add to My Crops",
+    "saveDate": "Save planting date",
+    "countPlanted_one": "{{count}} planted",
+    "countPlanted_other": "{{count}} planted",
+    "planted": "Planted {{date}}",
+    "percentGrown": "{{percent}}% grown",
+    "estHarvest": "Est. harvest",
+    "stage": {
+      "growing": "Growing",
+      "early window": "Early-harvest window",
+      "ready": "Ready to harvest",
+      "auto-clear warning": "Past harvest date"
+    },
+    "harvested": "Harvested",
+    "editDate": "Edit date",
+    "remove": "Remove",
+    "keepTracking": "Keep Tracking",
+    "removeTitle": "Remove this crop?",
+    "removeBody": "Its planting date and harvest progress will be lost.",
+    "autoClearTitle": "Did you harvest {{crop}}?",
+    "autoClearBody_one": "It will be removed from My Crops in {{count}} day.",
+    "autoClearBody_other": "It will be removed from My Crops in {{count}} days.",
+    "empty": "No crops in My Crops yet. Find a crop you planted and tap \"I planted this\".",
+    "findCrops": "Find crops",
+    "unknownCrop": "Crop",
+    "offline": "You're offline. My Crops last updated on {{date}}."
+  },
+  "calendar": {
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
+  },
+  "weekdaysShort": [
+    "S",
+    "M",
+    "T",
+    "W",
+    "T",
+    "F",
+    "S"
+  ],
+  "monthsShort": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "dayShort": "{{month}} {{day}}"
 }

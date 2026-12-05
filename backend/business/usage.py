@@ -15,11 +15,15 @@ from data import usage_events
 
 router = APIRouter(prefix="/usage", tags=["usage"])
 
-# Event types recorded so far. More are added with their use cases
-# (add to My Crops, harvested, removed, auto-cleared, weather check, planting plan).
+# Event types recorded so far. More are added with their use cases (weather check, planting plan).
 CROP_VIEW = "crop view"
 SAVE = "save"
 SEARCH_NO_RESULTS = "search no results"
+# Recorded by the backend itself (business/my_crops.py), not sent by the app:
+ADD_TO_MY_CROPS = "add to My Crops"
+HARVESTED = "harvested"
+REMOVED = "removed"
+AUTO_CLEARED = "auto-cleared"
 CROP_EVENTS = {CROP_VIEW, SAVE}  # events about one crop: crop_id needed, no search text
 
 MAX_SEARCH_TEXT = 60

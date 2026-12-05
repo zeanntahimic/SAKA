@@ -10,6 +10,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 import { clearCropLibrary } from '@/lib/cropLibrary';
+import { clearMyCropsCopy } from '@/lib/myCropsCopy';
 import { clearSavedCropsCopy } from '@/lib/savedCropsCopy';
 import { supabase } from '@/lib/supabase';
 
@@ -70,10 +71,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function logOut() {
-    // Logging out clears the offline crop library and saved lists from the phone (CLAUDE.md section 5).
+    // Logging out clears the offline crop library and saved lists (Saved Crops, My Crops) from the phone.
     await supabase.auth.signOut();
     clearCropLibrary();
     clearSavedCropsCopy();
+    clearMyCropsCopy();
   }
 
   return <SessionContext.Provider value={{ ...account, ready, logOut }}>{children}</SessionContext.Provider>;

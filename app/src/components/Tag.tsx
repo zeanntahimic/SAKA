@@ -4,11 +4,19 @@ import { View } from 'react-native';
 import { AppText } from './AppText';
 import { colors, spacing } from './theme';
 
-export function Tag({ label, tone = 'green' }: { label: string; tone?: 'green' | 'beige' }) {
+const toneColors = {
+  green: colors.primarySoft,
+  beige: colors.tag,
+  orange: colors.warningSoft,
+  red: colors.dangerSoft,
+} as const;
+
+export function Tag({ label, tone = 'green' }: { label: string; tone?: keyof typeof toneColors }) {
   return (
     <View
       style={{
-        backgroundColor: tone === 'green' ? colors.primarySoft : colors.tag,
+        backgroundColor: toneColors[tone],
+        alignSelf: 'flex-start',
         borderRadius: 8,
         paddingHorizontal: spacing.sm,
         paddingVertical: 2,

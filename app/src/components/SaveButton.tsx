@@ -9,6 +9,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, StyleSheet } from 'react-native';
 
+import { chooseOfflineAccess } from '@/lib/offlineChoice';
+
 import { useSavedCrops, type SaveResult } from '@/state/savedCrops';
 import { useSession } from '@/state/session';
 
@@ -37,20 +39,12 @@ export function SaveButton({ cropId }: { cropId: number }) {
     setBusy(false);
   }
 
-  function onPress() {
+  async function onPress() {
     if (role === 'guest') return setPromptOpen(true);
     if (isSaved) return run(() => saved.unsave(cropId));
 
-    // TODO(team): CLAUDE.md says "not enough storage -> saved without offline access". Checking free
-    // space needs the expo-file-system package (asked the team before adding it). A crop's offline copy
-    // is a few kilobytes, so for now offline access is always allowed.
-    if (offlineSetting === 'Always save offline') return run(() => saved.save(cropId, true));
-    if (offlineSetting === 'Never save offline') return run(() => saved.save(cropId, false));
-    Alert.alert(t('saved.askOfflineTitle'), t('saved.askOfflineBody'), [
-      { text: t('settings.cancel'), style: 'cancel' },
-      { text: t('saved.notOffline'), onPress: () => run(() => saved.save(cropId, false)) },
-      { text: t('saved.keepOffline'), onPress: () => run(() => saved.save(cropId, true)) },
-    ]);
+    const keepOffline = await chooseOfflineAccess(offlineSetting, t);
+    if (keepOffline !== null) await run(() => saved.save(cropId, keepOffline));
   }
 
   const label = isSaved ? t('saved.saved') : t('saved.save');

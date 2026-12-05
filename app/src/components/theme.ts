@@ -22,7 +22,10 @@ export const colors = {
   onPrimary: '#FFFFFF',
   onPrimaryFaint: 'rgba(255,255,255,0.4)', // chip borders on the green header
   tag: '#F0E6D9', // beige tags (days to harvest)
-  notice: '#FBF1D9', // offline banner
+  notice: '#FBF1D9', // offline banner, auto-clear notice
+  warning: '#D9922B', // early-harvest window bar
+  warningSoft: '#FBE7C8',
+  dangerSoft: '#F9DEDC', // auto-clear warning tag
   error: '#B3261E',
 } as const;
 

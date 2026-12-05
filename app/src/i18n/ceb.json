@@ -528,21 +528,21 @@
       "description_cebuano": "Unsaon pagtanom (Binisaya, opsyonal)"
     },
     "badge": "ADMIN",
-    "cropDatabase": "Database sa Tanom",
+    "cropDatabase": "Tabla sa Tanom",
     "searchCrops": "Pangitaa ang tanom",
     "filter": "Ipakita ang mga tanom",
     "filters": {
       "all": "Tanan {{count}}",
-      "visible": "Makita {{count}}",
-      "hidden": "Gitago {{count}}"
+      "visible": "Bisibol {{count}}",
+      "hidden": "Tago {{count}}"
     },
-    "visible": "Makita",
-    "hidden": "Gitago",
+    "visible": "Bisibol",
+    "hidden": "Tago",
     "editHint": "Ablihan ang tanom aron usbon",
     "localNamesHint": "Bulaga ang mga ngalan gamit ang koma",
     "chooseMonth": "Pilia ang bulan",
     "showToFarmers": "Ipakita sa mga mag-uuma",
-    "hiddenNote": "Ang gitago nga tanom magpabilin sa database",
+    "hiddenNote": "Ang tago nga tanom magpabilin sa tabla",
     "saveCrop": "I-save ang tanom",
     "fieldError": {
       "required": "Palihug pun-i kini.",

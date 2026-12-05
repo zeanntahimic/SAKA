@@ -477,19 +477,19 @@ admin.field.ideal_temp_max,Ideal temp (max °C),Saktong temperatura (max °C),,,
 admin.field.max_rainfall,"Max rainfall (mm per day, optional)","Pinakadaghang ulan (mm matag adlaw, opsyonal)",,,yes
 admin.field.description_cebuano,"How to grow (Cebuano, optional)","Unsaon pagtanom (Binisaya, opsyonal)",,,yes
 admin.badge,ADMIN,ADMIN,,,yes
-admin.cropDatabase,Crop Database,Database sa Tanom,,,yes
+admin.cropDatabase,Crop Database,Tabla sa Tanom,Y,,yes
 admin.searchCrops,Search crops,Pangitaa ang tanom,,,yes
 admin.filter,Show crops,Ipakita ang mga tanom,,,yes
 admin.filters.all,All {{count}},Tanan {{count}},,,yes
-admin.filters.visible,Visible {{count}},Makita {{count}},,,yes
-admin.filters.hidden,Hidden {{count}},Gitago {{count}},,,yes
-admin.visible,Visible,Makita,,,yes
-admin.hidden,Hidden,Gitago,,,yes
+admin.filters.visible,Visible {{count}},Bisibol {{count}},Y,,yes
+admin.filters.hidden,Hidden {{count}},Tago {{count}},Y,,yes
+admin.visible,Visible,Bisibol,Y,,yes
+admin.hidden,Hidden,Tago,Y,,yes
 admin.editHint,Opens the crop to edit,Ablihan ang tanom aron usbon,,,yes
 admin.localNamesHint,Separate names with commas,Bulaga ang mga ngalan gamit ang koma,,,yes
 admin.chooseMonth,Choose a month,Pilia ang bulan,,,yes
 admin.showToFarmers,Show to farmers,Ipakita sa mga mag-uuma,,,yes
-admin.hiddenNote,Hidden crops stay in the database,Ang gitago nga tanom magpabilin sa database,,,yes
+admin.hiddenNote,Hidden crops stay in the database,Ang tago nga tanom magpabilin sa tabla,Y,,yes
 admin.saveCrop,Save crop,I-save ang tanom,,,yes
 admin.fieldError.required,Please fill this in.,Palihug pun-i kini.,,,yes
 admin.fieldError.invalid,Please check this value.,Palihug susiha kini nga value.,,,yes

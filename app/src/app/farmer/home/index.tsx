@@ -83,7 +83,9 @@ export default function FarmerHomeScreen() {
   return (
     <Screen>
       {/* Greeting on the left; Calendar and the Alerts bell (with the count of new alerts) on the right, as in Figma "02 Home". */}
-      <View style={styles.sectionTitle}>
+      {/* While testing in Expo Go, its floating "Tools" button sits at the top right and covers the bell,
+          so the row moves down a little in development builds only. */}
+      <View style={[styles.sectionTitle, __DEV__ && { marginTop: DEV_TOOLS_SPACE }]}>
         <AppText variant="title" accessibilityRole="header" style={{ flexShrink: 1 }}>
           {greeting}
         </AppText>
@@ -214,6 +216,9 @@ function SectionTitle({ title, action, onAction }: { title: string; action: stri
     </View>
   );
 }
+
+/** Room under Expo Go's "Tools" button (development only). */
+const DEV_TOOLS_SPACE = 48;
 
 const styles = StyleSheet.create({
   alert: { padding: spacing.md, gap: spacing.xs, borderRadius: radii.card, borderWidth: 1 },

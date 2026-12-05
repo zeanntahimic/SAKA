@@ -1,0 +1,144 @@
+# SAKA prototype: changes from the labs (after the MVP, 6 Dec 2026)
+
+What the working prototype does differently from, or adds to, the lab documents (Lucid diagrams, Lab 12 ERD) and the wireframes. Use it to update the labs, or to decide that the prototype should change instead.
+
+Each item says where it applies. Sections A–C are decided. Sections D–E are my readings of unclear parts and new wording; the team should confirm them. Sections F–G list what is simplified or not built yet, and what is still owed.
+
+---
+
+## A. Database (Lab 12 ERD, Lucid page 111)
+
+| # | Change | Why | Update in labs |
+|---|---|---|---|
+| A1 | **New table `push_tokens`** (token_id, user_id → users, token unique, created_at). One user can have several phones; log out removes that phone's token. | Push notifications need each phone's address, and the ERD has no place for it. Team decision, 6 Dec. | ERD: add the table, users 1–many push_tokens. Class diagram: Push Notification Service uses it. |
+| A2 | **New table `app_config`** (key, value, description): storm and caution thresholds, `early_harvest_share` 0.15, `planting_window_days` 7, `harvest_window_days` 3. | The rule numbers can be changed without changing code. | ERD: add it, or mention it as a settings table outside the ERD. |
+| A3 | **New table `season_months`** (province, season_type, start_month, end_month): Cebu rainy June–Nov, dry Dec–May, cool Dec–Feb. | "Usual season months built into the app" needs a place. | ERD: add it, or mention it next to D10 season_periods. |
+| A4 | **`user_id` is a uuid**, the same id as the Supabase Auth user. So is every column that points to a user. | Supabase Auth makes the id; the security rules compare it directly. | ERD: change the type of users.user_id and its foreign keys. |
+| A5 | **`change_log.admin_id` may be empty**. When an admin deletes their account, their log rows stay and only the link is cleared. The same applies to the other "done by" columns. | Keeps the history. The ERD has it NOT NULL. | ERD: make admin_id optional. |
+| A6 | **`change_log.crop_id` has no foreign key.** | The log must keep its rows after a crop is deleted. | ERD: show it as a plain field, or note it. |
+| A7 | **`old_details` / `new_details` are JSON.** An edit stores only the fields that changed (old and new). An add stores all fields in new_details. | Undo (UC14) can put the old values back. | Class diagram: Change Log Entry details are a set of field values. |
+| A8 | **"List<…>" fields are Postgres arrays or JSON**, e.g. crops.local_names text[] and weather_forecasts hourly_* numeric[]. | Simplest choice for Postgres. | None (the ERD allowed either). |
+| A9 | **`harvest_reminders.status` values:** Scheduled, Sent, Dropped (user turned harvest reminders off), Skipped (harvest date already passed when the reminder came due). | The ERD gives status no values. | ERD or state diagram for Harvest Reminder. |
+| A10 | **`my_crops.status` values:** only "Growing" and "Keeping Track" are stored. "In Early-Harvest Window", "Ready to Harvest" and "Auto-Clear Warning" are worked out from the dates each time. | Stored stages would go out of date every day. | My Crop Entry state diagram: note that these states come from the dates. |
+| A11 | **Dropped notifications are not saved.** `notifications.status` is only Scheduled or Sent. A type the user turned off is never written. | The state "Dropped" exists in the Notification state diagram but has no row. | Notification state diagram: Dropped ends without a record. |
+| A12 | **`notification_type` values in use:** harvest reminder, auto-clear warning, auto-cleared, harvest date changed, new crop, admin crop change. | The ERD gives no list. | ERD or Notification class: list the types. |
+| A13 | **`usage_events.event_type` values:** crop view, search no results, save, add to My Crops, harvested, removed, auto-cleared, weather check. | Same as above. | Usage Event class: list the types. |
+| A14 | **Weather forecast hours start at midnight** (Philippine time) of the day the forecast was retrieved. There is no column for this; it follows from how Open-Meteo is asked. | Needed to match hourly values to dates. | Optional note on D12. |
+| A15 | **Not used yet:** D8 `offline_library` (the phone keeps its own copy, see F3), D9 `calendar_events` (UC17 not built), D22 `quick_tours`, D24 `usage_statistics`. | Later use cases. | None yet. |
+
+---
+
+## B. Team decisions (numbers and rules not written in the labs)
+
+| # | Decision | Date | Where in labs |
+|---|---|---|---|
+| B1 | **Caution level:** wind ≥ 39 km/h, or rain ≥ 7.5 mm per hour for 2 hours. | 5 Dec | Weather Rule Engine (Lucid p. 23), UC9, UC11, UC12 |
+| B2 | **Cebu season months:** rainy June–November, dry December–May, cool (Amihan) December–February. One set for the whole province (limitation: southern Cebu is climate Type III; northern Cebu, Bantayan and Camotes are Type IV). | 5 Dec | Season Period, UC17 |
+| B3 | **Planting check rule ("strict"),** over the next 7 days: Storm → Not Recommended. Caution, or any day outside the crop's ideal values → Moderately Recommended. Clear and every day ideal → Recommended. A day is ideal when its **average temperature** is within the ideal range and its **total rain** ≤ max_rainfall (mm/day). | 5 Dec | Weather Rule Engine "Checking Planting" (p. 23), UC9 sequence (p. 45) |
+| B4 | **Harvest check storm window:** the next **3 days**, the same as the storm alerts. | 5 Dec | Weather Rule Engine "Checking Harvest", UC9 |
+| B5 | **Real push needs a "development build".** Expo Go on Android cannot receive push since Expo SDK 53. Until the team makes one, notifications are saved and shown in the Alerts screen only. | 6 Dec | Push Notification Service, UC5, Lab 11 (technology) |
+| B6 | **First crops** (team data): White corn, Eggplant, Okra, Pechay, Mustard. | 5 Dec | Seed data / crop list |
+
+---
+
+## C. Changes from the wireframes (and the old Figma draft)
+
+| # | Screen | Change | Why |
+|---|---|---|---|
+| C1 | wf_19 Add / Edit crop | **One "Days to harvest" field**, not min and max. | Labs and ERD have one `days_to_harvest`; the labs come first. |
+| C2 | wf_19 Add / Edit crop | Added fields the labs require: planting season start (month), local names, max rainfall. "How to grow" is `description_cebuano`. All four crop types and "Both" season are offered. | Labs (UC6, CLAUDE.md "Crops"). |
+| C3 | wf_04 Crop details | "Check planting" is a button. The result appears after tapping, with the forecast date and a one-line reason. | UC9 trigger: the farmer taps "Check Planting". |
+| C4 | wf_02 Home | **Not shown yet:** farmer's name (sign-up does not ask for it), weather words and pictures such as "Partly cloudy" (the forecast's weather code is not saved), "+ Suggest a crop" (UC7). The bell is a labelled "Alerts" button. | Missing data or later use cases. |
+| C5 | wf_02 Home | The **storm box** uses SAKA's own thresholds for the next 3 days. It is red for Storm, orange for Caution, and hidden when Clear. There are no PAGASA signals. | CLAUDE.md: SAKA thresholds only. |
+| C6 | wf_02 Home | The **four-day forecast** is only displayed; every check still uses 7 days. | CLAUDE.md section 10. |
+| C7 | wf_02 Home | "In season this month" advice tags reuse the seasonal alert words: Good time to plant, Plant with care, Wait before planting (7-day level). | Same words as UC11. |
+| C8 | wf_18 Check harvest | The text uses one estimated date ("Your estimated harvest date is Dec 9, in 3 days"), not a "30 to 45 days" range. | One days_to_harvest (C1). |
+| C9 | wf_07 Alerts | Opened from Home. The SMS-failure banner comes with UC10. | UC10 not built. |
+| C10 | wf_11 Crop database | "In N My Crops" counts and Delete are not shown yet. | Later step. |
+| C11 | Look | Colors, rounding and shadows come from the old Figma draft (frame "01 Welcome"). Text is larger than the draft. The phone's own font is used (no Inter). The logo is from the team's files. | CLAUDE.md conventions. |
+
+---
+
+## D. My readings of unclear parts (please confirm or correct)
+
+| # | Item | What the prototype does |
+|---|---|---|
+| D1 | "Rain ≥ 15 mm per hour **for 2 hours**" | Counts only 2 hours **in a row**. |
+| D2 | Harvest-time filter groups (UC2) | 1 week ≤ 7 days, 2 weeks ≤ 14, 3 weeks ≤ 21, 1 month ≤ 30, more than 1 month > 30. |
+| D3 | Early-harvest window ("last 15%") | Starts `ceil(days × 0.15)` days before the harvest date. For example, 35 days gives 6 days before. |
+| D4 | "Crop already exists." | Checks the new crop's English, Filipino and Cebuano names against the same three names of every other crop, hidden ones too, ignoring letter case. Local names are not checked. |
+| D5 | "All admins get a push" on crop changes | Every other **Active** admin. The admin who made the change is not notified. |
+| D6 | "New Crop Alert!" | Sent to farmers and admins when a crop is **added as visible**. It is **not** sent when a hidden crop is unhidden later. |
+| D7 | `days_to_harvest` changed | Every My Crops entry of that crop gets new dates and reminders. The owner gets "Harvest date changed", which uses the harvest_reminders setting. |
+| D8 | Missed reminders (backend off at 6 AM) | The scheduler still runs if it starts again within 3 hours. Otherwise missed reminders go out at the next run, with the days counted again. Reminders for a harvest date that has passed are skipped. A crop added after 6 AM on its harvest day gets no "on the date" reminder. |
+| D9 | Weather forecast refresh on demand | A saved forecast younger than 3 hours is reused. Older → a new fetch. If the fetch fails → the last saved one, with its date. |
+| D10 | Storm on Home / Check harvest | "Storm expected [weekday]" uses the first storm hour in the next 3 days. |
+| D11 | Pending admin (`access.py`) | A Pending, Declined or Deactivated admin gets farmer features only. Still open: what a Pending admin who never had a farmer account may use. |
+
+---
+
+## E. Wording added (not quoted in the labs; translate later)
+
+- Planting check reasons:
+  - "Within [crop]'s ideal range. A good time to plant."
+  - "Strong wind or heavy rain is possible. Plant with care."
+  - "N days are outside [crop]'s ideal temperature or rainfall. Plant with care."
+  - "A storm is forecast. Wait before planting."
+- No forecast at all: "The weather forecast is not available right now. Please try again later."
+- Old forecast in use: "We couldn't get a new forecast. Using the last saved forecast from [date]."
+- Check harvest headlines: "Ready to harvest", "Harvest early", "Not ready yet". Storm box: "Strong winds or heavy rain are forecast."
+- Harvest reminders:
+  - "Pechay is ready to harvest today."
+  - "Okra will be ready to harvest in 3 days (Dec 8)."
+  - Combined: "Ready to harvest today: Pechay, Okra. In 3 days (Dec 8): White corn."
+- Auto-clear removal: "[crop] was removed from My Crops."
+- Changed harvest time: "The harvest time of [crop] was updated. New estimated harvest date: [date]."
+- New crop: "New Crop Alert! [crop] is now in SAKA." Admins: "[Admin name] added / edited / hid / unhid [crop]."
+- Two admins editing: "Another admin changed this crop. Please review the latest version."
+- Form errors: "Please check the highlighted details.", "Please fill this in.", "Another crop already has this name."
+
+---
+
+## F. Simplified in the MVP (works, but not the full lab version yet)
+
+| # | Item | Now | Full version |
+|---|---|---|---|
+| F1 | Push notifications | Saved and shown in Alerts. The sender and phone registration are ready. | Development build + Expo/EAS project + Firebase (B5). |
+| F2 | SMS | Not sent. | Mock SMS service, then a real gateway (UC10). |
+| F3 | Offline library | The phone keeps a full copy of visible crops, refreshed when online. Saved Crops and My Crops lists are kept on the phone too. | D8 `offline_library` with delta sync, storage numbers and per-crop toggles (UC13). |
+| F4 | "Not enough storage" check | Not done; offline access is always allowed. | Needs `expo-file-system` (ask the team). |
+| F5 | Languages | English screens and messages only. AI plans stay English as decided. | `ceb.json` and Cebuano messages. |
+| F6 | Locations | 10 demo Cebu locations (PSGC codes), province Cebu only. | Full PSGC list. |
+| F7 | Admin accounts | Made directly in the database (test admin `+639171234568`). | Invite links + Master Admin approval (UC1, UC14). |
+| F8 | Admins using farmer features | Admin app has Crops and Settings only. | Admins also get all farmer screens. |
+| F9 | Auto-clear warning buttons | "Harvested" and "Keep Tracking" are on the My Crops screen. | Also as buttons inside the push. |
+| F10 | Development helpers | "Test log in" and "Test log in (admin)" buttons (development builds only). | Remove before release. |
+
+---
+
+## G. Not built yet (later steps) and data still owed
+
+**Use cases still to build:**
+- UC7 Suggest a Crop
+- UC8 AI Planning Assistant
+- UC10 SMS Alerts
+- UC11 Seasonal Planting Notification
+- UC12 Storm alerts (the rule engine is ready)
+- UC13 Settings (beyond language and text size)
+- UC14 Master Admin Dashboard, including invite-link admin sign-up
+- UC15 Quick Tour
+- UC16 Usage Statistics (events are already recorded)
+- UC17 Crop Calendar
+
+**Parts of built use cases:**
+- UC6: delete and photo upload.
+- UC1: farmer Quick Tour after sign-up.
+
+**Data the team still owes:**
+- Real `max_rainfall` for all five crops (all placeholders).
+- Mustard's ideal temperature (borrowed from Pechay).
+- Pechay's and Mustard's ideal temperature (18–22 °C) needs checking: every forecast day in Cebu is 25–31 °C, so the planting check is never "Recommended" for them.
+- The rest of the crop list.
+- One Master Admin account per team member.
+- The AI provider (Gemini assumed).
+- An English "How to grow" text, if wanted (the ERD has only `description_cebuano`).

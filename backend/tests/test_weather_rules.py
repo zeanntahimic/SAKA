@@ -135,3 +135,20 @@ def test_early_window_without_storm_or_too_early_is_not_yet():
 def test_storm_advice_from_85_percent():
     assert rules.crop_advice(0.85, 0.15) == rules.HARVEST_EARLY
     assert rules.crop_advice(0.84, 0.15) == rules.PROTECT_CROP
+
+
+# --- all-clear (UC12) ---------------------------------------------------------------
+
+
+def test_all_clear_only_when_every_hour_is_below_39_kmh_and_7_5_mm():
+    wind, rain, _ = calm(hours=72)
+    assert rules.is_all_clear(wind, rain, 39, 7.5)
+    wind[5] = 39
+    assert not rules.is_all_clear(wind, rain, 39, 7.5)
+    wind[5] = 38.9
+    rain[40] = 7.5  # one hour is enough to keep the storm alert
+    assert not rules.is_all_clear(wind, rain, 39, 7.5)
+
+
+def test_no_forecast_hours_is_never_all_clear():
+    assert not rules.is_all_clear([], [], 39, 7.5)

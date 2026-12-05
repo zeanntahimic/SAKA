@@ -1,9 +1,10 @@
 """Infrastructure Services: Scheduler (APScheduler inside the FastAPI service, Asia/Manila time).
 
 Jobs so far:
-  * 6:00 AM every day: harvest reminders, auto-clear warnings, auto-clear (business/daily_jobs.py).
-Coming with later use cases: storm checks every 3 hours (every hour during a storm), the daily
-season check, and the daily statistics totals.
+  * 6:00 AM every day: harvest reminders, auto-clear warnings, auto-clear, season check (business/daily_jobs.py).
+  * Every hour, on the hour: storm checks (business/storm_alerts.py). Each location is checked every
+    3 hours, or every hour while its storm alert is active.
+Coming with a later use case: the daily statistics totals.
 
 If the backend was off at 6:00 AM, the job still runs when it starts again within 3 hours.
 """
@@ -22,8 +23,8 @@ MISSED_RUN_GRACE_SECONDS = 3 * 60 * 60
 _scheduler: BackgroundScheduler | None = None
 
 
-def start(daily_job) -> None:
-    """daily_job(today) is called at 6:00 AM Philippine time."""
+def start(daily_job, hourly_job) -> None:
+    """daily_job(today) is called at 6:00 AM Philippine time, hourly_job() every hour on the hour."""
     global _scheduler
     if _scheduler is not None:
         return
@@ -37,8 +38,16 @@ def start(daily_job) -> None:
         coalesce=True,
         misfire_grace_time=MISSED_RUN_GRACE_SECONDS,
     )
+    _scheduler.add_job(
+        hourly_job,
+        trigger="cron",
+        minute=0,
+        id="hourly_storm_check",
+        coalesce=True,
+        misfire_grace_time=30 * 60,
+    )
     _scheduler.start()
-    log.info("Scheduler started: daily jobs at 6:00 AM (%s)", TIME_ZONE)
+    log.info("Scheduler started: daily jobs at 6:00 AM, storm checks every hour (%s)", TIME_ZONE)
 
 
 def stop() -> None:

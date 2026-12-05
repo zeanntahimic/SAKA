@@ -465,6 +465,10 @@ alerts.noneForFilter,No alerts of this kind yet.,Wala pay alerto niini nga klase
 alerts.type.harvest reminder,Harvest reminder,Pahinumdom sa pag-ani,,,yes
 alerts.type.auto-clear warning,Did you harvest?,Naani na ba nimo?,,,yes
 alerts.type.auto-cleared,Removed from My Crops,Natangtang sa Akong mga Tanom,,,yes
+alerts.type.storm alert,Storm alert,Alerto sa bagyo,,,yes
+alerts.type.storm advisory,Storm advisory,Gidahom ang bagyo,,,yes
+alerts.type.all-clear,All clear,Normal na ang panahon,,,yes
+alerts.type.season alert,Planting season starts,Nagsugod na ang panahon sa pagtanom,,,yes
 alerts.type.other,SAKA,SAKA,,,yes
 settings.logOutConfirmTitle,Log out?,Mag-log out?,,,yes
 settings.logOutConfirmBody,You can log in again with your mobile number.,Makalog-in ka pag-usab gamit ang imong numero sa cellphone.,,,yes

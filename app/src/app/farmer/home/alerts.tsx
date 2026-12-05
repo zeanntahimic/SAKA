@@ -2,7 +2,8 @@
  * Alerts (wireframe wf_07): the user's notifications, newest first, grouped Today / Yesterday / Earlier,
  * with filters All / Weather / Harvest / Season. Tapping one opens its screen (open_target).
  * Harvest reminders (UC5) show here even when the phone cannot get push (Expo Go).
- * Coming later: the "We couldn't send your SMS" banner (UC10), weather and season alerts (UC11, UC12).
+ * Storm alerts, advisories and all-clears (UC12) show under Weather; planting season alerts (UC11) under Season.
+ * Coming later: the "We couldn't send your SMS" banner (UC10).
  */
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';

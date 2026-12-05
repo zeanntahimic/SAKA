@@ -355,6 +355,10 @@
       "harvest reminder": "Harvest reminder",
       "auto-clear warning": "Did you harvest?",
       "auto-cleared": "Removed from My Crops",
+      "storm alert": "Storm alert",
+      "storm advisory": "Storm advisory",
+      "all-clear": "All clear",
+      "season alert": "Planting season starts",
       "other": "SAKA"
     }
   },

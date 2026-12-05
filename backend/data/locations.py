@@ -11,3 +11,14 @@ def exists(psgc_code: str) -> bool:
 def get(psgc_code: str) -> dict | None:
     rows = get_client().table("locations").select("*").eq("psgc_code", psgc_code).limit(1).execute().data
     return rows[0] if rows else None
+
+
+def get_many(psgc_codes: list[str]) -> list[dict]:
+    if not psgc_codes:
+        return []
+    return get_client().table("locations").select("*").in_("psgc_code", psgc_codes).execute().data
+
+
+def set_storm_alert_level(psgc_code: str, level: str) -> None:
+    """'Clear' or 'Storm' (Lucid "Location" states: Clear <-> Storm Alert Active)."""
+    get_client().table("locations").update({"storm_alert_level": level}).eq("psgc_code", psgc_code).execute()

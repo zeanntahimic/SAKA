@@ -81,6 +81,14 @@ def weather_level(wind: list[float], rain: list[float], limits: Thresholds) -> s
     return CLEAR
 
 
+def is_all_clear(wind: list[float], rain: list[float], clear_wind: float, clear_rain: float) -> bool:
+    """All-clear after a storm alert (UC12): every hour has wind below clear_wind (39 km/h)
+    and rain below clear_rain (7.5 mm/h). An empty forecast is never "clear"."""
+    if not wind or not rain:
+        return False
+    return max(wind) < clear_wind and max(rain) < clear_rain
+
+
 def has_ideal_weather_values(crop: dict) -> bool:
     """hasIdealWeatherValues(): the planting check needs the ideal temperature range and max rainfall."""
     return all(crop.get(key) is not None for key in ("ideal_temp_min", "ideal_temp_max", "max_rainfall"))

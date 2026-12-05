@@ -49,3 +49,18 @@ def harvest_on(day: date) -> list[dict]:
 def for_crop(crop_id: int) -> list[dict]:
     """Every farmer's entries of one crop (their harvest dates change when days_to_harvest changes)."""
     return get_client().table("my_crops").select("*").eq("crop_id", crop_id).execute().data
+
+
+def for_users(user_ids: list[str]) -> list[dict]:
+    """The My Crops entries of these users, with the crop's names (storm alerts give advice per crop)."""
+    if not user_ids:
+        return []
+    return (
+        get_client()
+        .table("my_crops")
+        .select("entry_id, user_id, planting_date, estimated_harvest_date, crops(name_english, name_cebuano)")
+        .in_("user_id", user_ids)
+        .order("planting_date")
+        .execute()
+        .data
+    )

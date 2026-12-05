@@ -42,3 +42,19 @@ def display_name(user_id: str) -> str:
         return "An admin"
     name = " ".join(part for part in (rows[0].get("first_name"), rows[0].get("last_name")) if part)
     return name or "An admin"
+
+
+def farm_locations_in_use() -> list[str]:
+    """Every location (psgc_code) where at least one farmer or admin lives: the places the alerts check."""
+    rows = (
+        get_client().table("users").select("psgc_code").in_("role", ["farmer", "admin"]).not_.is_("psgc_code", "null").execute().data
+    )
+    return sorted({row["psgc_code"] for row in rows})
+
+
+def ids_in_location(psgc_code: str) -> list[str]:
+    """Farmers and admins whose location is this city/municipality (who get its storm and season alerts)."""
+    rows = (
+        get_client().table("users").select("user_id").in_("role", ["farmer", "admin"]).eq("psgc_code", psgc_code).execute().data
+    )
+    return [row["user_id"] for row in rows]

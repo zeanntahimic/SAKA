@@ -1,6 +1,7 @@
-"""The 6:00 AM daily run (Lucid "Scheduled check": Daily Reminders, Auto-Clear).
+"""The 6:00 AM daily run (Lucid "Scheduled check": Daily Reminders, Auto-Clear, Season Check).
 
-Order: harvest reminders, then the "Did you harvest...?" warnings, then removing finished crops.
+Order: harvest reminders, then the "Did you harvest...?" warnings, then removing finished crops,
+then the season check (on the 1st of a month: crops whose planting season starts, UC11).
 Started by the Scheduler (services/scheduler.py). To try it by hand:
     .venv/bin/python run_daily_jobs.py            (today)
     .venv/bin/python run_daily_jobs.py 2026-12-09 (as if it were that day)
@@ -9,7 +10,7 @@ Started by the Scheduler (services/scheduler.py). To try it by hand:
 import logging
 from datetime import date
 
-from business import harvest_notifications, my_crops
+from business import harvest_notifications, my_crops, season_alerts
 
 log = logging.getLogger("saka.daily")
 
@@ -19,6 +20,7 @@ def run(today: date) -> dict:
         "harvest_reminders": harvest_notifications.send_harvest_reminders(today),
         "auto_clear_warnings": harvest_notifications.send_auto_clear_warnings(my_crops.entries_to_warn(today)),
         "auto_cleared": harvest_notifications.send_auto_cleared(my_crops.auto_clear(today)),
+        "season_alerts": season_alerts.send_season_alerts(today),
     }
     log.info("Daily jobs for %s: %s", today, summary)
     return summary

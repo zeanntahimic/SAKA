@@ -20,3 +20,17 @@ def add(crop: dict) -> dict:
 def update(crop_id: int, fields: dict) -> dict:
     """last_updated is set by a database trigger on every update."""
     return get_client().table("crops").update(fields).eq("crop_id", crop_id).execute().data[0]
+
+
+def season_starts_in(month: int) -> list[dict]:
+    """Visible crops whose planting season starts in this month (hidden crops get no season alert)."""
+    return (
+        get_client()
+        .table("crops")
+        .select("crop_id, name_english, name_cebuano")
+        .eq("planting_season_start", month)
+        .eq("is_hidden", False)
+        .order("name_english")
+        .execute()
+        .data
+    )

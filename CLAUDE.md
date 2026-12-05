@@ -484,9 +484,11 @@ Cebuano (6 Dec 2026): `app/src/i18n/en.json` and `ceb.json` are the team's trans
 
 MVP shortcuts: seed crops and the Master Admin (and MVP admin accounts) with SQL instead of building those screens; English first, Cebuano (`ceb.json`) once screens are stable; push notifications only, SMS mocked.
 
-**Next** (reuse what the MVP builds): UC12 Weather Recommendation Alert, UC17 Crop Calendar, UC13 Settings, UC8 AI Planning Assistant.
+9. ~~UC12 Weather Recommendation Alert and UC11 Seasonal Planting Notification~~ (code done 6 Dec 2026: `backend/business/storm_alerts.py` (hourly job; a location is checked every 3 hours, every hour while its storm alert is active; Clear -> Storm sends per-crop advice to users with My Crops and an advisory to the rest; Storm -> Clear when the next 3 days are below `clear_wind`/`clear_rain` sends an all-clear; `locations.storm_alert_level` holds the state; run by hand with `.venv/bin/python run_storm_check.py`), `business/season_alerts.py` (6:00 AM daily run, on the 1st only; visible crops whose `planting_season_start` is this month; 7-day level -> good time / plant with care / wait; one alert per user; one `season_alerts` row per location and day), `services/weather_rules.is_all_clear`; tests `test_storm_alerts.py`, `test_season_alerts.py`; Alerts screen type names added in en/ceb; season alert tested live for 1 Dec 2026). Not done yet: SMS copies (UC10), Cebuano message text from the backend.
 
-**Last:** UC10 SMS Alerts (needs a real gateway; mocked until then), UC11 Seasonal Planting Notification, UC7 Suggest a Crop, UC14 Master Admin Dashboard (incl. invite-link admin sign-up), UC15 Quick Tour, UC16 Crop Usage Statistics. Then polish: Cebuano strings, Large text, offline banners, exact messages from section 5.
+**Next** (reuse what the MVP builds): UC17 Crop Calendar, UC13 Settings, UC8 AI Planning Assistant.
+
+**Last:** UC10 SMS Alerts (needs a real gateway; mocked until then), UC7 Suggest a Crop, UC14 Master Admin Dashboard (incl. invite-link admin sign-up), UC15 Quick Tour, UC16 Crop Usage Statistics. Then polish: Cebuano strings, Large text, offline banners, exact messages from section 5.
 
 Write small tests for the rule engine, harvest date math, OTP limits, auto-clear dates and "fewer than 5".
 

@@ -117,7 +117,7 @@ def test_auto_clear_warning_text_and_sent_only_once_a_day(fakes):
     assert fakes.saved[0]["message"] == "Did you harvest Pechay? It will be removed from My Crops in 7 days"
 
 
-def test_daily_run_does_all_three_jobs(fakes, monkeypatch):
+def test_daily_run_does_all_jobs(fakes, monkeypatch):
     fakes.due = [reminder(1, "jose", 10, "2026-12-05", "Pechay")]
     monkeypatch.setattr(my_crops, "harvest_on", lambda day: [{"entry_id": 20, "user_id": "jose", "crops": {"name_english": "Okra"}}])
     monkeypatch.setattr(
@@ -127,7 +127,7 @@ def test_daily_run_does_all_three_jobs(fakes, monkeypatch):
     )
     monkeypatch.setattr(my_crops, "delete", lambda entry_id: None)
     monkeypatch.setattr(usage_events, "add", lambda **event: None)
-    assert daily_jobs.run(TODAY) == {"harvest_reminders": 1, "auto_clear_warnings": 1, "auto_cleared": 1}
+    assert daily_jobs.run(TODAY) == {"harvest_reminders": 1, "auto_clear_warnings": 1, "auto_cleared": 1, "season_alerts": 0}
     assert [row["notification_type"] for row in fakes.saved] == ["harvest reminder", "auto-clear warning", "auto-cleared"]
     assert fakes.saved[-1]["message"] == "White corn was removed from My Crops."
     assert my_crops_business.WARNING_DAYS_AFTER_HARVEST == 23

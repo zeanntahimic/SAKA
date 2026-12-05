@@ -355,6 +355,10 @@
       "harvest reminder": "Pahinumdom sa pag-ani",
       "auto-clear warning": "Naani na ba nimo?",
       "auto-cleared": "Natangtang sa Akong mga Tanom",
+      "storm alert": "Alerto sa bagyo",
+      "storm advisory": "Gidahom ang bagyo",
+      "all-clear": "Normal na ang panahon",
+      "season alert": "Nagsugod na ang panahon sa pagtanom",
       "other": "SAKA"
     }
   },

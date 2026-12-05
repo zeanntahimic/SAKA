@@ -56,6 +56,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | C9 | wf_07 Alerts | Opened from Home. The SMS-failure banner comes with UC10. | UC10 not built. |
 | C10 | wf_11 Crop database | "In N My Crops" counts and Delete are not shown yet. | Later step. |
 | C11 | Look | Colors, rounding and shadows come from the old Figma draft (frame "01 Welcome"). Text is larger than the draft. The phone's own font is used (no Inter). The logo is from the team's files. | CLAUDE.md conventions. |
+| C12 | wf_03 Search | The three filters (season, crop type, harvest time) are dropdown buttons instead of rows of chips. Only one value per filter can be chosen, so the list opens only when tapped; "Any" turns a filter off. | Requested by Zeann, 6 Dec. |
 
 ---
 

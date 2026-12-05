@@ -13,6 +13,7 @@ import { View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { BigButton } from '@/components/BigButton';
 import { Checkbox } from '@/components/Checkbox';
+import { DevTestLogin } from '@/components/DevTestLogin';
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { ErrorText } from '@/components/ErrorText';
 import { Screen } from '@/components/Screen';
@@ -216,6 +217,9 @@ export default function LoginScreen() {
       />
 
       <BigButton variant="link" label={t('login.continueAsGuest')} onPress={() => router.push('/guest/browse')} />
+
+      {/* TEMPORARY, development only: see src/components/DevTestLogin.tsx. */}
+      <DevTestLogin />
     </Screen>
   );
 }

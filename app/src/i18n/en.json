@@ -144,5 +144,34 @@
     "October",
     "November",
     "December"
-  ]
+  ],
+  "saved": {
+    "allCrops": "All crops",
+    "savedTab": "Saved ({{count}})",
+    "savedTabGuest": "Saved",
+    "save": "Save",
+    "saved": "Saved",
+    "remove": "Remove",
+    "noLongerAvailable": "No longer available",
+    "empty": "No saved crops yet. Tap Save on a crop to keep it here.",
+    "askOfflineTitle": "Keep this crop on your phone?",
+    "askOfflineBody": "Then you can open it even without internet.",
+    "keepOffline": "Keep on phone",
+    "notOffline": "Not on phone",
+    "failed": "Could not save this crop. Please try again.",
+    "removeFailed": "Could not remove this crop. Please try again.",
+    "offline": "You're offline. Saved crops last updated on {{date}}.",
+    "needsInternet": "This feature needs an internet connection"
+  },
+  "accountOnly": {
+    "save": {
+      "title": "Save crops with a free account",
+      "body": "Saved crops keep their growing guides one tap away, even without internet. Sign up or log in to save this crop."
+    },
+    "savedCrops": {
+      "title": "Your saved crops",
+      "body": "Save crops you are interested in, then open their growing guides quickly from here, even without internet. You need a free account."
+    },
+    "notNow": "Not now"
+  }
 }

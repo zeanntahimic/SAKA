@@ -61,3 +61,10 @@ def test_logged_in_user_adds_only_their_city(monkeypatch):
 def test_long_search_text_is_cut():
     body = usage.UsageEventRequest(event_type="search no results", search_text="a" * 500)
     assert len(usage.clean_event(body, None)["search_text"]) == usage.MAX_SEARCH_TEXT
+
+
+def test_save_is_recorded_like_a_crop_view(monkeypatch):
+    saved = capture(monkeypatch)
+    client.post("/usage/events", json={"event_type": "save", "crop_id": 4, "search_text": "secret"})
+    client.post("/usage/events", json={"event_type": "save"})
+    assert saved == [{"event_type": "save", "crop_id": 4, "psgc_code": None, "search_text": None}]

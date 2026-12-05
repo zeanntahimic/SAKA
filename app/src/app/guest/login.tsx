@@ -6,7 +6,7 @@
  * The backend (backend/business/auth.py) checks everything again and sends the SMS code.
  */
 import { Image } from 'expo-image';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -44,8 +44,10 @@ export default function LoginScreen() {
   const { t } = useTranslation();
   const { language, setLanguage } = useSettings();
   const insets = useSafeAreaInsets();
+  const params = useLocalSearchParams<{ mode?: string }>();
 
-  const [mode, setMode] = useState<Mode>('login');
+  // "Sign Up" from an account-only prompt opens the Sign Up tab.
+  const [mode, setMode] = useState<Mode>(params.mode === 'signup' ? 'signup' : 'login');
   const [digits, setDigits] = useState(''); // the 10 digits after +63, e.g. "9171234567"
   const [province, setProvince] = useState<string | null>(null);
   const [psgcCode, setPsgcCode] = useState<string | null>(null);

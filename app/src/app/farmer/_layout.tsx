@@ -7,6 +7,9 @@ import { useTranslation } from 'react-i18next';
 
 import { colors } from '@/components/theme';
 
+/** Opening a deeper screen directly (e.g. a crop after log in) still puts Home underneath. */
+export const unstable_settings = { anchor: 'home' };
+
 export default function FarmerTabs() {
   const { t } = useTranslation();
   return (

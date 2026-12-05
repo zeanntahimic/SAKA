@@ -10,6 +10,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { colors, spacing } from '@/components/theme';
+import { takeCropForAfterLogin } from '@/lib/returnAfterLogin';
 import { homeFor, useSession } from '@/state/session';
 
 let launchShown = false; // show the short delay only once per app start
@@ -21,10 +22,18 @@ export default function LaunchScreen() {
 
   useEffect(() => {
     if (!ready || !home) return;
-    const timer = setTimeout(() => router.replace(home), launchShown ? 0 : 1200);
+    const timer = setTimeout(() => {
+      // A guest who tapped Save on a crop goes back to that crop after logging in (CLAUDE.md section 4).
+      const cropId = role === 'farmer' ? takeCropForAfterLogin() : null;
+      if (cropId !== null) {
+        router.replace({ pathname: '/farmer/crops/[id]', params: { id: String(cropId) } }, { withAnchor: true });
+      } else {
+        router.replace(home);
+      }
+    }, launchShown ? 0 : 1200);
     launchShown = true;
     return () => clearTimeout(timer);
-  }, [ready, home]);
+  }, [ready, home, role]);
 
   return (
     <View style={styles.container}>

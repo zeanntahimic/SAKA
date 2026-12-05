@@ -10,13 +10,24 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 import { clearCropLibrary } from '@/lib/cropLibrary';
+import { clearSavedCropsCopy } from '@/lib/savedCropsCopy';
 import { supabase } from '@/lib/supabase';
 
 export type AppRole = 'guest' | 'farmer' | 'admin' | 'master_admin';
 
-type Session = {
-  ready: boolean; // false while we are still checking the saved login
+/** Users > offline_setting: what happens to a crop's offline copy when it is saved (UC3). */
+export type OfflineSetting = 'Ask me each time' | 'Always save offline' | 'Never save offline';
+
+type Account = {
   role: AppRole;
+  userId: string | null; // null for guests
+  offlineSetting: OfflineSetting;
+};
+
+const GUEST: Account = { role: 'guest', userId: null, offlineSetting: 'Ask me each time' };
+
+type Session = Account & {
+  ready: boolean; // false while we are still checking the saved login
   /** Log out: forget the saved login on this phone. The role guard then shows the log in page. */
   logOut: () => Promise<void>;
 };
@@ -31,40 +42,41 @@ function toAppRole(row: { role: string; admin_status: string | null } | null): A
   return 'farmer';
 }
 
-async function loadRole(userId: string | undefined): Promise<AppRole> {
-  if (!userId) return 'guest';
+async function loadAccount(userId: string | undefined): Promise<Account> {
+  if (!userId) return GUEST;
   const { data } = await supabase
     .from('users')
-    .select('role, admin_status')
+    .select('role, admin_status, offline_setting')
     .eq('user_id', userId)
     .maybeSingle();
-  return toAppRole(data);
+  if (!data) return GUEST;
+  return { role: toAppRole(data), userId, offlineSetting: data.offline_setting as OfflineSetting };
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
-  const [role, setRole] = useState<AppRole>('guest');
+  const [account, setAccount] = useState<Account>(GUEST);
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {
-      setRole(await loadRole(data.session?.user.id));
+      setAccount(await loadAccount(data.session?.user.id));
       setReady(true);
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      // Supabase asks not to call it again inside this callback, so load the role just after.
-      setTimeout(() => loadRole(session?.user.id).then(setRole), 0);
+      // Supabase asks not to call it again inside this callback, so load the account just after.
+      setTimeout(() => loadAccount(session?.user.id).then(setAccount), 0);
     });
     return () => listener.subscription.unsubscribe();
   }, []);
 
   async function logOut() {
-    // Logging out clears the offline crop library from the phone (CLAUDE.md section 5).
-    // TODO (UC3): also clear the Saved Crops list kept on the phone.
+    // Logging out clears the offline crop library and saved lists from the phone (CLAUDE.md section 5).
     await supabase.auth.signOut();
     clearCropLibrary();
+    clearSavedCropsCopy();
   }
 
-  return <SessionContext.Provider value={{ ready, role, logOut }}>{children}</SessionContext.Provider>;
+  return <SessionContext.Provider value={{ ...account, ready, logOut }}>{children}</SessionContext.Provider>;
 }
 
 export function useSession(): Session {

@@ -2,7 +2,8 @@
  * Crop details (UC2, wireframe wf_04): names, best season, days to harvest, ideal temperature,
  * planting season start and how to grow. Read from the crop list saved on the phone, so it works offline.
  *
- * Added later with their use cases: Save (UC3), "I planted this" (UC4), Planting check (UC9), "Get a plan" (UC8).
+ * Save / Saved (UC3) is at the top right.
+ * Added later with their use cases: "I planted this" (UC4), Planting check (UC9), "Get a plan" (UC8).
  */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -18,6 +19,7 @@ import { recordUsage } from '@/lib/usage';
 import { useSettings } from '@/state/settings';
 
 import { AppText } from './AppText';
+import { SaveButton } from './SaveButton';
 import { cardShadow, colors, headerGradient, minTouchSize, radii, radius, spacing } from './theme';
 
 export function CropDetails({ cropId }: { cropId: number }) {
@@ -72,7 +74,10 @@ export function CropDetails({ cropId }: { cropId: number }) {
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.primaryDark }]} edges={['top']}>
       <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ flexGrow: 1 }}>
         <View style={styles.header}>
-          {back}
+          <View style={styles.topRow}>
+            {back}
+            <SaveButton cropId={crop.crop_id} />
+          </View>
           <AppText variant="title" accessibilityRole="header" style={{ color: colors.onPrimary }}>
             {name}
           </AppText>
@@ -144,6 +149,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   backButton: { minHeight: minTouchSize, justifyContent: 'center', alignSelf: 'flex-start' },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   body: { flex: 1, padding: spacing.md, gap: spacing.md, backgroundColor: colors.background },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   fact: {

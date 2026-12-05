@@ -5,7 +5,7 @@
 import { apiPost } from './api';
 
 type UsageEvent =
-  | { event_type: 'crop view'; crop_id: number }
+  | { event_type: 'crop view' | 'save'; crop_id: number }
   | { event_type: 'search no results'; search_text: string };
 
 export function recordUsage(event: UsageEvent): void {

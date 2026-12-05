@@ -61,20 +61,24 @@ insert into public.locations (psgc_code, province, city_municipality, location_t
   ('0702222000', 'Cebu', 'Dalaguete',       'Municipality',  9.76120, 123.53490);
 
 -- ---------------------------------------------------------------------------
--- Crops (first pass; days_to_harvest values are starting points from DA/BPI guides)
+-- Crops (first pass; team data 5 Dec 2026. days_to_harvest from DA/BPI guides)
 --
--- TODO(team): every crop also needs best_season ('Rainy', 'Dry' or 'Both') and
--- planting_season_start (month 1–12). They are required, so these rows stay commented
--- out until the team fills in the two ? values per crop, then remove the "--".
+-- TODO(team): placeholders to replace with real values:
+--   * max_rainfall for every crop (50 / 30 mm per day are placeholders)
+--   * Mustard ideal temperature (18–22 °C is borrowed from Pechay)
 -- Still to add later: tomato, ampalaya, sitaw, squash, sweet potato, cassava, mungbean,
 -- peanut (check each in the BPI production guides, buplant.da.gov.ph).
+-- "on conflict do nothing": running this file again does not add the crops twice.
 -- ---------------------------------------------------------------------------
--- insert into public.crops (name_english, name_filipino, name_cebuano, crop_type, best_season, planting_season_start, days_to_harvest) values
---   ('White corn', 'Mais',    'Mais',    'Cereals',    ?, ?, 105),  -- matures at 105–108 days
---   ('Eggplant',   'Talong',  'Talong',  'Vegetables', ?, ?, 70),   -- 60–80 days after transplanting
---   ('Okra',       'Okra',    'Okra',    'Vegetables', ?, ?, 55),   -- flowers 40–75 days, pick 4–6 days later
---   ('Pechay',     'Pechay',  'Petsay',  'Vegetables', ?, ?, 35),   -- 30–45 days
---   ('Mustard',    'Mustasa', 'Mustasa', 'Vegetables', ?, ?, 30);   -- 25–30 days
+insert into public.crops
+  (name_english, name_filipino, name_cebuano, crop_type, best_season, planting_season_start, days_to_harvest, ideal_temp_min, ideal_temp_max, max_rainfall)
+values
+  ('White corn', 'Mais',    'Mais',    'Cereals',    'Both', 5,  105, 25, 33, 50),  -- matures at 105–108 days; rainfall placeholder
+  ('Eggplant',   'Talong',  'Talong',  'Vegetables', 'Both', 6,  70,  21, 29, 50),  -- 60–80 days after transplanting; rainfall placeholder
+  ('Okra',       'Okra',    'Okra',    'Vegetables', 'Both', 6,  55,  20, 30, 50),  -- flowers 40–75 days, pick 4–6 days later; rainfall placeholder
+  ('Pechay',     'Pechay',  'Petsay',  'Vegetables', 'Dry',  12, 35,  18, 22, 30),  -- 30–45 days; rainfall placeholder
+  ('Mustard',    'Mustasa', 'Mustasa', 'Vegetables', 'Both', 6,  30,  18, 22, 30)   -- 25–30 days; temperature borrowed from Pechay, rainfall placeholder
+on conflict do nothing;
 
 -- Accounts (the Master Admin for each team member, and the demo farmer Jose Potracio)
 -- are created through Supabase Auth with a phone number, so they are added later,

@@ -471,7 +471,7 @@ Done: Supabase schema + grants + seed (thresholds, Cebu seasons, 10 locations); 
 
 1. ~~Expo app skeleton~~ (done 5 Dec 2026).
 2. ~~UC1 Authentication: farmer sign-up and log in with OTP only~~ (code done 5 Dec 2026: `backend/business/auth.py`, `services/otp.py`, `app/src/app/guest/login.tsx`, `verify.tsx`; the developer preview was removed; tested on a phone 5 Dec 2026 with a Supabase test phone number: sign-up, log in, log out, lock after 5 wrong codes). **Skipped** for now: invite-link admin sign-up, farmer Quick Tour after sign-up, clearing offline data on log out (comes with UC2/UC3).
-3. UC2 Searching (search, filters, crop details).
+3. ~~UC2 Searching (search, filters, crop details)~~ (code done 5 Dec 2026: `app/src/lib/cropSearch.ts`, `cropLibrary.ts`, `components/CropSearch.tsx`, `CropDetails.tsx`, routes `farmer/crops/` and `guest/crop/[id]`; anonymous usage events via `backend/business/usage.py`). Look follows the old Figma draft (sage background, white cards, green). Simplified for now: the offline library is a full copy of visible crops in localStorage, refreshed when online (delta sync and per-crop offline toggles come with UC13). Harvest time group edges (≤7, ≤14, ≤21, ≤30, >30 days) need team confirmation.
 4. UC3 Saved and Unsaved Crops.
 5. UC4 Track My Crops (harvest math, edit date, remove, harvested, auto-clear).
 6. UC9 Weather-Based Farming Recommendation (Weather Data Service + Weather Rule Engine; reused by later alerts).

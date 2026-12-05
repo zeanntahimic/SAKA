@@ -10,7 +10,7 @@ import { colors } from '@/components/theme';
 export default function AdminTabs() {
   const { t } = useTranslation();
   return (
-    <NativeTabs backgroundColor={colors.background} labelStyle={{ selected: { color: colors.text } }}>
+    <NativeTabs backgroundColor={colors.surface} labelStyle={{ selected: { color: colors.primary } }}>
       <NativeTabs.Trigger name="crop-database">
         <NativeTabs.Trigger.Label>{t('tabs.crops')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="leaf.fill" md="grass" />

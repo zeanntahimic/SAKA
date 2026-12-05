@@ -10,7 +10,7 @@ import { colors } from '@/components/theme';
 export default function FarmerTabs() {
   const { t } = useTranslation();
   return (
-    <NativeTabs backgroundColor={colors.background} labelStyle={{ selected: { color: colors.text } }}>
+    <NativeTabs backgroundColor={colors.surface} labelStyle={{ selected: { color: colors.primary } }}>
       <NativeTabs.Trigger name="home">
         <NativeTabs.Trigger.Label>{t('tabs.home')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house.fill" md="home" />

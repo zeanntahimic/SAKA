@@ -73,6 +73,16 @@ def get_current_user(request: Request) -> CurrentUser:
     return CurrentUser(**rows[0])
 
 
+def optional_current_user(request: Request) -> CurrentUser | None:
+    """For routes guests may use too: the logged-in user, or None for a guest."""
+    if not request.headers.get("Authorization", "").startswith("Bearer "):
+        return None
+    try:
+        return get_current_user(request)
+    except HTTPException:
+        return None  # an old or broken login token: treat the caller as a guest
+
+
 def require(*allowed: str):
     """Use as Depends(require(FARMER)) or Depends(require(ADMIN, MASTER_ADMIN))."""
 

@@ -1,18 +1,21 @@
 /**
  * Colors and sizes used by every screen. Change them here, not in each screen.
- * The wireframes are grayscale, so these colors are a placeholder until the team picks the final look
- * (the green comes from the Lab 11 architecture diagram).
+ * The wireframes are grayscale, so the look follows the old high-fidelity Figma draft ("SAKA-Draft"):
+ * light sage background, white rounded cards, dark green for the main actions.
  */
 
 export const colors = {
   text: '#1A1A1A',
   textMuted: '#5F6368',
-  background: '#FFFFFF',
-  surface: '#F4F5F2',
+  background: '#F2F4EE',
+  surface: '#FFFFFF', // cards
   border: '#1A1A1A',
   borderLight: '#D0D3CC',
-  primary: '#3D5A35',
+  primary: '#2E6B34',
+  primarySoft: '#E1EEDC', // light green tags and boxes
   onPrimary: '#FFFFFF',
+  tag: '#F0E6D9', // beige tags (days to harvest)
+  notice: '#FBF1D9', // offline banner
   error: '#B3261E',
 } as const;
 

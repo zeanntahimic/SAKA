@@ -13,11 +13,12 @@ Layers (CLAUDE.md section 3):
 
 from fastapi import FastAPI
 
-from business import auth
+from business import auth, usage
 from data.supabase_client import get_client
 
 app = FastAPI(title="SAKA backend")
 app.include_router(auth.router)
+app.include_router(usage.router)
 
 
 @app.get("/health")

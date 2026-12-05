@@ -15,7 +15,7 @@ type Props<T extends string> = {
 
 export function ChoiceChips<T extends string>({ options, selected, onChange, accessibilityLabel }: Props<T>) {
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel} style={styles.row}>
+    <View accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel} style={chipStyles.row}>
       {options.map((option) => {
         const isSelected = option.value === selected;
         return (
@@ -24,8 +24,8 @@ export function ChoiceChips<T extends string>({ options, selected, onChange, acc
             accessibilityRole="radio"
             accessibilityState={{ selected: isSelected }}
             onPress={() => onChange(option.value)}
-            style={[styles.chip, isSelected && styles.chipSelected]}>
-            <AppText variant="small" style={isSelected && styles.labelSelected}>
+            style={[chipStyles.chip, isSelected && chipStyles.chipSelected]}>
+            <AppText variant="small" style={isSelected && chipStyles.labelSelected}>
               {option.label}
             </AppText>
           </Pressable>
@@ -35,7 +35,8 @@ export function ChoiceChips<T extends string>({ options, selected, onChange, acc
   );
 }
 
-const styles = StyleSheet.create({
+/** Shared with FilterChips so both look the same. */
+export const chipStyles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {
     minHeight: 44,
@@ -43,8 +44,9 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: colors.borderLight,
+    backgroundColor: colors.surface,
     justifyContent: 'center',
   },
-  chipSelected: { borderColor: colors.border, borderWidth: 2 },
-  labelSelected: { fontWeight: '700' },
+  chipSelected: { borderColor: colors.primary, backgroundColor: colors.primary },
+  labelSelected: { fontWeight: '700', color: colors.onPrimary },
 });

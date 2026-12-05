@@ -76,5 +76,73 @@
     "sms_failed": "We couldn't send the code. Please try again.",
     "network": "Can't reach SAKA. Check your internet connection and try again.",
     "unknown": "Something went wrong. Please try again."
-  }
+  },
+  "crops": {
+    "searchLabel": "Search crops",
+    "searchPlaceholder": "Search crops, e.g. \"talong\"",
+    "suggestions": "Suggestions",
+    "season": "Season",
+    "cropType": "Crop type",
+    "harvestTime": "Harvest time",
+    "seasonFilter": {
+      "Rainy": "Rainy season",
+      "Dry": "Dry season"
+    },
+    "bestSeasonValue": {
+      "Rainy": "Rainy season",
+      "Dry": "Dry season",
+      "Both": "Rainy and dry"
+    },
+    "type": {
+      "Cereals": "Cereals",
+      "Vegetables": "Vegetables",
+      "Root crops": "Root crops",
+      "Fruits": "Fruits"
+    },
+    "harvest": {
+      "1 week": "1 week",
+      "2 weeks": "2 weeks",
+      "3 weeks": "3 weeks",
+      "1 month": "1 month",
+      "more than 1 month": "More than 1 month"
+    },
+    "count_one": "{{count}} crop · Sorted by harvest time (shortest first)",
+    "count_other": "{{count}} crops · Sorted by harvest time (shortest first)",
+    "clearAll": "Clear all",
+    "nothingFound": "Nothing found.",
+    "loading": "Loading crops...",
+    "offline": "You're offline. Crop list last updated on {{date}}.",
+    "offlineNeverLoaded": "You're offline, and the crop list is not saved on this phone yet. Connect to the internet and try again.",
+    "tryAgain": "Try again",
+    "back": "Back",
+    "details": "Crop details",
+    "otherNames": "Filipino: {{filipino}} · Cebuano: {{cebuano}}",
+    "otherNamesCeb": "English: {{english}} · Filipino: {{filipino}}",
+    "localNames": "Also called: {{names}}",
+    "bestSeason": "Best season",
+    "toHarvest": "To harvest",
+    "idealTemp": "Ideal temp",
+    "tempRange": "{{min}}–{{max}}°C",
+    "notSet": "Not set",
+    "plantingStarts": "Planting season starts in {{month}}.",
+    "howToGrow": "How to grow",
+    "notFound": "This crop is not available right now.",
+    "photoSource": "Photo: {{source}}",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  },
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ]
 }

@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   primary: { backgroundColor: colors.primary },
-  secondary: { borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.background },
+  secondary: { borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface },
   link: { backgroundColor: 'transparent' },
   label: { fontWeight: '700', textAlign: 'center' },
   linkLabel: { textDecorationLine: 'underline' },

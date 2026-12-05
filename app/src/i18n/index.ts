@@ -1,7 +1,8 @@
 /**
  * Translations. Every word on screen comes from en.json (English) or ceb.json (Cebu-Bisaya).
- * MVP plan: English first. ceb.json stays empty until the screens are stable;
- * any text missing from ceb.json falls back to English.
+ * ceb.json has the same keys as en.json (6 Dec 2026). Its Cebuano must be checked by a native
+ * speaker on the team: docs/translations/cebuano_review_app.csv. Any key missing from ceb.json
+ * falls back to English. Add every new key to BOTH files.
  *
  * In a screen:  const { t } = useTranslation();  ...  t('tabs.home')
  */

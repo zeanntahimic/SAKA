@@ -1,1 +1,405 @@
-{}
+{
+  "app": {
+    "name": "SAKA",
+    "subtitle": "Kauban sa imong umahan sa pagtanom",
+    "tagline": "Tanom nga maalamon. Ani sa sakto nga panahon."
+  },
+  "language": {
+    "label": "Pinulongan",
+    "english": "English",
+    "cebuano": "Binisaya"
+  },
+  "login": {
+    "continueAsGuest": "Padayon isip Bisita",
+    "logInOrSignUp": "Mag-log in o mag-sign up"
+  },
+  "tabs": {
+    "home": "Panid",
+    "crops": "Mga Tanom",
+    "myCrops": "Akong mga Tanom",
+    "settings": "Settings"
+  },
+  "settings": {
+    "title": "Settings",
+    "textSize": "Gidak-on sa Sulat",
+    "normal": "Normal",
+    "large": "Dako",
+    "logOut": "Mag-log out",
+    "logOutConfirmTitle": "Mag-log out?",
+    "logOutConfirmBody": "Makalog-in ka pag-usab gamit ang imong numero sa cellphone.",
+    "cancel": "Kanselahon"
+  },
+  "placeholder": {
+    "comingSoon": "Gihimo pa kini nga screen."
+  },
+  "masterAdmin": {
+    "notInMvp": "Ang Master Admin dashboard wala pa sa MVP."
+  },
+  "auth": {
+    "logIn": "Mag-log in",
+    "signUp": "Mag-sign up",
+    "mobileNumber": "Numero sa cellphone",
+    "phonePlaceholder": "9XX XXX XXXX",
+    "sendCode": "Ipadala ang code",
+    "createAccount": "Paghimo og account",
+    "pleaseWait": "Palihug paghulat...",
+    "farmLocation": "Lugar sa umahan",
+    "province": "Probinsya",
+    "cityMunicipality": "Siyudad o lungsod",
+    "loadingLocations": "Nagkarga sa mga lugar...",
+    "smsAlerts": "Padalhi ko og libre nga SMS alerts",
+    "smsAlertsHint": "Text bahin sa panahon, panahon sa pagtanom, ug pag-ani",
+    "terms": "Mouyon ko sa Terms of Service ug Privacy Policy",
+    "verifyTitle": "I-verify ang imong numero",
+    "enterCode": "I-type ang 6 ka numero nga code",
+    "sentTo": "Nagpadala mi og code pinaagi sa SMS sa {{phone}}",
+    "codeLabel": "6 ka numero nga code",
+    "resendIn": "Mapadala pag-usab ang code human sa {{time}}",
+    "resend": "Ipadala pag-usab ang code",
+    "didntGetIt": "Wala nimo madawat?",
+    "didntGetItBody": "Makapangayo ka og bag-ong code matag 60 segundos. Human sa 5 ka sayop nga sulay, mohunong ang mga code sulod sa 15 minutos.",
+    "verify": "I-verify",
+    "changeNumber": "Usba ang numero",
+    "lockedTitle": "Daghan na kaayo ang sayop nga sulay",
+    "lockedBody": "Lima ka higayon nimo nasayop ang code. Mohunong ang mga code sulod sa 15 minutos.",
+    "tryAgainIn": "Sulayi pag-usab human sa",
+    "unlocksAt": "Maablihan pag-usab sa {{time}}"
+  },
+  "errors": {
+    "invalid_phone": "Palihug i-type ang sakto ug rehistrado nga numero sa cellphone",
+    "no_account": "Kini nga numero walay account. Palihug mag-sign up.",
+    "has_account": "Kini nga numero naa nay account. Palihug mag-log in.",
+    "terms_required": "Palihug dawata ang Terms of Service ug Privacy Policy.",
+    "location_required": "Palihug pilia ang lugar sa imong umahan.",
+    "wrong_code": "Sayop o expired na ang code. Naa pa kay {{triesLeft}} ka sulay.",
+    "resend_too_soon": "Palihug paghulat una sa dili pa mangayo og bag-ong code.",
+    "sms_failed": "Wala namo mapadala ang code. Palihug sulayi pag-usab.",
+    "network": "Dili maabot ang SAKA. Susiha ang imong internet ug sulayi pag-usab.",
+    "unknown": "Naay sayop. Palihug sulayi pag-usab."
+  },
+  "crops": {
+    "searchLabel": "Pangitaa ang tanom",
+    "searchPlaceholder": "Pangitaa ang tanom, pananglitan \"talong\"",
+    "suggestions": "Mga sugyot",
+    "season": "Panahon",
+    "cropType": "Klase sa tanom",
+    "harvestTime": "Gidugayon sa pag-ani",
+    "filterAny": "Bisan unsa",
+    "filterHint": "Ablihan ang lista sa mapilian",
+    "seasonFilter": {
+      "Rainy": "Ting-ulan",
+      "Dry": "Ting-init"
+    },
+    "bestSeasonValue": {
+      "Rainy": "Ting-ulan",
+      "Dry": "Ting-init",
+      "Both": "Ting-ulan ug ting-init"
+    },
+    "type": {
+      "Cereals": "Lugas",
+      "Vegetables": "Utanon",
+      "Root crops": "Lagutmon",
+      "Fruits": "Prutas"
+    },
+    "harvest": {
+      "1 week": "1 ka semana",
+      "2 weeks": "2 ka semana",
+      "3 weeks": "3 ka semana",
+      "1 month": "1 ka bulan",
+      "more than 1 month": "Labaw sa 1 ka bulan"
+    },
+    "count_one": "{{count}} ka tanom · Una ang pinakadali maani",
+    "count_other": "{{count}} ka tanom · Una ang pinakadali maani",
+    "clearAll": "Tangtangon tanan",
+    "nothingFound": "Walay nakit-an.",
+    "loading": "Nagkarga sa mga tanom...",
+    "offline": "Wala kay internet. Katapusang na-update ang lista sa tanom niadtong {{date}}.",
+    "offlineNeverLoaded": "Wala kay internet, ug wala pa ma-save sa imong cellphone ang lista sa tanom. Kumonekta sa internet ug sulayi pag-usab.",
+    "tryAgain": "Sulayi pag-usab",
+    "back": "Balik",
+    "details": "Detalye sa tanom",
+    "otherNames": "Filipino: {{filipino}} · Binisaya: {{cebuano}}",
+    "otherNamesCeb": "English: {{english}} · Filipino: {{filipino}}",
+    "localNames": "Gitawag usab nga: {{names}}",
+    "bestSeason": "Labing maayong panahon",
+    "toHarvest": "Hangtod pag-ani",
+    "idealTemp": "Saktong temperatura",
+    "tempRange": "{{min}}–{{max}}°C",
+    "notSet": "Wala pa gibutang",
+    "plantingStarts": "Magsugod ang panahon sa pagtanom sa {{month}}.",
+    "howToGrow": "Unsaon pagtanom",
+    "notFound": "Kini nga tanom dili available karon.",
+    "photoSource": "Litrato: {{source}}",
+    "days_one": "{{count}} ka adlaw",
+    "days_other": "{{count}} ka adlaw"
+  },
+  "months": [
+    "Enero",
+    "Pebrero",
+    "Marso",
+    "Abril",
+    "Mayo",
+    "Hunyo",
+    "Hulyo",
+    "Agosto",
+    "Septiyembre",
+    "Oktubre",
+    "Nobyembre",
+    "Disyembre"
+  ],
+  "saved": {
+    "allCrops": "Tanang tanom",
+    "savedTab": "Gi-save ({{count}})",
+    "savedTabGuest": "Gi-save",
+    "save": "I-save",
+    "saved": "Na-save na",
+    "remove": "Tangtangon",
+    "noLongerAvailable": "Dili na available",
+    "empty": "Wala pay na-save nga tanom. Pindota ang I-save sa usa ka tanom aron matipigan kini dinhi.",
+    "askOfflineTitle": "Tipigan ba kini nga tanom sa imong cellphone?",
+    "askOfflineBody": "Aron maablihan nimo kini bisan walay internet.",
+    "keepOffline": "Tipigan sa cellphone",
+    "notOffline": "Ayaw tipigi",
+    "failed": "Wala ma-save kini nga tanom. Palihug sulayi pag-usab.",
+    "removeFailed": "Wala matangtang kini nga tanom. Palihug sulayi pag-usab.",
+    "offline": "Wala kay internet. Katapusang na-update ang gi-save nga tanom niadtong {{date}}.",
+    "needsInternet": "Kini nga feature nagkinahanglan og internet."
+  },
+  "accountOnly": {
+    "save": {
+      "title": "I-save ang mga tanom gamit ang libre nga account",
+      "body": "Ang gi-save nga tanom dali ra maablihan ang giya sa pagtanom, bisan walay internet. Mag-sign up o mag-log in aron ma-save kini nga tanom."
+    },
+    "savedCrops": {
+      "title": "Imong gi-save nga tanom",
+      "body": "I-save ang mga tanom nga imong gusto, unya ablihi dayon ang ilang giya sa pagtanom dinhi, bisan walay internet. Kinahanglan nimo og libre nga account."
+    },
+    "notNow": "Dili sa karon",
+    "myCrops": {
+      "title": "Subaya ang imong gitanom",
+      "body": "Idugang sa Akong mga Tanom ang imong gitanom. Ang SAKA mokuwenta sa petsa sa pag-ani ug mopahinumdom kanimo sa dili pa kini moabot. Kinahanglan nimo og libre nga account."
+    },
+    "checkPlanting": {
+      "title": "Susiha ang panahon sa dili pa magtanom",
+      "body": "Ikumpara sa SAKA ang panahon sa imong umahan sa sunod 7 ka adlaw sa gikinahanglan niini nga tanom, ug isulti kon maayo ba nga panahon sa pagtanom. Kinahanglan nimo og libre nga account."
+    }
+  },
+  "myCrops": {
+    "iPlantedThis": "Gitanom nako kini",
+    "plantingDate": "Petsa sa pagtanom",
+    "daysToHarvest_one": "{{count}} ka adlaw hangtod pag-ani",
+    "daysToHarvest_other": "{{count}} ka adlaw hangtod pag-ani",
+    "whenPlanted": "Kanus-a nimo kini gitanom?",
+    "today": "Karong adlawa",
+    "yesterday": "Gahapon",
+    "estimatedHarvest": "Gibanabana nga pag-ani",
+    "harvestWindow": "{{from}} hangtod {{to}}",
+    "reminderNote": "Pahinumdoman ka namo sa alas 6 sa buntag, 3 ka adlaw sa wala pa ug sa adlaw mismo.",
+    "alreadyReady": "Kini nga tanom angay nang maani.",
+    "invalidDate": "Palihug i-type ang sakto nga petsa sa pagtanom",
+    "addToMyCrops": "+ Idugang sa Akong mga Tanom",
+    "saveDate": "I-save ang petsa sa pagtanom",
+    "countPlanted_one": "{{count}} ang gitanom",
+    "countPlanted_other": "{{count}} ang gitanom",
+    "planted": "Gitanom {{date}}",
+    "percentGrown": "{{percent}}% na ang pagtubo",
+    "estHarvest": "Gibanabana nga pag-ani",
+    "stage": {
+      "growing": "Nagtubo",
+      "early window": "Panahon sa sayong pag-ani",
+      "ready": "Andam na anihon",
+      "auto-clear warning": "Milabay na ang petsa sa pag-ani"
+    },
+    "harvested": "Naani na",
+    "editDate": "Usba ang petsa",
+    "remove": "Tangtangon",
+    "keepTracking": "Padayon sa Pagsubay",
+    "removeTitle": "Tangtangon ba kini nga tanom?",
+    "removeBody": "Mawala ang petsa sa pagtanom ug ang progreso sa pag-ani.",
+    "autoClearTitle": "Naani na ba nimo ang {{crop}}?",
+    "autoClearBody_one": "Matangtang kini sa Akong mga Tanom human sa {{count}} ka adlaw.",
+    "autoClearBody_other": "Matangtang kini sa Akong mga Tanom human sa {{count}} ka adlaw.",
+    "empty": "Wala pay tanom sa Akong mga Tanom. Pangitaa ang imong gitanom ug pindota ang \"Gitanom nako kini\".",
+    "findCrops": "Pangitag tanom",
+    "unknownCrop": "Tanom",
+    "offline": "Wala kay internet. Katapusang na-update ang Akong mga Tanom niadtong {{date}}."
+  },
+  "calendar": {
+    "previousMonth": "Miaging bulan",
+    "nextMonth": "Sunod nga bulan"
+  },
+  "weekdaysShort": [
+    "D",
+    "L",
+    "M",
+    "M",
+    "H",
+    "B",
+    "S"
+  ],
+  "monthsShort": [
+    "Ene",
+    "Peb",
+    "Mar",
+    "Abr",
+    "May",
+    "Hun",
+    "Hul",
+    "Ago",
+    "Sep",
+    "Okt",
+    "Nob",
+    "Dis"
+  ],
+  "dayShort": "{{month}} {{day}}",
+  "weather": {
+    "plantingCheck": "Pagsusi sa pagtanom",
+    "plantingCheckIntro": "Tan-awa kon haom ba niini nga tanom ang panahon sa imong umahan sa sunod 7 ka adlaw.",
+    "checkPlanting": "Susiha ang Pagtanom",
+    "checkAgain": "Susiha pag-usab",
+    "notAvailable": "Dili available ang pagsusi sa panahon para niini nga tanom.",
+    "nextDays_one": "Sunod {{count}} ka adlaw: {{min}}–{{max}}°C ug {{rain}} mm nga ulan.",
+    "nextDays_other": "Sunod {{count}} ka adlaw: {{min}}–{{max}}°C ug {{rain}} mm nga ulan.",
+    "reason": {
+      "ideal": "Sulod sa saktong panahon para sa {{crop}}. Maayong panahon sa pagtanom.",
+      "caution": "Posible ang kusog nga hangin o kusog nga ulan. Pagtanom nga mag-amping.",
+      "notIdeal_one": "{{count}} ka adlaw ang gawas sa saktong temperatura o ulan para sa {{crop}}. Pagtanom nga mag-amping.",
+      "notIdeal_other": "{{count}} ka adlaw ang gawas sa saktong temperatura o ulan para sa {{crop}}. Pagtanom nga mag-amping.",
+      "storm": "Gidahom ang bagyo. Paghulat una sa dili pa magtanom."
+    },
+    "result": {
+      "Recommended": "Girekomenda",
+      "Moderately Recommended": "Medyo Girekomenda",
+      "Not Recommended": "Dili Girekomenda",
+      "Not Recommended yet": "Dili pa Girekomenda"
+    },
+    "forecastFrom": "Forecast gikan sa {{date}}",
+    "lastSavedForecast": "Wala mi makakuha og bag-ong forecast. Gigamit ang katapusang na-save nga forecast gikan sa {{date}}.",
+    "dateTime": "{{day}}, {{time}} {{half}}",
+    "checkHarvest": "Susiha ang Pag-ani",
+    "checkHarvestTitle": "Susiha ang Pag-ani",
+    "checking": "Gisusi ang panahon...",
+    "plantedDay": "Gitanom {{date}} · Adlaw {{day}}",
+    "harvestHeadline": {
+      "Recommended": "Andam na anihon",
+      "Moderately Recommended": "Ania og sayo",
+      "Not Recommended yet": "Dili pa andam",
+      "Not Recommended": "Dili pa andam"
+    },
+    "harvestIn_one": "Ang gibanabana nga petsa sa pag-ani kay {{date}}, sulod sa {{count}} ka adlaw.",
+    "harvestIn_other": "Ang gibanabana nga petsa sa pag-ani kay {{date}}, sulod sa {{count}} ka adlaw.",
+    "harvestToday": "Ang gibanabana nga petsa sa pag-ani kay karong adlawa.",
+    "harvestPassed": "Ang gibanabana nga petsa sa pag-ani kay {{date}}.",
+    "stormExpected": "Gidahom ang bagyo sa {{day}}",
+    "stormBody": "Gidahom ang kusog nga hangin o kusog nga ulan.",
+    "advice": {
+      "Harvest early if mature": "Ania og sayo kon hinog na.",
+      "Protect your crop": "Panalipdi ang imong tanom."
+    },
+    "harvestedNote": "Ang naani nga tanom matangtang sa Akong mga Tanom.",
+    "markHarvested": "Markahi nga naani na",
+    "notYet": "Dili pa"
+  },
+  "weekdays": [
+    "Domingo",
+    "Lunes",
+    "Martes",
+    "Miyerkules",
+    "Huwebes",
+    "Biyernes",
+    "Sabado"
+  ],
+  "home": {
+    "goodMorning": "Maayong buntag",
+    "goodAfternoon": "Maayong hapon",
+    "goodEvening": "Maayong gabii",
+    "placeToday": "{{place}} · Karong adlawa",
+    "rainWind": "Ulan {{rain}} mm · Hangin {{wind}} km/h",
+    "rainMm": "{{mm}} mm",
+    "weatherSummary": "{{place}} karong adlawa: {{temp}} degrees, ulan {{rain}} milimetro, hangin {{wind}} kilometro matag oras.",
+    "cautionTitle": "Posible ang kusog nga hangin o kusog nga ulan",
+    "cautionBody": "Bantayi ang imong mga tanom sa sunod nga pipila ka adlaw.",
+    "stormBody": "Gidahom ang kusog nga hangin o kusog nga ulan. Ania og sayo ang hinog na nga tanom ug panalipdi ang imong mga tanom.",
+    "openMyCrops": "Ablihan ang Akong mga Tanom",
+    "seeAll": "Tan-awa tanan",
+    "noCropsYet": "Wala pay tanom sa Akong mga Tanom. Pangitaa ang imong gitanom ug pindota ang \"Gitanom nako kini\".",
+    "harvestIn_one": "Maani sulod sa {{count}} ka adlaw",
+    "harvestIn_other": "Maani sulod sa {{count}} ka adlaw",
+    "inSeason": "Panahon sa pagtanom karong bulana",
+    "browse": "Tan-awa",
+    "nothingInSeason": "Walay tanom nga magsugod ang panahon sa pagtanom karong bulana.",
+    "seasonStartsNow": "Nagsugod na ang panahon sa pagtanom",
+    "goodTimeToPlant": "Maayong panahon sa pagtanom",
+    "plantWithCare": "Pagtanom nga mag-amping",
+    "waitBeforePlanting": "Paghulat una sa dili pa magtanom"
+  },
+  "weekdaysMid": [
+    "Dom",
+    "Lun",
+    "Mar",
+    "Miy",
+    "Huw",
+    "Biy",
+    "Sab"
+  ],
+  "alerts": {
+    "title": "Mga Alerto",
+    "filter": "Ipakita ang mga alerto",
+    "filters": {
+      "all": "Tanan",
+      "weather": "Panahon",
+      "harvest": "Pag-ani",
+      "season": "Panahon sa pagtanom"
+    },
+    "today": "Karong adlawa",
+    "yesterday": "Gahapon",
+    "earlier": "Kaniadto",
+    "none": "Wala pay alerto. Dinhi makita ang mga pahinumdom sa pag-ani ug alerto sa panahon.",
+    "noneForFilter": "Wala pay alerto niini nga klase.",
+    "type": {
+      "harvest reminder": "Pahinumdom sa pag-ani",
+      "auto-clear warning": "Naani na ba nimo?",
+      "auto-cleared": "Natangtang sa Akong mga Tanom",
+      "other": "SAKA"
+    }
+  },
+  "admin": {
+    "badge": "ADMIN",
+    "cropDatabase": "Database sa Tanom",
+    "searchCrops": "Pangitaa ang tanom",
+    "filter": "Ipakita ang mga tanom",
+    "filters": {
+      "all": "Tanan {{count}}",
+      "visible": "Makita {{count}}",
+      "hidden": "Gitago {{count}}"
+    },
+    "visible": "Makita",
+    "hidden": "Gitago",
+    "editHint": "Ablihan ang tanom aron usbon",
+    "addCrop": "+ Pagdugang og tanom",
+    "addCropTitle": "Pagdugang og tanom",
+    "editCrop": "Usba ang tanom",
+    "field": {
+      "name_english": "Ngalan sa tanom (English)",
+      "name_filipino": "Ngalan sa Filipino",
+      "name_cebuano": "Ngalan sa Binisaya",
+      "local_names": "Lokal nga ngalan (opsyonal)",
+      "planting_season_start": "Pagsugod sa panahon sa pagtanom",
+      "days_to_harvest": "Adlaw hangtod pag-ani",
+      "ideal_temp_min": "Saktong temperatura (min °C)",
+      "ideal_temp_max": "Saktong temperatura (max °C)",
+      "max_rainfall": "Pinakadaghang ulan (mm matag adlaw, opsyonal)",
+      "description_cebuano": "Unsaon pagtanom (Binisaya, opsyonal)"
+    },
+    "localNamesHint": "Bulaga ang mga ngalan gamit ang koma",
+    "chooseMonth": "Pilia ang bulan",
+    "showToFarmers": "Ipakita sa mga mag-uuma",
+    "hiddenNote": "Ang gitago nga tanom magpabilin sa database",
+    "saveCrop": "I-save ang tanom",
+    "fieldError": {
+      "required": "Palihug pun-i kini.",
+      "invalid": "Palihug susiha kini nga value.",
+      "duplicate": "Naa nay laing tanom nga ingon ani ang ngalan."
+    }
+  }
+}

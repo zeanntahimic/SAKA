@@ -73,11 +73,15 @@ Suggested repo layout:
 saka/
   CLAUDE.md
   docs/wireframes/*.png  docs/diagrams/*.png
-  app/                      # Expo app
-    app/(guest)/ (farmer)/ (admin)/ (master)/   # Expo Router groups per role
+  app/                      # Expo app (SDK 58; read app/AGENTS.md before using any Expo API)
+    src/app/index.tsx       # launch screen, then the role's first screen
+    src/app/guest/ farmer/ admin/   # one folder per role, opened by Stack.Protected in src/app/_layout.tsx
+                            # (plain folders, not (groups), so /farmer/settings and /admin/settings don't clash)
+    src/state/session.tsx settings.tsx   # who is logged in (role); language + text size
     src/i18n/en.json ceb.json
-    src/lib/supabase.ts api.ts offlineDb.ts
-    src/components/ (BigButton, CropCard, StatusBadge, ...)
+    src/lib/supabase.ts (api.ts, offlineDb.ts later)
+    src/components/ (AppText, BigButton, ChoiceChips, Screen, theme.ts, ...)
+    .env.local              # EXPO_PUBLIC_SUPABASE_URL / _PUBLISHABLE_KEY (git-ignored)
   backend/                  # FastAPI
     main.py
     business/  (auth.py settings.py admin_accounts.py quick_tour.py crops.py suggestions.py
@@ -465,7 +469,7 @@ Done: Supabase schema + grants + seed (thresholds, Cebu seasons, 10 locations); 
 
 **MVP: one complete loop.** A farmer signs up, finds a crop, checks the weather, plants it, tracks it, and gets reminded at harvest; an admin keeps the crop list up to date.
 
-1. Expo app skeleton: role-based route groups, i18n files from the start (English strings first), text size, big-button components.
+1. ~~Expo app skeleton~~ (done 5 Dec 2026). Has a TEMPORARY dev-only "Developer preview" on the log in screen to open farmer/admin tabs; remove it in UC1.
 2. UC1 Authentication: farmer sign-up and log in with OTP only. **Skip** invite-link admin sign-up for now.
 3. UC2 Searching (search, filters, crop details).
 4. UC3 Saved and Unsaved Crops.

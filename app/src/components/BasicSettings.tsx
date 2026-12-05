@@ -1,0 +1,52 @@
+/** Language and Text size controls, shared by the farmer and admin Settings screens. */
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { useSession } from '@/state/session';
+import { useSettings } from '@/state/settings';
+
+import { AppText } from './AppText';
+import { BigButton } from './BigButton';
+import { ChoiceChips } from './ChoiceChips';
+import { spacing } from './theme';
+
+export function BasicSettings() {
+  const { t } = useTranslation();
+  const { language, setLanguage, textSize, setTextSize } = useSettings();
+  const { setPreviewRole } = useSession();
+
+  return (
+    <View style={{ gap: spacing.lg }}>
+      <View style={{ gap: spacing.sm }}>
+        <AppText variant="heading">{t('language.label')}</AppText>
+        <ChoiceChips
+          accessibilityLabel={t('language.label')}
+          options={[
+            { value: 'English', label: t('language.english') },
+            { value: 'Cebu-Bisaya', label: t('language.cebuano') },
+          ]}
+          selected={language}
+          onChange={setLanguage}
+        />
+      </View>
+
+      <View style={{ gap: spacing.sm }}>
+        <AppText variant="heading">{t('settings.textSize')}</AppText>
+        <ChoiceChips
+          accessibilityLabel={t('settings.textSize')}
+          options={[
+            { value: 'Normal', label: t('settings.normal') },
+            { value: 'Large', label: t('settings.large') },
+          ]}
+          selected={textSize}
+          onChange={setTextSize}
+        />
+      </View>
+
+      {/* TEMPORARY: development-only way back to the log in screen. Remove in UC1. */}
+      {__DEV__ ? (
+        <BigButton variant="secondary" label={t('dev.exitPreview')} onPress={() => setPreviewRole(null)} />
+      ) : null}
+    </View>
+  );
+}

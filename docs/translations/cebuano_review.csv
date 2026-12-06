@@ -571,3 +571,21 @@ calendar.inDays,In {{count}} days,Sa {{count}} ka adlaw,,,yes
 alerts.newCount,{{count}} new,{{count}} bag-o,,,yes
 alerts.newCount_one,{{count}} new,{{count}} bag-o,,,yes
 alerts.newCount_other,{{count}} new,{{count}} bag-o,,,yes
+settings.comingLater,Coming in a later update,Moabot sa sunod nga update,,,yes
+settings.smsComingSoon,SMS alerts are not available yet. They will come in a later update. You still get alerts in the app.,Dili pa magamit ang SMS alerts. Moabot kini sa sunod nga update. Makadawat gihapon ka og alerto sa app.,,,yes
+settings.sectionApp,App,App,,,yes
+settings.sectionHelp,"Terms, Privacy Policy, and Help","Mga Termino, Palisiya sa Privacy, ug Tabang",,,yes
+settings.terms,Terms of Service,Mga Termino sa Serbisyo,,,yes
+settings.privacy,Privacy Policy,Palisiya sa Privacy,,,yes
+settings.help,Help,Tabang,,,yes
+settings.textComingSoon,This page is not ready yet. The SAKA team will add it soon.,Wala pa andam kini nga panid. Idugang kini sa SAKA team sa dili madugay.,,,yes
+settings.roleFarmer,Farmer,Mag-uuma,,,yes
+settings.roleAdmin,Admin,Admin,,,yes
+settings.accountDetail,"Phone number, log out, delete account","Numero sa telepono, pag-logout, pagpapas sa account",,,yes
+settings.chooseCity,Please choose your city or municipality.,Palihug pilia ang imong siyudad o lungsod.,,,yes
+settings.locationHint,"Forecasts, alerts, and calendar seasons use this place.","Kini nga lugar ang gamiton sa forecast, alerto, ug mga panahon sa kalendaryo.",,,yes
+settings.profileMissing,"Please fill in your name, office, and position.","Palihug isulat ang imong ngalan, opisina, ug posisyon.",,,yes
+settings.profileSaved,Profile saved.,Natipig ang profile.,,,yes
+settings.profileNote,The SAKA team (Master Admin) is told when you change your profile.,Pahibaw-on ang SAKA team (Master Admin) kon usbon nimo ang imong profile.,,,yes
+settings.offline.whenSaving,When I save a crop,Kon magtipig ko og tanom,,,yes
+settings.offline.noCrops,No crops in Saved Crops or My Crops yet.,Wala pay tanom sa Gi-save nga Tanom o Akong mga Tanom.,,,yes

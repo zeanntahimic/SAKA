@@ -467,7 +467,9 @@
       "never": "Never save offline",
       "removeAll": "Remove all",
       "removeAllConfirm": "Remove all offline crops from this phone? Your lists and calendar dates will stay.",
-      "notEnoughStorage": "Not enough storage on your phone."
+      "notEnoughStorage": "Not enough storage on your phone.",
+      "whenSaving": "When I save a crop",
+      "noCrops": "No crops in Saved Crops or My Crops yet."
     },
     "changeNumber": "Change phone number",
     "logOut": "Log Out",
@@ -477,7 +479,23 @@
     "editProfile": "Edit profile",
     "locationChanged": "Location updated. Forecasts, alerts, and seasons now use your new location.",
     "logOutConfirmTitle": "Log out?",
-    "logOutConfirmBody": "You can log in again with your mobile number."
+    "logOutConfirmBody": "You can log in again with your mobile number.",
+    "comingLater": "Coming in a later update",
+    "smsComingSoon": "SMS alerts are not available yet. They will come in a later update. You still get alerts in the app.",
+    "sectionApp": "App",
+    "sectionHelp": "Terms, Privacy Policy, and Help",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "help": "Help",
+    "textComingSoon": "This page is not ready yet. The SAKA team will add it soon.",
+    "roleFarmer": "Farmer",
+    "roleAdmin": "Admin",
+    "accountDetail": "Phone number, log out, delete account",
+    "chooseCity": "Please choose your city or municipality.",
+    "locationHint": "Forecasts, alerts, and calendar seasons use this place.",
+    "profileMissing": "Please fill in your name, office, and position.",
+    "profileSaved": "Profile saved.",
+    "profileNote": "The SAKA team (Master Admin) is told when you change your profile."
   },
   "tour": {
     "next": "Next",

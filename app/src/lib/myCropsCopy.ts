@@ -39,3 +39,13 @@ export function writeMyCropsCopy(userId: string, items: MyCropEntry[]): MyCropsC
 export function clearMyCropsCopy() {
   localStorage.removeItem(STORAGE_KEY);
 }
+
+/** The copy on the phone, whoever it belongs to (it is always the logged-in user's; cleared on log out). */
+export function readAnyMyCropsCopy(): MyCropsCopy | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as MyCropsCopy) : null;
+  } catch {
+    return null;
+  }
+}

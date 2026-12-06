@@ -28,6 +28,8 @@ function RoleRoutes() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
+      {/* Terms, Privacy Policy and Help: open to every role, guests too. */}
+      <Stack.Screen name="info/[page]" />
       <Stack.Protected guard={role === 'guest'}>
         <Stack.Screen name="guest" />
       </Stack.Protected>

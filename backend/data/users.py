@@ -58,3 +58,19 @@ def ids_in_location(psgc_code: str) -> list[str]:
         get_client().table("users").select("user_id").in_("role", ["farmer", "admin"]).eq("psgc_code", psgc_code).execute().data
     )
     return [row["user_id"] for row in rows]
+
+
+def master_admin_ids() -> list[str]:
+    rows = get_client().table("users").select("user_id").eq("role", "master_admin").execute().data
+    return [row["user_id"] for row in rows]
+
+
+def get(user_id: str) -> dict | None:
+    rows = get_client().table("users").select("*").eq("user_id", user_id).limit(1).execute().data
+    return rows[0] if rows else None
+
+
+def delete_account(user_id: str) -> None:
+    """Delete the login (Supabase Auth). The users row and every row that belongs to it go with it
+    (on delete cascade); usage_events have no user id, so the anonymous totals stay."""
+    get_client().auth.admin.delete_user(user_id)

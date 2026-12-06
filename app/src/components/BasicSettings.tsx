@@ -1,57 +1,61 @@
-/** Language, Text size and Log out, shared by the farmer and admin Settings screens. */
+/**
+ * Language and Text size (UC13). Shown to everyone, guests too. Changes apply right away on this phone;
+ * for a logged-in user they are also saved to the account (users.language, users.text_size).
+ */
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 
+import type { Language } from '@/i18n';
+import { apiPatch } from '@/lib/api';
 import { useSession } from '@/state/session';
-import { useSettings } from '@/state/settings';
+import { useSettings, type TextSize } from '@/state/settings';
 
 import { AppText } from './AppText';
-import { BigButton } from './BigButton';
 import { ChoiceChips } from './ChoiceChips';
+import { SectionLabel } from './SettingsRows';
 import { spacing } from './theme';
 
 export function BasicSettings() {
   const { t } = useTranslation();
   const { language, setLanguage, textSize, setTextSize } = useSettings();
-  const { logOut } = useSession();
+  const { userId } = useSession();
 
-  // Log out asks first (CLAUDE.md section 5, Settings > Account).
-  function confirmLogOut() {
-    Alert.alert(t('settings.logOutConfirmTitle'), t('settings.logOutConfirmBody'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      { text: t('settings.logOut'), style: 'destructive', onPress: () => void logOut() },
-    ]);
+  /** Saved to the account too; if that fails (offline) the phone still uses the new choice. */
+  function saveToAccount(fields: { language?: Language; text_size?: TextSize }) {
+    if (userId) apiPatch('/settings/preferences', fields).catch(() => undefined);
   }
 
   return (
-    <View style={{ gap: spacing.lg }}>
-      <View style={{ gap: spacing.sm }}>
-        <AppText variant="heading">{t('settings.language')}</AppText>
-        <ChoiceChips
-          accessibilityLabel={t('settings.language')}
-          options={[
-            { value: 'English', label: t('language.english') },
-            { value: 'Cebu-Bisaya', label: t('language.cebuano') },
-          ]}
-          selected={language}
-          onChange={setLanguage}
-        />
-      </View>
-
-      <View style={{ gap: spacing.sm }}>
-        <AppText variant="heading">{t('settings.textSize')}</AppText>
-        <ChoiceChips
-          accessibilityLabel={t('settings.textSize')}
-          options={[
-            { value: 'Normal', label: t('settings.textNormal') },
-            { value: 'Large', label: t('settings.textLarge') },
-          ]}
-          selected={textSize}
-          onChange={setTextSize}
-        />
-      </View>
-
-      <BigButton variant="secondary" label={t('settings.logOut')} onPress={confirmLogOut} />
+    <View style={{ gap: spacing.sm }}>
+      <SectionLabel text={t('settings.language')} />
+      <ChoiceChips
+        accessibilityLabel={t('settings.language')}
+        options={[
+          { value: 'English', label: t('language.english') },
+          { value: 'Cebu-Bisaya', label: t('language.cebuano') },
+        ]}
+        selected={language}
+        onChange={(value) => {
+          setLanguage(value);
+          saveToAccount({ language: value });
+        }}
+      />
+      <SectionLabel text={t('settings.textSize')} />
+      <ChoiceChips
+        accessibilityLabel={t('settings.textSize')}
+        options={[
+          { value: 'Normal', label: t('settings.textNormal') },
+          { value: 'Large', label: t('settings.textLarge') },
+        ]}
+        selected={textSize}
+        onChange={(value) => {
+          setTextSize(value);
+          saveToAccount({ text_size: value });
+        }}
+      />
+      <AppText variant="small" muted>
+        {t('settings.textPreview')}
+      </AppText>
     </View>
   );
 }

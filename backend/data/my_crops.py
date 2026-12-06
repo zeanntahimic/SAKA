@@ -64,3 +64,7 @@ def for_users(user_ids: list[str]) -> list[dict]:
         .execute()
         .data
     )
+
+
+def set_all_offline(user_id: str, available: bool) -> None:
+    get_client().table("my_crops").update({"available_offline": available}).eq("user_id", user_id).execute()

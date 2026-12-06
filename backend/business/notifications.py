@@ -22,15 +22,16 @@ SENT = "Sent"
 def notify(
     user_id: str,
     notification_type: str,
-    setting: str,
+    setting: str | None,
     title: str,
     message: str,
     open_target: str | None = None,
     source_type: str | None = None,
     source_id: int | None = None,
 ) -> dict | None:
-    """Save and push one notification. Returns None when the user turned this type off (Dropped)."""
-    if not notification_settings.is_on(user_id, setting):
+    """Save and push one notification. Returns None when the user turned this type off (Dropped).
+    setting=None: always sent (Master Admin notifications cannot be turned off)."""
+    if setting is not None and not notification_settings.is_on(user_id, setting):
         return None
     saved = notifications.add(
         {

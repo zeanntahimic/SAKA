@@ -60,6 +60,9 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | C13 | Crop Calendar (no wireframe) | Opened with a calendar icon at the top right of Home, next to the Alerts bell (the labs say "main menu", but the wireframe's bottom menu already has 5 tabs, the most Android allows; chosen by Zeann, 6 Dec). Top to bottom: filter dropdowns (crop, event, season) with "Clear all", the month with season bands, the day grid and the legend, the chosen day's events, then the Upcoming list. Marks: dot = planting date, bar = early-harvest window, square = harvest date, ring = planting season start. Color = the My Crops crop; Saved Crops are gray. | Built from CLAUDE.md "Crop Calendar" and Lucid p. 92, 6 Dec. |
 | C14 | Crop Calendar data | The `calendar_events` table (D9) is not filled. The app works out the same events from the My Crops and Saved Crops lists kept on the phone, so the calendar also works offline and is never out of step. `season_periods` (D10) is filled by the backend's Season Check Service (last, this and next year). | Simpler; same event types and names as D9. |
 | C16 | wf_02 Home: Alerts | Alerts is the bell icon at the top right (Figma draft "02 Home"), with a red count of alerts that arrived since Alerts was last opened on this phone (kept on the phone; the database has no "opened" field). | |
+| C17 | wf_09 Settings | One screen in the CLAUDE.md order: account card, Notifications (switches saved right away), SMS Alerts, My Location, Offline Library, Language, Text Size, Account, Terms / Privacy / Help. Account, My Location and Offline Library open their own pages. Guests get Language, Text Size and Terms / Privacy / Help (button on the guest crop list). | Built 6 Dec. |
+| C18 | Settings: parts left for later | SMS Alerts row says "Coming in a later update" (UC10). Change phone number is shown but cannot be opened yet. Terms, Privacy Policy and Help are placeholder pages until the team writes them. "Replay Quick Tour" comes with UC15. | Team decisions (Zeann), 6 Dec. |
+| C19 | Offline Library | Storage used = everything SAKA keeps on the phone; free space from `expo-file-system` (installed 6 Dec, approved). A crop switched off (in Saved Crops or My Crops, and not on in the other) is taken out of the crop copy on the phone. "Remove all" switches every crop off; the lists and calendar dates stay. Crops that are in neither list stay in the phone copy for offline search (MVP simplification). | |
 | C15 | Crop Calendar: tapping an event | A My Crops event opens the My Crops list (there is no screen for a single entry). A Saved Crops event opens the crop's details. | |
 
 ---
@@ -127,7 +130,6 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 - UC7 Suggest a Crop
 - UC8 AI Planning Assistant
 - UC10 SMS Alerts
-- UC13 Settings (beyond language and text size)
 - UC14 Master Admin Dashboard, including invite-link admin sign-up
 - UC15 Quick Tour
 - UC16 Usage Statistics (events are already recorded)

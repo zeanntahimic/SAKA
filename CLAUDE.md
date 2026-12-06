@@ -488,7 +488,9 @@ MVP shortcuts: seed crops and the Master Admin (and MVP admin accounts) with SQL
 
 10. ~~UC17 Crop Calendar~~ (code done 6 Dec 2026: backend `services/season_check.py` (Season Check Service: `season_periods` for last, this and next year from `season_months`, in the 6:00 AM run) + `data/season_periods.py`, tests `test_season_check.py`; app `lib/cropCalendar.ts` (events from the My Crops / Saved Crops copies on the phone, filters, Upcoming list), `lib/seasonPeriods.ts` (seasons for the user's province, copy on the phone, cleared on log out), `components/CropCalendarMonth.tsx`, `CalendarMarker.tsx`, screen `farmer/home/calendar.tsx`, "Calendar" button on Home). Design choices in `docs/changes-from-labs.md` C13–C15 (no wireframe; `calendar_events` table not filled). Not done yet: admins using the calendar (comes with admins using farmer features).
 
-**Next** (reuse what the MVP builds): UC13 Settings, UC8 AI Planning Assistant.
+11. ~~UC13 Settings~~ (code done 6 Dec 2026: backend `business/settings.py` (`/settings/location`, `/preferences`, `/notifications`, `/offline/...`, `/profile` (admins, Master Admins notified), `DELETE /settings/account`), `data/saved_crops.py`, tests `test_settings_api.py`; app `components/SettingsMenu.tsx`, `SettingsRows.tsx`, `components/settings/` (Location, OfflineLibrary, Account, Profile), routes `farmer/settings/`, `admin/settings/`, `guest/settings.tsx`, `info/[page].tsx`; `lib/phoneStorage.ts` (uses `expo-file-system`, installed with approval)). Team decisions 6 Dec 2026: SMS Alerts row "coming later" until UC10; Change phone number later; Terms / Privacy / Help are placeholder pages until the team writes them. Details in `docs/changes-from-labs.md` C17–C19.
+
+**Next** (reuse what the MVP builds): UC8 AI Planning Assistant.
 
 **Last:** UC10 SMS Alerts (needs a real gateway; mocked until then), UC7 Suggest a Crop, UC14 Master Admin Dashboard (incl. invite-link admin sign-up), UC15 Quick Tour, UC16 Crop Usage Statistics. Then polish: Cebuano strings, Large text, offline banners, exact messages from section 5.
 

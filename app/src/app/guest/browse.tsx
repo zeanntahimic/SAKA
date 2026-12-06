@@ -11,6 +11,7 @@ export default function GuestBrowseScreen() {
   return (
     <Screen title={t('tabs.crops')}>
       <BigButton variant="secondary" label={t('login.logInOrSignUp')} onPress={() => router.back()} />
+      <BigButton variant="secondary" label={t('nav.settings')} onPress={() => router.push('/guest/settings')} />
       <CropSearch
         onOpenCrop={(cropId) => router.push({ pathname: '/guest/crop/[id]', params: { id: String(cropId) } })}
       />

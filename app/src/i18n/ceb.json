@@ -467,7 +467,9 @@
       "never": "Ayaw i-save offline",
       "removeAll": "Tangtangon tanan",
       "removeAllConfirm": "Tangtangon ba ang tanang offline nga tanom niini nga cellphone? Magpabilin ang imong mga lista ug petsa sa kalendaryo.",
-      "notEnoughStorage": "Kulang ang storage sa imong cellphone."
+      "notEnoughStorage": "Kulang ang storage sa imong cellphone.",
+      "whenSaving": "Kon magtipig ko og tanom",
+      "noCrops": "Wala pay tanom sa Gi-save nga Tanom o Akong mga Tanom."
     },
     "changeNumber": "Usba ang numero sa cellphone",
     "logOut": "Mag-log out",
@@ -477,7 +479,23 @@
     "editProfile": "Usba ang profile",
     "locationChanged": "Na-update ang lugar. Ang forecast, alerto, ug panahon mogamit na sa imong bag-ong lugar.",
     "logOutConfirmTitle": "Mag-log out?",
-    "logOutConfirmBody": "Makalog-in ka pag-usab gamit ang imong numero sa cellphone."
+    "logOutConfirmBody": "Makalog-in ka pag-usab gamit ang imong numero sa cellphone.",
+    "comingLater": "Moabot sa sunod nga update",
+    "smsComingSoon": "Dili pa magamit ang SMS alerts. Moabot kini sa sunod nga update. Makadawat gihapon ka og alerto sa app.",
+    "sectionApp": "App",
+    "sectionHelp": "Mga Termino, Palisiya sa Privacy, ug Tabang",
+    "terms": "Mga Termino sa Serbisyo",
+    "privacy": "Palisiya sa Privacy",
+    "help": "Tabang",
+    "textComingSoon": "Wala pa andam kini nga panid. Idugang kini sa SAKA team sa dili madugay.",
+    "roleFarmer": "Mag-uuma",
+    "roleAdmin": "Admin",
+    "accountDetail": "Numero sa telepono, pag-logout, pagpapas sa account",
+    "chooseCity": "Palihug pilia ang imong siyudad o lungsod.",
+    "locationHint": "Kini nga lugar ang gamiton sa forecast, alerto, ug mga panahon sa kalendaryo.",
+    "profileMissing": "Palihug isulat ang imong ngalan, opisina, ug posisyon.",
+    "profileSaved": "Natipig ang profile.",
+    "profileNote": "Pahibaw-on ang SAKA team (Master Admin) kon usbon nimo ang imong profile."
   },
   "tour": {
     "next": "Sunod",

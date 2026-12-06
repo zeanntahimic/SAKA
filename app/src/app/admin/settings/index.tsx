@@ -1,14 +1,14 @@
-/** Settings (UC13, wireframe wf_09). The MVP has Language and Text size; the rest comes later. */
+/** Settings (UC13, wireframe wf_09): the shared settings list, opening this role's pages. */
 import { useTranslation } from 'react-i18next';
 
-import { BasicSettings } from '@/components/BasicSettings';
 import { Screen } from '@/components/Screen';
+import { SettingsMenu } from '@/components/SettingsMenu';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
   return (
     <Screen title={t('settings.title')}>
-      <BasicSettings />
+      <SettingsMenu base="/admin/settings" />
     </Screen>
   );
 }

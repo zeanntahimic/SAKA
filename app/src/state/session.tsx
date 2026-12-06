@@ -34,6 +34,8 @@ type Session = Account & {
   ready: boolean; // false while we are still checking the saved login
   /** Log out: forget the saved login on this phone. The role guard then shows the log in page. */
   logOut: () => Promise<void>;
+  /** Read the account row again (e.g. after the offline setting was changed in Settings). */
+  reload: () => Promise<void>;
 };
 
 const SessionContext = createContext<Session | null>(null);
@@ -85,7 +87,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     clearAlertsSeen();
   }
 
-  return <SessionContext.Provider value={{ ...account, ready, logOut }}>{children}</SessionContext.Provider>;
+  async function reload() {
+    const { data } = await supabase.auth.getSession();
+    setAccount(await loadAccount(data.session?.user.id));
+  }
+
+  return <SessionContext.Provider value={{ ...account, ready, logOut, reload }}>{children}</SessionContext.Provider>;
 }
 
 export function useSession(): Session {

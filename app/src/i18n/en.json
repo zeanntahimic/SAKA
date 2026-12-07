@@ -378,6 +378,8 @@
       "storm advisory": "Storm advisory",
       "all-clear": "All clear",
       "season alert": "Planting season starts",
+      "new suggestion": "New crop suggestion",
+      "suggestion result": "Crop suggestion",
       "other": "SAKA"
     },
     "newCount": "{{count}} new",
@@ -416,7 +418,16 @@
       "pending": "Pending",
       "approved": "Approved",
       "rejected": "Rejected"
-    }
+    },
+    "intro": "Can't find a crop? Tell us and an admin will review it.",
+    "send": "Send suggestion",
+    "yourSuggestions": "Your suggestions",
+    "sentBody": "An admin will review {{crop}}. Check its status under Your suggestions.",
+    "notAvailable": "This crop is not available right now.",
+    "seeCrop": "See this crop",
+    "sentOn": "Sent {{date}}",
+    "addedToList": "Added to the crop list",
+    "tooLong": "Please use a shorter text."
   },
   "sms": {
     "stopLine": "Reply STOP to stop",

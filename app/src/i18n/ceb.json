@@ -378,6 +378,8 @@
       "storm advisory": "Gidahom ang bagyo",
       "all-clear": "Normal na ang panahon",
       "season alert": "Nagsugod na ang panahon sa pagtanom",
+      "new suggestion": "Bag-ong sugyot nga tanom",
+      "suggestion result": "Sugyot nga tanom",
       "other": "SAKA"
     },
     "newCount": "{{count}} bag-o",
@@ -416,7 +418,16 @@
       "pending": "Naghulat",
       "approved": "Gi-aprobahan",
       "rejected": "Wala gi-aprobahan"
-    }
+    },
+    "intro": "Wala makit-i ang tanom? Isulti kanamo ug susihon kini sa usa ka admin.",
+    "send": "Ipadala ang sugyot",
+    "yourSuggestions": "Imong mga sugyot",
+    "sentBody": "Susihon sa usa ka admin ang {{crop}}. Tan-awa ang kahimtang niini sa Imong mga sugyot.",
+    "notAvailable": "Dili pa magamit kini nga tanom karon.",
+    "seeCrop": "Tan-awa kini nga tanom",
+    "sentOn": "Gipadala {{date}}",
+    "addedToList": "Nadugang na sa listahan sa tanom",
+    "tooLong": "Palihug mubo-a ang sulat."
   },
   "sms": {
     "stopLine": "Tubaga og STOP aron mohunong",

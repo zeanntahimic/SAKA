@@ -599,3 +599,15 @@ ai.newPlanForWeather,New plan for new weather,Bag-ong plano para sa bag-ong pana
 ai.intro,"Get a simple planting plan for a crop, based on the weather forecast at your farm.",Pagkuha og simple nga plano sa pagtanom base sa forecast sa panahon sa imong uma.,,,yes
 accountOnly.aiPlanner.title,Get a planting plan,Pagkuha og plano sa pagtanom,,,yes
 accountOnly.aiPlanner.body,"SAKA's AI Planner makes a simple plan for this crop: when to plant, what to do, and when to expect harvest, using the weather at your farm. You need a free account.","Ang AI Planner sa SAKA mohimo og simple nga plano para niini nga tanom: kanus-a itanom, unsay buhaton, ug kanus-a gidahom ang ani, base sa panahon sa imong uma. Kinahanglan nimo og libre nga account.",,,yes
+
+suggest.intro,Can't find a crop? Tell us and an admin will review it.,Wala makit-i ang tanom? Isulti kanamo ug susihon kini sa usa ka admin.,,,yes
+suggest.send,Send suggestion,Ipadala ang sugyot,,,yes
+suggest.yourSuggestions,Your suggestions,Imong mga sugyot,,,yes
+suggest.sentBody,An admin will review {{crop}}. Check its status under Your suggestions.,Susihon sa usa ka admin ang {{crop}}. Tan-awa ang kahimtang niini sa Imong mga sugyot.,,,yes
+suggest.notAvailable,This crop is not available right now.,Dili pa magamit kini nga tanom karon.,,,yes
+suggest.seeCrop,See this crop,Tan-awa kini nga tanom,,,yes
+suggest.sentOn,Sent {{date}},Gipadala {{date}},,,yes
+suggest.addedToList,Added to the crop list,Nadugang na sa listahan sa tanom,,,yes
+suggest.tooLong,Please use a shorter text.,Palihug mubo-a ang sulat.,,,yes
+alerts.type.new suggestion,New crop suggestion,Bag-ong sugyot nga tanom,,,yes
+alerts.type.suggestion result,Crop suggestion,Sugyot nga tanom,,,yes

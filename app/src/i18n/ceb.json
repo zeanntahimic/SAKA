@@ -603,7 +603,16 @@
       "required": "Palihug pun-i kini.",
       "invalid": "Palihug susiha kini nga value.",
       "duplicate": "Naa nay laing tanom nga ingon ani ang ngalan."
-    }
+    },
+    "pendingCount": "Naghulat ({{count}})",
+    "reviewed": "Nasusi na",
+    "suggestedBy_one": "Gisugyot sa 1 ka mag-uuma · {{date}}",
+    "suggestedBy_other": "Gisugyot sa {{count}} ka mag-uuma · una sa {{date}}",
+    "approveAndAdd": "Aprobahan ug idugang",
+    "rejectTitle": "Dili aprobahan ang \"{{crop}}\": rason para sa mag-uuma",
+    "sendRejection": "Ipadala ang pagdumili",
+    "alreadyReviewed": "Nasusi na kini nga sugyot sa laing admin.",
+    "approvingSuggestion": "Gidugang ang gisugyot nga tanom nga \"{{crop}}\". Ma-aprobahan ang sugyot inig save nimo."
   },
   "master": {
     "dashboard": "Master Admin Dashboard",
@@ -657,7 +666,8 @@
     "logInOrSignUp": "Mag-log in o mag-sign up"
   },
   "tabs": {
-    "crops": "Mga Tanom"
+    "crops": "Mga Tanom",
+    "requests": "Mga Hangyo"
   },
   "placeholder": {
     "comingSoon": "Gihimo pa kini nga screen."

@@ -611,3 +611,13 @@ suggest.addedToList,Added to the crop list,Nadugang na sa listahan sa tanom,,,ye
 suggest.tooLong,Please use a shorter text.,Palihug mubo-a ang sulat.,,,yes
 alerts.type.new suggestion,New crop suggestion,Bag-ong sugyot nga tanom,,,yes
 alerts.type.suggestion result,Crop suggestion,Sugyot nga tanom,,,yes
+tabs.requests,Requests,Mga Hangyo,,,yes
+admin.pendingCount,Pending ({{count}}),Naghulat ({{count}}),,,yes
+admin.reviewed,Reviewed,Nasusi na,,,yes
+admin.suggestedBy_one,Suggested by 1 farmer · {{date}},Gisugyot sa 1 ka mag-uuma · {{date}},,,yes
+admin.suggestedBy_other,Suggested by {{count}} farmers · first on {{date}},Gisugyot sa {{count}} ka mag-uuma · una sa {{date}},,,yes
+admin.approveAndAdd,Approve and add,Aprobahan ug idugang,,,yes
+admin.rejectTitle,"Reject ""{{crop}}"": reason for the farmer","Dili aprobahan ang ""{{crop}}"": rason para sa mag-uuma",,,yes
+admin.sendRejection,Send rejection,Ipadala ang pagdumili,,,yes
+admin.alreadyReviewed,This suggestion was already reviewed by another admin.,Nasusi na kini nga sugyot sa laing admin.,,,yes
+admin.approvingSuggestion,"Adding the suggested crop ""{{crop}}"". The suggestion is approved when you save.","Gidugang ang gisugyot nga tanom nga ""{{crop}}"". Ma-aprobahan ang sugyot inig save nimo.",,,yes

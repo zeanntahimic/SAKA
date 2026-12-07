@@ -603,7 +603,16 @@
       "required": "Please fill this in.",
       "invalid": "Please check this value.",
       "duplicate": "Another crop already has this name."
-    }
+    },
+    "pendingCount": "Pending ({{count}})",
+    "reviewed": "Reviewed",
+    "suggestedBy_one": "Suggested by 1 farmer · {{date}}",
+    "suggestedBy_other": "Suggested by {{count}} farmers · first on {{date}}",
+    "approveAndAdd": "Approve and add",
+    "rejectTitle": "Reject \"{{crop}}\": reason for the farmer",
+    "sendRejection": "Send rejection",
+    "alreadyReviewed": "This suggestion was already reviewed by another admin.",
+    "approvingSuggestion": "Adding the suggested crop \"{{crop}}\". The suggestion is approved when you save."
   },
   "master": {
     "dashboard": "Master Admin Dashboard",
@@ -657,7 +666,8 @@
     "logInOrSignUp": "Log in or sign up"
   },
   "tabs": {
-    "crops": "Crops"
+    "crops": "Crops",
+    "requests": "Requests"
   },
   "placeholder": {
     "comingSoon": "This screen is being built."

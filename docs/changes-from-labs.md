@@ -131,7 +131,6 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 ## G. Not built yet (later steps) and data still owed
 
 **Use cases still to build:**
-- UC7 Suggest a Crop
 - UC8 AI Planning Assistant
 - UC10 SMS Alerts
 - UC14 Master Admin Dashboard, including invite-link admin sign-up

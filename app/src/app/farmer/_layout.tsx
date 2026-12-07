@@ -7,17 +7,23 @@ import { useTranslation } from 'react-i18next';
 
 import { RejectedSuggestionPopup } from '@/components/RejectedSuggestionPopup';
 import { colors } from '@/components/theme';
+import { useKeyboardOpen } from '@/lib/useKeyboardOpen';
 
 /** Opening a deeper screen directly (e.g. a crop after log in) still puts Home underneath. */
 export const unstable_settings = { anchor: 'home' };
 
 export default function FarmerTabs() {
   const { t } = useTranslation();
+  // Android: hide the tab bar while typing so it stays behind the keyboard.
+  const keyboardOpen = useKeyboardOpen();
   return (
     <>
       {/* Rejected crop suggestion: blocks the farmer screens until "Noted!" (UC7). */}
       <RejectedSuggestionPopup />
-      <NativeTabs backgroundColor={colors.surface} labelStyle={{ selected: { color: colors.primary } }}>
+      <NativeTabs
+        hidden={keyboardOpen}
+        backgroundColor={colors.surface}
+        labelStyle={{ selected: { color: colors.primary } }}>
         <NativeTabs.Trigger name="home">
           <NativeTabs.Trigger.Label>{t('nav.home')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf="house.fill" md="home" />

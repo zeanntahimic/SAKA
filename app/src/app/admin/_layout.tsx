@@ -6,11 +6,17 @@ import { NativeTabs } from 'expo-router/native-tabs';
 import { useTranslation } from 'react-i18next';
 
 import { colors } from '@/components/theme';
+import { useKeyboardOpen } from '@/lib/useKeyboardOpen';
 
 export default function AdminTabs() {
   const { t } = useTranslation();
+  // Android: hide the tab bar while typing so it stays behind the keyboard.
+  const keyboardOpen = useKeyboardOpen();
   return (
-    <NativeTabs backgroundColor={colors.surface} labelStyle={{ selected: { color: colors.primary } }}>
+    <NativeTabs
+      hidden={keyboardOpen}
+      backgroundColor={colors.surface}
+      labelStyle={{ selected: { color: colors.primary } }}>
       <NativeTabs.Trigger name="crop-database">
         <NativeTabs.Trigger.Label>{t('tabs.crops')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="leaf.fill" md="grass" />

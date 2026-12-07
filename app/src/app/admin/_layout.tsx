@@ -12,6 +12,7 @@ export default function AdminTabs() {
   const { t } = useTranslation();
   // Android: hide the tab bar while typing so it stays behind the keyboard.
   const keyboardOpen = useKeyboardOpen();
+  console.log("[keyboard] tab layout drawn, hidden =", keyboardOpen); // TEMPORARY debug
   return (
     <NativeTabs
       hidden={keyboardOpen}

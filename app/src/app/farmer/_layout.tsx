@@ -16,6 +16,7 @@ export default function FarmerTabs() {
   const { t } = useTranslation();
   // Android: hide the tab bar while typing so it stays behind the keyboard.
   const keyboardOpen = useKeyboardOpen();
+  console.log("[keyboard] tab layout drawn, hidden =", keyboardOpen); // TEMPORARY debug
   return (
     <>
       {/* Rejected crop suggestion: blocks the farmer screens until "Noted!" (UC7). */}

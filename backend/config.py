@@ -27,5 +27,9 @@ OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL") or "qwen/qwen3-14b:free"
 GOOGLE_AI_API_KEY = os.getenv("GOOGLE_AI_API_KEY", "")
 GOOGLE_AI_MODEL = os.getenv("GOOGLE_AI_MODEL") or "gemma-4-31b-it"
 
+# Demo mode for the showcase (business/demo.py): simulated weather and "send now" buttons for admins.
+# Off unless DEMO_MODE=true; when off, the demo routes and screen do not exist.
+DEMO_MODE = os.getenv("DEMO_MODE", "false").strip().lower() == "true"
+
 # Everything in SAKA runs on Philippine time (CLAUDE.md section 3).
 TIME_ZONE = "Asia/Manila"

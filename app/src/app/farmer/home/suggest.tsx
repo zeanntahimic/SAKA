@@ -2,7 +2,7 @@
  * My Suggestions (wireframes wf_08 and wf_08a, UC7): the "Suggest a crop" form, the "Suggestion sent"
  * pop-up, and the farmer's own suggestions with their status (Pending / Approved / Rejected + reason).
  * Opened from "Suggest a crop" on Home. A crop that is already in SAKA is shown instead of being suggested.
- * Several farmers may suggest the same crop (docs/changes-from-labs.md C21).
+ * Several farmers may suggest the same crop (docs/changes-from-labs.md C25).
  */
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';

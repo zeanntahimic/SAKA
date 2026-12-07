@@ -117,7 +117,8 @@ def ask(service: AiService, prompt: str) -> str:
 
 def parse_plan(text: str, today: date) -> dict:
     """Turn the AI's answer into a checked plan. Raises ValueError if it is not usable."""
-    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)  # Qwen may "think out loud" first
+    # Some models "think out loud" first: Qwen in <think>, Gemma 4 in <thought>. Drop that part.
+    text = re.sub(r"<(think|thought)>.*?</\1>", "", text, flags=re.DOTALL)
     start, end = text.find("{"), text.rfind("}")
     if start == -1 or end <= start:
         raise ValueError("no JSON object in the answer")

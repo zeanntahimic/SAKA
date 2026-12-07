@@ -1,9 +1,9 @@
 /**
  * Crop Requests (wireframe wf_12, UC7): crops suggested by farmers, in Pending and Reviewed tabs.
- * Suggestions with the same name are one card, "Suggested by N farmers" (docs/changes-from-labs.md C21).
+ * Suggestions with the same name are one card, "Suggested by N farmers" (docs/changes-from-labs.md C25).
  *   * Reject: a box for the reason (optional) opens inside the card; "Send rejection" tells every farmer.
  *   * Approve and add: opens the Add Crop form with the name filled in; the request is approved only when
- *     the crop is saved (C22).
+ *     the crop is saved (C26).
  * Read and changed through the backend (backend/business/suggestions.py).
  */
 import { router, useFocusEffect } from 'expo-router';

@@ -1,7 +1,7 @@
 /**
  * Suggest a Crop (UC7), admin side: the Crop Requests page (wf_12).
  * Suggestions with the same crop name come grouped from the backend as one request with a farmer count
- * (docs/changes-from-labs.md C21). Approving happens by saving the crop ("Approve and add", C22).
+ * (docs/changes-from-labs.md C25). Approving happens by saving the crop ("Approve and add", C26).
  */
 import { apiGet, apiPost } from './api';
 import type { SuggestionStatus } from './suggestions';

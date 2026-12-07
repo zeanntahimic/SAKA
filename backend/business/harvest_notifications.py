@@ -4,7 +4,8 @@
     harvest date, sent at 6:00 AM by the daily job (business/daily_jobs.py).
   * Several crops the same morning -> one combined notification per user.
   * Only users with harvest_reminders turned on; it also covers the auto-clear warning and removal.
-  * Messages are English for now (Cebuano with the translations step). SMS copies come with UC10.
+  * Push messages are English for now. SMS copies (UC10) go to subscribers who chose harvest
+    reminders, in their language (business/sms_alerts.py).
 
 Reminders whose day was missed (backend switched off at 6 AM) are sent at the next run, with the
 days worked out again from the real harvest date; reminders for a harvest date that already
@@ -13,6 +14,7 @@ passed are skipped.
 
 from datetime import date, timedelta
 
+from business import sms_alerts
 from business.notifications import notify
 from data import harvest_reminders, notifications
 from services import clock
@@ -80,12 +82,13 @@ def send_harvest_reminders(today: date) -> int:
         if days_left < 0:
             harvest_reminders.set_status([reminder["reminder_id"]], SKIPPED)
             continue
-        user = per_user.setdefault(entry["user_id"], {"by_days": {}, "reminder_ids": [], "entries": set()})
+        user = per_user.setdefault(entry["user_id"], {"by_days": {}, "crops": {}, "reminder_ids": [], "entries": set()})
         user["reminder_ids"].append(reminder["reminder_id"])
         # A missed "3 days before" and today's reminder for the same crop: name the crop once.
         if entry["entry_id"] not in user["entries"]:
             user["entries"].add(entry["entry_id"])
             user["by_days"].setdefault(days_left, []).append(crop_name(entry))
+            user["crops"].setdefault(days_left, []).append(entry.get("crops") or {})
 
     sent = 0
     for user_id, user in per_user.items():
@@ -101,17 +104,20 @@ def send_harvest_reminders(today: date) -> int:
         )
         harvest_reminders.set_status(user["reminder_ids"], SENT if saved else DROPPED)
         sent += 1 if saved else 0
+    sms_alerts.harvest_reminder_copies({user_id: user["crops"] for user_id, user in per_user.items()}, today)
     return sent
 
 
 def send_auto_clear_warnings(entries: list[dict]) -> int:
     """23 days after the harvest date: "Did you harvest [crop]? It will be removed from My Crops in 7 days"."""
     sent = 0
+    warned = []
     start_of_today = clock.now().replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
     for entry in entries:
         # The job may run twice on one day (backend restarted): warn only once.
         if notifications.exists(entry["user_id"], "auto-clear warning", "my_crops", entry["entry_id"], start_of_today):
             continue
+        warned.append(entry)
         saved = notify(
             entry["user_id"],
             notification_type="auto-clear warning",
@@ -123,6 +129,7 @@ def send_auto_clear_warnings(entries: list[dict]) -> int:
             source_id=entry["entry_id"],
         )
         sent += 1 if saved else 0
+    sms_alerts.auto_clear_warning_copies(warned)
     return sent
 
 

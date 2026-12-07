@@ -61,13 +61,23 @@ insert into public.locations (psgc_code, province, city_municipality, location_t
   ('0702222000', 'Cebu', 'Dalaguete',       'Municipality',  9.76120, 123.53490);
 
 -- ---------------------------------------------------------------------------
--- Crops (first pass; team data 5 Dec 2026. days_to_harvest from DA/BPI guides)
+-- Crops: the team's list of 20 (7 Dec 2026; the first four were added 5 Dec 2026).
+-- Mustard was in the first list and removed 7 Dec 2026 at the team's request.
+-- days_to_harvest from DA/BPI guides.
 --
 -- TODO(team): placeholders to replace with real values:
 --   * max_rainfall for every crop (50 / 30 mm per day are placeholders)
---   * Mustard ideal temperature (18–22 °C is borrowed from Pechay)
--- Still to add later: tomato, ampalaya, sitaw, squash, sweet potato, cassava, mungbean,
--- peanut (check each in the BPI production guides, buplant.da.gov.ph).
+--   * Rice ideal temperature: the team list says "up to 35 °C" with no minimum. SAKA needs
+--     both or neither, so both are empty for now (planting check not available for Rice).
+--   * Alugbati, Garlic, Cassava have no ideal temperature in the team list (planting check
+--     not available for them).
+-- TODO(native speaker): the Filipino and Cebuano names of the 16 crops added 7 Dec 2026 were
+-- filled in by Claude with common names; check them: Lettuce (Litsugas / Letsugas),
+-- Alugbati, Cowpea (Paayap / Paayap), String beans (Sitaw / Batong), Mungbean (Monggo /
+-- Balatong), Ampalaya (Ampalaya / Paliya), Tomato (Kamatis), Cabbage (Repolyo), Squash
+-- (Kalabasa), Carrot (Karot), Garlic (Bawang / Ahos), Potato (Patatas), Rice (Palay / Humay),
+-- Sweet potato (Kamote), Taro (Gabi), Cassava (Kamoteng kahoy / Balanghoy).
+-- Mungbean is listed as Cereals because the team list says so.
 -- "on conflict do nothing": running this file again does not add the crops twice.
 -- ---------------------------------------------------------------------------
 insert into public.crops
@@ -77,7 +87,23 @@ values
   ('Eggplant',   'Talong',  'Talong',  'Vegetables', 'Both', 6,  70,  21, 29, 50),  -- 60–80 days after transplanting; rainfall placeholder
   ('Okra',       'Okra',    'Okra',    'Vegetables', 'Both', 6,  55,  20, 30, 50),  -- flowers 40–75 days, pick 4–6 days later; rainfall placeholder
   ('Pechay',     'Pechay',  'Petsay',  'Vegetables', 'Dry',  12, 35,  18, 22, 30),  -- 30–45 days; rainfall placeholder
-  ('Mustard',    'Mustasa', 'Mustasa', 'Vegetables', 'Both', 6,  30,  18, 22, 30)   -- 25–30 days; temperature borrowed from Pechay, rainfall placeholder
+  -- Added 7 Dec 2026 (team list). Rainfall values are placeholders.
+  ('Lettuce',      'Litsugas',       'Letsugas',  'Vegetables', 'Dry',   11, 30,  16,   21,   30),
+  ('Alugbati',     'Alugbati',       'Alugbati',  'Vegetables', 'Rainy', 6,  40,  null, null, 50),
+  ('Cowpea',       'Paayap',         'Paayap',    'Vegetables', 'Dry',   3,  60,  22,   30,   30),
+  ('String beans', 'Sitaw',          'Batong',    'Vegetables', 'Both',  5,  60,  20,   35,   50),
+  ('Mungbean',     'Monggo',         'Balatong',  'Cereals',    'Both',  5,  65,  20,   30,   50),
+  ('Ampalaya',     'Ampalaya',       'Paliya',    'Vegetables', 'Both',  10, 70,  20,   35,   30),
+  ('Tomato',       'Kamatis',        'Kamatis',   'Vegetables', 'Dry',   11, 75,  21,   24,   30),
+  ('Cabbage',      'Repolyo',        'Repolyo',   'Vegetables', 'Dry',   11, 75,  18,   20,   30),
+  ('Squash',       'Kalabasa',       'Kalabasa',  'Vegetables', 'Both',  6,  85,  18,   30,   50),
+  ('Carrot',       'Karot',          'Karot',     'Root crops', 'Dry',   10, 90,  15,   21,   30),
+  ('Garlic',       'Bawang',         'Ahos',      'Root crops', 'Dry',   10, 110, null, null, 30),
+  ('Potato',       'Patatas',        'Patatas',   'Root crops', 'Dry',   11, 110, 15,   20,   30),
+  ('Rice',         'Palay',          'Humay',     'Cereals',    'Both',  6,  110, null, null, 50),  -- team: "up to 35 °C", no minimum
+  ('Sweet potato', 'Kamote',         'Kamote',    'Root crops', 'Both',  6,  120, 20,   30,   50),
+  ('Taro',         'Gabi',           'Gabi',      'Root crops', 'Rainy', 6,  150, 27,   29,   50),
+  ('Cassava',      'Kamoteng kahoy', 'Balanghoy', 'Root crops', 'Both',  6,  270, null, null, 50)
 on conflict do nothing;
 
 -- Accounts (the Master Admin for each team member, and the demo farmer Jose Potracio)

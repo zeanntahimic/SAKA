@@ -38,6 +38,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | B4 | **Harvest check storm window:** the next **3 days**, the same as the storm alerts. | 5 Dec | Weather Rule Engine "Checking Harvest", UC9 |
 | B5 | **Real push needs a "development build".** Expo Go on Android cannot receive push since Expo SDK 53. Until the team makes one, notifications are saved and shown in the Alerts screen only. | 6 Dec | Push Notification Service, UC5, Lab 11 (technology) |
 | B6 | **First crops** (team data): White corn, Eggplant, Okra, Pechay, Mustard. | 5 Dec | Seed data / crop list |
+| B7 | **Crop list of 20** (team list): Lettuce, Pechay, Alugbati, Okra, Cowpea, String beans, Mungbean, Eggplant, Ampalaya, Tomato, Cabbage, Squash, Carrot, White corn, Garlic, Potato, Rice, Sweet potato, Taro, Cassava. Mustard removed. Filipino/Cebuano names filled in by Claude, to be checked. | 7 Dec | Seed data / crop list |
 
 ---
 
@@ -139,10 +140,10 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 - UC1: farmer Quick Tour after sign-up.
 
 **Data the team still owes:**
-- Real `max_rainfall` for all five crops (all placeholders).
-- Mustard's ideal temperature (borrowed from Pechay).
-- Pechay's and Mustard's ideal temperature (18–22 °C) needs checking: every forecast day in Cebu is 25–31 °C, so the planting check is never "Recommended" for them.
-- The rest of the crop list.
+- Real `max_rainfall` for every crop (all placeholders).
+- Rice's ideal minimum temperature (the list says only "up to 35 °C"); Alugbati, Garlic and Cassava have none.
+- Cool-weather crops (Pechay 18–22 °C, Lettuce, Cabbage, Carrot, Potato, Tomato) need checking: every forecast day in Cebu is 25–31 °C, so their planting check is never "Recommended".
+- A native speaker's check of the Filipino/Cebuano names of the 16 crops added 7 Dec 2026 (list in `supabase/seed.sql`).
 - One Master Admin account per team member.
 - The AI provider (Gemini assumed).
 - An English "How to grow" text, if wanted (the ERD has only `description_cebuano`).

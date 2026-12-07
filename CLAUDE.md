@@ -215,7 +215,7 @@ Use Supabase Auth for the phone login and link `users.user_id` to the auth user;
 
 `*` = NOT NULL. Key relationships: users 1–many saved_crops, my_crops, calendar_events, planting_plans, weather_checks, notifications, crop_suggestions; users 1–1 notification_settings and offline_library; my_crops 1–many harvest_reminders; locations 1–many users, weather_forecasts, storm_alerts, season_alerts; crops 0..1–0..1 crop_suggestions ("became"); users self-references verified_by / deactivated_by; invite_links 0..1–0..1 users ("signed up with").
 
-Seed data (`supabase/seed.sql`): thresholds, Cebu season months and 10 demo locations (PSA PSGC codes, Open-Meteo coordinates) and the first five crops (White corn, Eggplant, Okra, Pechay, Mustard; team data 5 Dec 2026) are filled in and loaded in Supabase. Placeholders still to replace: `max_rainfall` for all five, Mustard's ideal temperature (borrowed from Pechay). Still needed from the team: the rest of the crop list and one Master Admin account per team member. For demos use the sample farmer **Jose Potracio**.
+Seed data (`supabase/seed.sql`): thresholds, Cebu season months and 10 demo locations (PSA PSGC codes, Open-Meteo coordinates) and the team's 20 crops (list of 7 Dec 2026, loaded in Supabase the same day; Mustard from the first list was removed) are filled in. Placeholders still to replace: `max_rainfall` for every crop, Rice's ideal minimum (team gave only "up to 35 °C", so both are empty); Alugbati, Garlic and Cassava have no ideal temperature. The Filipino/Cebuano names of the 16 new crops were filled in by Claude and need a native speaker's check (list in `seed.sql`). Still needed from the team: one Master Admin account per team member. For demos use the sample farmer **Jose Potracio**.
 
 ## 7. State machines (Lucid pages 1–36) — main states to implement
 
@@ -460,7 +460,7 @@ Lab 12 components (one Lucid page each, pages 83–110) and what they must do:
 - **Crop Calendar (UC17) has no wireframe.** Design it from section 5 (month view, legend, season bands, filters, Upcoming list) and the Lab 12 Crop Calendar page (Lucid page 92). Reach it from the farmer dashboard ("Calendar").
 - **Harvest Notification (UC5)** has no dedicated screen: it shows as push notifications and entries in the Alerts screen.
 - Guest home, Offline Library settings, Admin/Master Admin Statistics report download, Help/Terms pages, and Change Log undo dialog are described in the labs but not fully drawn: build them in the same style as the wireframes.
-- Values still not decided: real `max_rainfall` values (placeholders now), and the rest of the crop list. Caution thresholds and Cebu season months are decided (see section 5). Put them in a `config` table / settings file and **ask the team**; do not guess silently.
+- Values still not decided: real `max_rainfall` values (placeholders now), Rice's ideal minimum temperature, and a check of the new crops' Filipino/Cebuano names. Caution thresholds and Cebu season months are decided (see section 5). Put them in a `config` table / settings file and **ask the team**; do not guess silently.
 - AI provider: assumed Gemini (team said "the built-in AI"). Confirm before wiring keys.
 - The old Figma draft shows a "four-day forecast" on the homepage; the rule engine uses a **7-day** forecast. Show what the wireframe shows, but compute with 7 days.
 

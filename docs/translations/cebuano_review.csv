@@ -1,0 +1,591 @@
+key,English,Cebuano,OK? (Y/N),Better Cebuano,Added for the app (written by Claude)
+common.appName,SAKA,SAKA,,,
+common.next,Next,Sunod,,,
+common.back,Back,Balik,,,
+common.skip,Skip,Laktawan,,,
+common.done,Done,Human na,,,
+common.save,Save,I-save,,,
+common.saved,Saved,Na-save na,,,
+common.cancel,Cancel,Kanselahon,,,
+common.confirm,Confirm,Kumpirmahon,,,
+common.yes,Yes,Oo,,,
+common.no,No,Dili,,,
+common.ok,OK,Sige,,,
+common.edit,Edit,Usbon,,,
+common.remove,Remove,Tangtangon,,,
+common.delete,Delete,Papason,,,
+common.close,Close,Isira,,,
+common.submit,Submit,Ipadala,,,
+common.search,Search,Pangita,,,
+common.loading,Loading...,Nagkarga...,,,
+common.tryAgain,Try again,Sulayi pag-usab,,,
+common.clearAll,Clear all,Tangtangon tanan,,,
+common.seeMore,See more,Tan-awa pa,,,
+common.moreCount,+{{count}} more,+{{count}} pa,,,
+common.today,Today,Karon,,,
+common.days,{{count}} days,{{count}} ka adlaw,,,
+common.days_one,{{count}} day,{{count}} ka adlaw,,,
+common.days_other,{{count}} days,{{count}} ka adlaw,,,
+common.offlineBanner,You're offline. Last updated on {{date}}.,Wala kay internet. Katapusang na-update niadtong {{date}}.,,,
+common.needsInternet,This feature needs an internet connection.,Kini nga feature nagkinahanglan og internet.,,,
+common.needsAccount,Sign up or log in to use this.,Mag-sign up o mag-log in aron magamit kini.,,,
+common.errorGeneric,Something went wrong. Please try again.,Naay sayop. Palihug sulayi pag-usab.,,,
+welcome.title,Welcome to SAKA!,Maayong pag-abot sa SAKA!,,,
+welcome.subtitle,"Helping Cebu farmers plant, track, and harvest at the right time.","Motabang sa mga mag-uuma sa Sugbo sa pagtanom, pagsubay, ug pag-ani sa sakto nga panahon.",,,
+welcome.chooseLanguage,Choose your language,Pilia ang imong pinulongan,,,
+welcome.languageNote,You can change this anytime in Settings.,Mausab nimo kini bisan kanus-a sa Settings.,,,
+welcome.signUp,Sign Up,Mag-sign up,,,
+welcome.logIn,Log In,Mag-log in,,,
+welcome.continueAsGuest,Continue as Guest,Padayon isip Bisita,,,
+auth.phoneLabel,Mobile number,Numero sa cellphone,,,
+auth.phonePlaceholder,09XX XXX XXXX,09XX XXX XXXX,,,
+auth.sendCode,Send code,Ipadala ang code,,,
+auth.enterCode,Enter the 6-digit code sent to {{phone}},I-type ang 6 ka numero nga code nga gipadala sa {{phone}},,,
+auth.verify,Verify,I-verify,,,
+auth.resendIn,Resend code in {{seconds}} seconds,Mapadala pag-usab ang code human sa {{seconds}} segundos,,,
+auth.resend,Resend code,Ipadala pag-usab ang code,,,
+auth.otpInvalid,OTP is invalid or expired.,Sayop o expired na ang OTP.,,,
+auth.locked,Too many wrong tries. Try again in {{minutes}} minutes.,Daghan na kaayo ang sayop nga sulay. Sulayi pag-usab human sa {{minutes}} minutos.,,,
+auth.noAccount,This number has no account. Please sign up.,Kini nga numero walay account. Palihug mag-sign up.,,,
+auth.invalidNumber,"Please enter a valid, registered mobile number",Palihug i-type ang sakto ug rehistrado nga numero sa cellphone,,,
+auth.accountNotActive,Your admin account is {{status}}. You can't open the admin dashboard yet.,Ang imong admin account kay {{status}}. Dili pa nimo maablihan ang admin dashboard.,,,
+signup.title,Create your account,Paghimo og imong account,,,
+signup.farmLocation,Farm location,Lugar sa umahan,,,
+signup.province,Province,Probinsya,,,
+signup.cityMunicipality,City or municipality,Siyudad o lungsod,,,
+signup.smsOptIn,Send me SMS alerts,Padalhi ko og SMS alerts,,,
+signup.smsOptInNote,"Free. Weather alerts, planting season updates, and harvest reminders.","Libre. Mga alerto sa panahon, balita sa panahon sa pagtanom, ug pahinumdom sa pag-ani.",,,
+signup.acceptTerms,I agree to the Terms of Service and Privacy Policy,Mouyon ko sa Terms of Service ug Privacy Policy,,,
+signup.missingDetails,Please fill in the required details and accept the Terms.,Palihug pun-a ang gikinahanglang detalye ug dawata ang Terms.,,,
+signup.create,Create account,Paghimo og account,,,
+adminSignup.title,Admin sign up,Pag-sign up isip Admin,,,
+adminSignup.invalidLink,"This invite link is invalid, expired, or already used.","Kini nga invite link sayop, expired na, o nagamit na.",,,
+adminSignup.firstName,First name,Pangalan,,,
+adminSignup.lastName,Last name,Apelyido,,,
+adminSignup.affiliation,Affiliation,Kauban nga grupo,,,
+adminSignup.affGovernment,Government Personnel,Empleyado sa Gobyerno,,,
+adminSignup.affNonGovernment,Non-Government Representative,Representante nga dili Gobyerno,,,
+adminSignup.affOther,Other,Uban pa,,,
+adminSignup.office,Office or organization,Opisina o organisasyon,,,
+adminSignup.position,Position,Posisyon,,,
+adminSignup.prc,PRC number (optional),PRC number (opsyonal),,,
+adminSignup.responsibility,I will keep crop information accurate and up to date.,Akong atimanon nga sakto ug bag-o ang impormasyon sa mga tanom.,,,
+adminSignup.waiting,Your account is waiting for approval from the SAKA team.,Naghulat pa sa pag-aprobar sa SAKA team ang imong account.,,,
+adminSignup.declined,Your admin request was declined. You can still use SAKA as a farmer.,Wala na-aprobahan ang imong hangyo nga mahimong admin. Magamit gihapon nimo ang SAKA isip mag-uuma.,,,
+nav.home,Home,Panid,,,
+nav.search,Search,Pangita,,,
+nav.myCrops,My Crops,Akong mga Tanom,,,
+nav.savedCrops,Saved Crops,Gi-save nga Tanom,,,
+nav.calendar,Calendar,Kalendaryo,,,
+nav.aiPlanner,AI Planner,AI Planner,,,
+nav.alerts,Alerts,Mga Alerto,,,
+nav.suggestCrop,Suggest a Crop,Isugyot og Tanom,,,
+nav.settings,Settings,Settings,,,
+home.greeting,"Hello, {{name}}!","Maayong adlaw, {{name}}!",,,
+home.weatherToday,Weather today,Panahon karon,,,
+home.forecastDate,Forecast as of {{date}},Forecast sukad {{date}},,,
+home.upcomingHarvest,Coming up,Umaabot,,,
+guest.lockedFeature,{{feature}} needs an account.,Ang {{feature}} nagkinahanglan og account.,,,
+search.placeholder,"Search crops (English, Filipino, Cebuano)","Pangitaa ang tanom (English, Filipino, Binisaya)",,,
+search.nothingFound,Nothing found.,Walay nakit-an.,,,
+search.filters,Filters,Mga Sala,,,
+search.season,Planting season,Panahon sa pagtanom,,,
+search.type,Crop type,Klase sa tanom,,,
+search.harvestTime,Harvest time,Gidugayon sa pag-ani,,,
+search.sortedNote,Quickest harvest first,Una ang pinakadali maani,,,
+season.rainy,Rainy,Ting-ulan,,,
+season.dry,Dry,Ting-init,,,
+season.both,Both,Duha,,,
+season.cool,Cool (Amihan),Ting-tugnaw (Amihan),,,
+season.expected,Expected,Gidahom,,,
+cropType.cereals,Cereals,Lugas,,,
+cropType.vegetables,Vegetables,Utanon,,,
+cropType.rootCrops,Root crops,Lagutmon,,,
+cropType.fruits,Fruits,Prutas,,,
+harvestTime.1w,1 week,1 ka semana,,,
+harvestTime.2w,2 weeks,2 ka semana,,,
+harvestTime.3w,3 weeks,3 ka semana,,,
+harvestTime.1m,1 month,1 ka bulan,,,
+harvestTime.more,More than 1 month,Labaw sa 1 ka bulan,,,
+crop.daysToHarvest,Ready in about {{count}} days,Maani sa mga {{count}} ka adlaw,,,
+crop.bestSeason,Best season,Labing maayong panahon,,,
+crop.plantingStarts,Planting season starts,Pagsugod sa panahon sa pagtanom,,,
+crop.save,Save,I-save,,,
+crop.saved,Saved,Na-save na,,,
+crop.addToMyCrops,Add to My Crops,Idugang sa Akong mga Tanom,,,
+crop.checkPlanting,Check Planting,Susiha ang Pagtanom,,,
+crop.generatePlan,Generate Planting Plan,Paghimo og Plano sa Pagtanom,,,
+crop.notAvailable,No longer available,Dili na available,,,
+crop.notAvailableNow,This crop is not available right now.,Kini nga tanom dili available karon.,,,
+crop.notSavedOnPhone,This crop is not saved on your phone.,Kini nga tanom wala na-save sa imong cellphone.,,,
+crop.photoSource,Photo: {{source}},Litrato: {{source}},,,
+saved.title,Saved Crops,Gi-save nga Tanom,,,
+saved.empty,No saved crops yet.,Wala pay na-save nga tanom.,,,
+saved.savedToast,Crop saved.,Na-save ang tanom.,,,
+saved.removedToast,Removed from Saved Crops.,Natangtang sa Gi-save nga Tanom.,,,
+saved.savedNoOffline,"Saved, but not enough storage to keep it offline.","Na-save, apan kulang ang storage aron matipigan kini offline.",,,
+saved.askOffline,Keep this crop available offline?,Tipigan ba kini nga tanom aron magamit bisan walay internet?,,,
+myCrops.title,My Crops,Akong mga Tanom,,,
+myCrops.empty,No crops planted yet.,Wala pay natanom.,,,
+myCrops.plantingDate,Planting date,Petsa sa pagtanom,,,
+myCrops.invalidDate,Please enter a valid planting date,Palihug i-type ang sakto nga petsa sa pagtanom,,,
+myCrops.addedToast,Added to My Crops.,Nadugang sa Akong mga Tanom.,,,
+myCrops.estimatedHarvest,Estimated harvest: {{date}},Gibanabana nga pag-ani: {{date}},,,
+myCrops.daysLeft,{{count}} days left,{{count}} ka adlaw na lang,,,
+myCrops.alreadyReady,This crop should already be ready to harvest.,Kini nga tanom angay nang maani.,,,
+myCrops.earlyWindow,Early harvest window,Panahon sa sayong pag-ani,,,
+myCrops.editDate,Edit planting date,Usba ang petsa sa pagtanom,,,
+myCrops.harvested,Harvested,Naani na,,,
+myCrops.checkHarvest,Check Harvest,Susiha ang Pag-ani,,,
+myCrops.removeConfirm,Remove this crop? Its planting date and harvest progress will be lost.,Tangtangon ba kini nga tanom? Mawala ang petsa sa pagtanom ug ang progreso sa pag-ani.,,,
+myCrops.removedToast,Crop removed.,Natangtang ang tanom.,,,
+myCrops.harvestedToast,Marked as harvested.,Gimarkahan nga naani na.,,,
+myCrops.keepTracking,Keep Tracking,Padayon sa Pagsubay,,,
+weather.level.clear,Clear,Maayo ang panahon,,,
+weather.level.caution,Caution,Pag-amping,,,
+weather.level.storm,Storm,Bagyo,,,
+weather.result.recommended,Recommended,Girekomenda,,,
+weather.result.moderate,Moderately Recommended,Medyo Girekomenda,,,
+weather.result.notRecommended,Not Recommended,Dili Girekomenda,,,
+weather.result.notYet,Not Recommended yet,Dili pa Girekomenda,,,
+weather.notAvailable,Weather check is not available for this crop.,Dili available ang pagsusi sa panahon para niini nga tanom.,,,
+weather.usingLastForecast,Using the last saved forecast from {{date}}.,Gigamit ang katapusang na-save nga forecast gikan sa {{date}}.,,,
+weather.advice.harvestEarly,Harvest early if mature,Ania og sayo kon hinog na,,,
+weather.advice.protect,Protect your crop,Panalipdi ang imong tanom,,,
+weather.planting.good,Good time to plant,Maayong panahon sa pagtanom,,,
+weather.planting.care,Plant with care,Pagtanom nga mag-amping,,,
+weather.planting.wait,Wait before planting,Paghulat una sa dili pa magtanom,,,
+ai.title,AI Planning Assistant,AI Planning Assistant,,,
+ai.generating,Making your planting plan...,Gihimo ang imong plano sa pagtanom...,,,
+ai.disclaimer,This plan was made by AI. Check with your Municipal Agriculture Office before acting on it.,Kini nga plano gihimo sa AI. Pangutana una sa imong Municipal Agriculture Office sa dili pa kini sundon.,,,
+ai.englishOnly,Plans are in English for now.,"Sa pagkakaron, English pa lang ang mga plano.",,,
+ai.failed,Plan could not be generated. Please try again.,Wala mahimo ang plano. Palihug sulayi pag-usab.,,,
+ai.empty,No saved plans yet.,Wala pay na-save nga plano.,,,
+ai.generateNew,Generate New Plan,Paghimo og Bag-ong Plano,,,
+ai.planAnother,Plan Another Crop,Planohi ang Laing Tanom,,,
+ai.forecastDate,Forecast from {{date}},Forecast gikan sa {{date}},,,
+ai.createdAt,Made on {{date}},Gihimo niadtong {{date}},,,
+calendar.title,Crop Calendar,Kalendaryo sa Pananom,,,
+calendar.legend,Legend,Giya sa kolor,,,
+calendar.plantingDate,Planting date,Petsa sa pagtanom,,,
+calendar.earlyHarvest,Early-harvest window,Panahon sa sayong pag-ani,,,
+calendar.harvestDate,Harvest date,Petsa sa pag-ani,,,
+calendar.seasonStart,Planting season starts,Pagsugod sa panahon sa pagtanom,,,
+calendar.noCrops,Add crops to My Crops to see their planting and harvest dates here,Idugang ang mga tanom sa Akong mga Tanom aron makita dinhi ang ilang petsa sa pagtanom ug pag-ani,,,
+calendar.noEventsFilter,No events for these filters this month.,Walay panghitabo para niining mga sala karong bulana.,,,
+calendar.upcoming,Upcoming,Umaabot,,,
+calendar.thisWeek,This Week,Karong Semanaha,,,
+calendar.nextWeek,Next Week,Sunod Semana,,,
+calendar.later,Later,Sa ulahi,,,
+calendar.readyThisWeek,{{count}} crops ready to harvest this week,{{count}} ka tanom andam na anihon karong semanaha,,,
+calendar.readyThisWeek_one,{{count}} crop ready to harvest this week,{{count}} ka tanom andam na anihon karong semanaha,,,
+calendar.readyThisWeek_other,{{count}} crops ready to harvest this week,{{count}} ka tanom andam na anihon karong semanaha,,,
+calendar.nothingUpcoming,Nothing coming up in the next 30 days.,Walay umaabot sa sunod 30 ka adlaw.,,,
+calendar.offline,You're offline. Calendar last updated on {{date}}.,Wala kay internet. Katapusang na-update ang kalendaryo niadtong {{date}}.,,,
+alerts.title,Alerts,Mga Alerto,,,
+alerts.empty,No alerts yet.,Wala pay alerto.,,,
+alerts.smsFailedBanner,"We couldn't text you this alert. Please check that your phone is on and has a signal, your inbox is not full, and your number is still active.","Wala namo ma-text kanimo kini nga alerto. Palihug susiha nga naka-on ang imong cellphone ug naay signal, dili puno ang inbox, ug aktibo pa ang imong numero.",,,
+push.harvestIn3Days,{{crop}} will be ready to harvest in 3 days.,Ang {{crop}} maani na sulod sa 3 ka adlaw.,,,
+push.harvestToday,{{crop}} is ready to harvest today.,Ang {{crop}} maani na karong adlawa.,,,
+push.harvestCombined,{{count}} crops are ready to harvest: {{crops}}.,{{count}} ka tanom ang maani na: {{crops}}.,,,
+push.harvestDateChanged,The harvest date of {{crop}} changed to {{date}}.,Nausab ang petsa sa pag-ani sa {{crop}} ngadto sa {{date}}.,,,
+push.autoClearWarning,Did you harvest {{crop}}? It will be removed from My Crops in 7 days,Naani na ba nimo ang {{crop}}? Matangtang kini sa Akong mga Tanom human sa 7 ka adlaw,,,
+push.autoCleared,{{crop}} was removed from My Crops.,Ang {{crop}} natangtang sa Akong mga Tanom.,,,
+push.newCrop,New Crop Alert! {{crop}} is now in SAKA.,Bag-ong Tanom! Anaa na ang {{crop}} sa SAKA.,,,
+push.suggestionApproved,Your suggested crop {{crop}} was added. Tap to see it.,Nadugang na ang imong gisugyot nga tanom nga {{crop}}. Pindota aron makita.,,,
+push.stormAlert,Storm alert in {{place}}. {{advice}},Alerto sa bagyo sa {{place}}. {{advice}},,,
+push.stormAdvisory,Storm expected in {{place}}. Planting is not recommended for now.,Gidahom ang bagyo sa {{place}}. Dili girekomenda ang pagtanom sa pagkakaron.,,,
+push.allClear,The weather in {{place}} is back to normal.,Nibalik na sa normal ang panahon sa {{place}}.,,,
+push.seasonAlert,Planting season starts for {{crops}}. {{advice}},Nagsugod na ang panahon sa pagtanom sa {{crops}}. {{advice}},,,
+push.weatherCheck,{{crop}}: {{result}},{{crop}}: {{result}},,,
+suggest.rejectedPopup,Your suggested crop {{crop}} was not approved.,Wala ma-aprobahi ang imong gisugyot nga tanom nga {{crop}}.,,,
+suggest.reason,Reason: {{reason}},Rason: {{reason}},,,
+suggest.noted,Noted!,"Sige, sabot ko!",,,
+sms.stopLine,Reply STOP to stop,Tubaga og STOP aron mohunong,,,
+sms.harvestIn3Days,SAKA: {{crop}} will be ready to harvest in 3 days. Reply STOP to stop,SAKA: Ang {{crop}} maani na sulod sa 3 ka adlaw. Tubaga og STOP aron mohunong,,,
+sms.harvestToday,SAKA: {{crop}} is ready to harvest today. Reply STOP to stop,SAKA: Ang {{crop}} maani na karong adlawa. Tubaga og STOP aron mohunong,,,
+sms.harvestMany,SAKA: {{crops}} are ready to harvest. See the app for more. Reply STOP to stop,SAKA: Maani na ang {{crops}}. Tan-awa ang app para sa uban pa. Tubaga og STOP aron mohunong,,,
+sms.seasonAlert,SAKA: Planting season starts for {{crops}}. {{advice}}. See the app for more. Reply STOP to stop,SAKA: Nagsugod na ang pagtanom sa {{crops}}. {{advice}}. Tan-awa ang app. Tubaga og STOP aron mohunong,,,
+sms.stormAlert,SAKA: Storm alert in {{place}}. {{advice}}. Open the app for details. Reply STOP to stop,SAKA: Alerto sa bagyo sa {{place}}. {{advice}}. Ablihi ang app. Tubaga og STOP aron mohunong,,,
+sms.stormAdvisory,SAKA: Storm expected in {{place}}. Planting is not recommended for now. Reply STOP to stop,SAKA: Gidahom ang bagyo sa {{place}}. Ayaw sa una pagtanom. Tubaga og STOP aron mohunong,,,
+sms.allClear,SAKA: The weather in {{place}} is back to normal. Reply STOP to stop,SAKA: Normal na ang panahon sa {{place}}. Tubaga og STOP aron mohunong,,,
+sms.weatherCheck,SAKA: {{check}} for {{crop}}: {{result}}. Reply STOP to stop,SAKA: {{check}} sa {{crop}}: {{result}}. Tubaga og STOP aron mohunong,,,
+sms.verifyCode,SAKA: Your code is {{code}}. Do not share it with anyone.,SAKA: Ang imong code kay {{code}}. Ayaw kini ipakita kang bisan kinsa.,,,
+sms.stopConfirm,SAKA: You will no longer get SMS alerts on this number.,SAKA: Dili na ka makadawat og SMS alerts niini nga numero.,,,
+sms.tooLong,SAKA: You have a new alert. Open the app to read it. Reply STOP to stop,SAKA: Naa kay bag-ong alerto. Ablihi ang app aron mabasa. Tubaga og STOP aron mohunong,,,
+suggest.title,Suggest a Crop,Isugyot og Tanom,,,
+suggest.cropName,Crop name,Ngalan sa tanom,,,
+suggest.notes,Notes (optional): crop type or season,Dugang detalye (opsyonal): klase o panahon sa tanom,,,
+suggest.nameRequired,Please enter a crop name.,Palihug i-type ang ngalan sa tanom.,,,
+suggest.alreadyExists,This crop is already in SAKA.,Anaa na kini nga tanom sa SAKA.,,,
+suggest.alreadySuggested,This crop has already been suggested.,Nasugyot na kini nga tanom.,,,
+suggest.sent,Thank you! Your suggestion was sent.,Salamat! Napadala na ang imong sugyot.,,,
+suggest.mySuggestions,My Suggestions,Akong mga Sugyot,,,
+suggest.empty,No suggested crops yet.,Wala pay gisugyot nga tanom.,,,
+suggest.status.pending,Pending,Naghulat,,,
+suggest.status.approved,Approved,Gi-aprobahan,,,
+suggest.status.rejected,Rejected,Wala gi-aprobahan,,,
+settings.title,Settings,Settings,,,
+settings.notifications,Notifications,Mga Pahibalo,,,
+settings.smsAlerts,SMS Alerts,SMS Alerts,,,
+settings.myLocation,My Location,Akong Lugar,,,
+settings.offlineLibrary,Offline Library,Offline Library,,,
+settings.language,Language,Pinulongan,,,
+settings.textSize,Text Size,Gidak-on sa Sulat,,,
+settings.textNormal,Normal,Normal,,,
+settings.textLarge,Large,Dako,,,
+settings.textPreview,This is how text will look.,Mao kini ang hitsura sa sulat.,,,
+settings.account,Account,Account,,,
+settings.termsPrivacyHelp,"Terms, Privacy Policy, and Help","Terms, Privacy Policy, ug Tabang",,,
+settings.replayTour,Replay Quick Tour,Balika ang Quick Tour,,,
+settings.notif.harvestReminders,Harvest reminders,Pahinumdom sa pag-ani,,,
+settings.notif.weatherAlerts,Weather alerts,Alerto sa panahon,,,
+settings.notif.plantingSeason,Planting season updates,Balita sa panahon sa pagtanom,,,
+settings.notif.newCrops,New crop alerts,Alerto sa bag-ong tanom,,,
+settings.notif.suggestionResults,Suggestion results,Resulta sa mga sugyot,,,
+settings.notif.adminCropChanges,Crop changes by other admins,Kausaban sa tanom sa ubang admin,,,
+settings.notif.adminUndone,Undone changes,Gibawi nga kausaban,,,
+settings.notif.adminSuggestions,New crop suggestions,Bag-ong sugyot nga tanom,,,
+settings.sms.subscribe,Subscribe to SMS alerts,Mag-subscribe sa SMS alerts,,,
+settings.sms.free,SMS alerts are free. SAKA does not charge you.,Libre ang SMS alerts. Walay bayad sa SAKA.,,,
+settings.sms.otherNumber,"Use another number (for example, a family member's phone)","Gamita ang laing numero (pananglitan, cellphone sa pamilya)",,,
+settings.sms.alreadySubscribed,This number is already subscribed.,Naka-subscribe na kini nga numero.,,,
+settings.sms.invalidNumber,Please enter a valid mobile number.,Palihug i-type ang sakto nga numero sa cellphone.,,,
+settings.sms.codeWrong,Code is wrong or expired,Sayop o expired na ang code,,,
+settings.sms.unsubscribe,Unsubscribe,Mohunong sa SMS alerts,,,
+settings.sms.unsubscribeConfirm,Stop SMS alerts? You will still get push notifications.,Hunongon ang SMS alerts? Makadawat gihapon ka og push notifications.,,,
+settings.sms.allOffConfirm,You turned off all SMS alert types. Unsubscribe from SMS alerts?,Gi-off nimo ang tanang klase sa SMS alerts. Mohunong na ba sa SMS alerts?,,,
+settings.offline.storageUsed,Storage used: {{used}} (free: {{free}}),Nagamit nga storage: {{used}} (bakante: {{free}}),,,
+settings.offline.availableOffline,Available offline,Magamit bisan walay internet,,,
+settings.offline.askEachTime,Ask me each time,Pangutan-a ko matag higayon,,,
+settings.offline.always,Always save offline,Kanunay i-save offline,,,
+settings.offline.never,Never save offline,Ayaw i-save offline,,,
+settings.offline.removeAll,Remove all,Tangtangon tanan,,,
+settings.offline.removeAllConfirm,Remove all offline crops from this phone? Your lists and calendar dates will stay.,Tangtangon ba ang tanang offline nga tanom niini nga cellphone? Magpabilin ang imong mga lista ug petsa sa kalendaryo.,,,
+settings.offline.notEnoughStorage,Not enough storage on your phone.,Kulang ang storage sa imong cellphone.,,,
+settings.changeNumber,Change phone number,Usba ang numero sa cellphone,,,
+settings.logOut,Log Out,Mag-log out,,,
+settings.logOutConfirm,Log out? Your offline library and saved lists will be removed from this phone.,Mag-log out? Matangtang sa kini nga cellphone ang imong offline library ug mga gi-save nga lista.,,,
+settings.deleteAccount,Delete Account,Papasa ang Account,,,
+settings.deleteConfirm,"Delete your account? Your saved crops, My Crops, plans, and settings will be deleted. Past activity is kept only as anonymous totals.","Papason ba ang imong account? Mapapas ang imong gi-save nga tanom, Akong mga Tanom, mga plano, ug settings. Ang kaniadto nga kalihokan tipigan lang isip anonymous nga total.",,,
+settings.editProfile,Edit profile,Usba ang profile,,,
+settings.locationChanged,"Location updated. Forecasts, alerts, and seasons now use your new location.","Na-update ang lugar. Ang forecast, alerto, ug panahon mogamit na sa imong bag-ong lugar.",,,
+tour.next,Next,Sunod,,,
+tour.skip,Skip,Laktawan,,,
+tour.endTour,End Tour,Tapuson ang Tour,,,
+tour.signUp,Sign Up,Mag-sign up,,,
+tour.guest.search,"Type a crop name here. You can use English, Filipino, or Cebuano names.","I-type dinhi ang ngalan sa tanom. Pwede ang English, Filipino, o Binisaya.",,,
+tour.guest.filters,"Use filters to find crops by season, type, or harvest time.","Gamita ang mga sala aron makapangita sumala sa panahon, klase, o gidugayon sa pag-ani.",,,
+tour.guest.list,Crops are listed from the quickest to harvest.,Ang mga tanom gilista sugod sa pinakadali maani.,,,
+tour.guest.details,Tap a crop to see its details.,Pindota ang tanom aron makita ang detalye.,,,
+tour.guest.last,"Saving crops, My Crops, alerts, and plans need an account.","Ang pag-save sa tanom, Akong mga Tanom, alerto, ug plano nagkinahanglan og account.",,,
+tour.farmer.dashboard,This is your home. Your main tools are here.,Mao kini ang imong panid. Ania ang imong mga gamit.,,,
+tour.farmer.saved,Saved Crops keeps crops you want to plant later.,Ang Gi-save nga Tanom nagtipig sa mga tanom nga gusto nimo itanom sa ulahi.,,,
+tour.farmer.myCrops,Add a crop with its planting date to track when to harvest.,Idugang ang tanom uban ang petsa sa pagtanom aron masubay kanus-a anihon.,,,
+tour.farmer.ai,The AI Planner makes a simple planting plan using the weather forecast.,Ang AI Planner mohimo og simple nga plano sa pagtanom gamit ang forecast sa panahon.,,,
+tour.farmer.checks,Check Planting and Check Harvest tell you if the weather is good.,Ang Check Planting ug Check Harvest mosulti kon maayo ba ang panahon.,,,
+tour.farmer.suggest,Can't find a crop? Suggest it here.,Wala makit-i ang tanom? Isugyot dinhi.,,,
+tour.farmer.settings,"Change language, text size, alerts, and more in Settings.","Usba ang pinulongan, gidak-on sa sulat, alerto, ug uban pa sa Settings.",,,
+tour.admin.dashboard,This is the admin dashboard.,Mao kini ang admin dashboard.,,,
+tour.admin.crops,"Add, edit, hide, or delete crops in Crop Management.","Pagdugang, pag-usab, pagtago, o pagpapas og tanom sa Crop Management.",,,
+tour.admin.suggestions,Review crops suggested by farmers.,Susiha ang mga tanom nga gisugyot sa mga mag-uuma.,,,
+tour.admin.stats,See how farmers use SAKA in Statistics.,Tan-awa kon giunsa paggamit sa mga mag-uuma ang SAKA sa Statistics.,,,
+admin.dashboard,Admin Dashboard,Admin Dashboard,,,
+admin.cropManagement,Crop Management,Crop Management,,,
+admin.addCrop,Add Crop,Pagdugang og Tanom,,,
+admin.editCrop,Edit Crop,Usba ang Tanom,,,
+admin.hide,Hide,Itago,,,
+admin.unhide,Unhide,Ipakita pag-usab,,,
+admin.cropExists,Crop already exists.,Anaa na kini nga tanom.,,,
+admin.fieldsToFix,Please fix the highlighted fields.,Palihug ayoha ang mga gi-highlight nga detalye.,,,
+admin.deleteConfirm,Delete this crop? It will be removed from Saved Crops and saved AI plans.,Papason ba kini nga tanom? Matangtang kini sa Gi-save nga Tanom ug sa mga na-save nga AI plan.,,,
+admin.cantDelete,This crop is in a farmer's My Crops. Hide it instead.,Kini nga tanom anaa sa Akong mga Tanom sa usa ka mag-uuma. Itago na lang hinoon.,,,
+admin.hideConfirm,Hide this crop? It will disappear from search and the crop library.,Itago ba kini nga tanom? Mawala kini sa pangita ug sa librarya sa tanom.,,,
+admin.latestVersion,Another admin saved changes first. Review the latest version.,Laing admin ang nauna og save. Susiha ang pinakabag-o nga bersyon.,,,
+admin.suggestedCrops,Suggested Crops,Gisugyot nga Tanom,,,
+admin.approve,Approve,Aprobahan,,,
+admin.reject,Reject,Dili aprobahan,,,
+admin.rejectReason,Reason (optional),Rason (opsyonal),,,
+admin.noSuggestions,No suggested crops yet.,Wala pay gisugyot nga tanom.,,,
+admin.field.nameEnglish,Name (English),Ngalan (English),,,
+admin.field.nameFilipino,Name (Filipino),Ngalan (Filipino),,,
+admin.field.nameCebuano,Name (Cebuano),Ngalan (Binisaya),,,
+admin.field.localNames,Local names,Lokal nga ngalan,,,
+admin.field.description,Description (Cebuano),Paghulagway (Binisaya),,,
+admin.field.daysToHarvest,Days to harvest,Adlaw hangtod pag-ani,,,
+admin.field.idealTemp,Ideal temperature (°C),Saktong temperatura (°C),,,
+admin.field.maxRainfall,Max rainfall (mm per day),Pinakadaghang ulan (mm matag adlaw),,,
+admin.field.photo,"Photo (JPG or PNG, up to 2 MB)","Litrato (JPG o PNG, hangtod 2 MB)",,,
+admin.field.photoSource,Photo source,Gigikanan sa litrato,,,
+master.dashboard,Master Admin Dashboard,Master Admin Dashboard,,,
+master.getInviteLink,Get Invite Link,Pagkuha og Invite Link,,,
+master.adminInvites,Admin Invites,Mga Invite sa Admin,,,
+master.verify,Verify,I-verify,,,
+master.decline,Decline,Dili dawaton,,,
+master.deactivate,Deactivate,I-deactivate,,,
+master.deactivateConfirm,Deactivate this admin? They will be logged out and go back to a farmer account.,I-deactivate ba kini nga admin? Ma-log out siya ug mobalik sa farmer account.,,,
+master.noPending,No pending admin accounts.,Walay naghulat nga admin account.,,,
+master.changeLog,Change Log,Talaan sa Kausaban,,,
+master.undo,Undo,Bawion,,,
+master.undoConfirm,Undo this change? All admins will be notified.,Bawion ba kini nga kausaban? Pahibal-on ang tanang admin.,,,
+master.undoBlocked,Can't undo: this crop is in a farmer's My Crops.,Dili mabawi: kini nga tanom anaa sa Akong mga Tanom sa usa ka mag-uuma.,,,
+master.reason,Reason (optional),Rason (opsyonal),,,
+master.linkStatus.unused,Unused,Wala pa magamit,,,
+master.linkStatus.used,Used,Nagamit na,,,
+master.linkStatus.cancelled,Cancelled,Gikansela,,,
+master.linkStatus.expired,Expired,Expired na,,,
+master.adminStatus.active,Active,Aktibo,,,
+master.adminStatus.pending,Pending,Naghulat,,,
+master.adminStatus.declined,Declined,Wala gidawat,,,
+master.adminStatus.deactivated,Deactivated,Gi-deactivate,,,
+stats.title,Statistics,Statistics,,,
+stats.thisWeek,This week,Karong semanaha,,,
+stats.thisMonth,This month,Karong bulana,,,
+stats.thisYear,This year,Karong tuiga,,,
+stats.allTime,All time,Tanan,,,
+stats.fewerThan5,fewer than 5,ubos sa 5,,,
+stats.noData,No data for this period yet.,Wala pay datos para niini nga panahon.,,,
+stats.downloadReport,Download report,I-download ang report,,,
+stats.mostViewed,Most viewed crops,Labing gitan-aw nga tanom,,,
+stats.mostPlanted,Most planted crops,Labing gitanom nga tanom,,,
+stats.noResultSearches,Searches with no results,Pangita nga walay resulta,,,
+auth.phonePlaceholderAfter63,9XX XXX XXXX,9XX XXX XXXX,,,yes
+auth.pleaseWait,Please wait...,Palihug paghulat...,,,yes
+auth.loadingLocations,Loading places...,Nagkarga sa mga lugar...,,,yes
+auth.smsAlerts,Send me free SMS alerts,Padalhi ko og libre nga SMS alerts,,,yes
+auth.smsAlertsHint,"Weather, planting season and harvest texts","Text bahin sa panahon, panahon sa pagtanom, ug pag-ani",,,yes
+auth.verifyTitle,Verify your number,I-verify ang imong numero,,,yes
+auth.enterCodeTitle,Enter the 6-digit code,I-type ang 6 ka numero nga code,,,yes
+auth.sentTo,We sent a code by SMS to {{phone}},Nagpadala mi og code pinaagi sa SMS sa {{phone}},,,yes
+auth.codeLabel,6-digit code,6 ka numero nga code,,,yes
+auth.resendInTime,Resend code in {{time}},Mapadala pag-usab ang code human sa {{time}},,,yes
+auth.didntGetIt,Didn't get it?,Wala nimo madawat?,,,yes
+auth.didntGetItBody,"You can ask for a new code every 60 seconds. After 5 wrong tries, codes pause for 15 minutes.","Makapangayo ka og bag-ong code matag 60 segundos. Human sa 5 ka sayop nga sulay, mohunong ang mga code sulod sa 15 minutos.",,,yes
+auth.changeNumber,Change number,Usba ang numero,,,yes
+auth.lockedTitle,Too many wrong tries,Daghan na kaayo ang sayop nga sulay,,,yes
+auth.lockedBody,You entered the wrong code 5 times. Codes are paused for 15 minutes.,Lima ka higayon nimo nasayop ang code. Mohunong ang mga code sulod sa 15 minutos.,,,yes
+auth.tryAgainIn,Try again in,Sulayi pag-usab human sa,,,yes
+auth.unlocksAt,Unlocks at {{time}},Maablihan pag-usab sa {{time}},,,yes
+home.goodMorning,Good morning,Maayong buntag,,,yes
+home.goodAfternoon,Good afternoon,Maayong hapon,,,yes
+home.goodEvening,Good evening,Maayong gabii,,,yes
+home.placeToday,{{place}} · Today,{{place}} · Karong adlawa,,,yes
+home.rainWind,Rain {{rain}} mm · Wind {{wind}} km/h,Ulan {{rain}} mm · Hangin {{wind}} km/h,,,yes
+home.rainMm,{{mm}} mm,{{mm}} mm,,,yes
+home.weatherSummary,"{{place}} today: {{temp}} degrees, rain {{rain}} millimeters, wind {{wind}} kilometers per hour.","{{place}} karong adlawa: {{temp}} degrees, ulan {{rain}} milimetro, hangin {{wind}} kilometro matag oras.",,,yes
+home.cautionTitle,Strong wind or heavy rain possible,Posible ang kusog nga hangin o kusog nga ulan,,,yes
+home.cautionBody,Check on your crops in the next few days.,Bantayi ang imong mga tanom sa sunod nga pipila ka adlaw.,,,yes
+home.stormBody,Strong winds or heavy rain are forecast. Harvest mature crops early and protect your crops.,Gidahom ang kusog nga hangin o kusog nga ulan. Ania og sayo ang hinog na nga tanom ug panalipdi ang imong mga tanom.,,,yes
+home.openMyCrops,Opens My Crops,Ablihan ang Akong mga Tanom,,,yes
+home.seeAll,See all,Tan-awa tanan,,,yes
+home.noCropsYet,"No crops in My Crops yet. Find a crop you planted and tap ""I planted this"".","Wala pay tanom sa Akong mga Tanom. Pangitaa ang imong gitanom ug pindota ang ""Gitanom nako kini"".",,,yes
+home.harvestIn_one,Harvest in {{count}} day,Maani sulod sa {{count}} ka adlaw,,,yes
+home.harvestIn_other,Harvest in {{count}} days,Maani sulod sa {{count}} ka adlaw,,,yes
+home.inSeason,In season this month,Panahon sa pagtanom karong bulana,,,yes
+home.browse,Browse,Tan-awa,,,yes
+home.nothingInSeason,No crop's planting season starts this month.,Walay tanom nga magsugod ang panahon sa pagtanom karong bulana.,,,yes
+home.seasonStartsNow,Planting season starts now,Nagsugod na ang panahon sa pagtanom,,,yes
+saved.allCrops,All crops,Tanang tanom,,,yes
+saved.savedTab,Saved ({{count}}),Gi-save ({{count}}),,,yes
+saved.savedTabGuest,Saved,Gi-save,,,yes
+saved.emptyWithHint,No saved crops yet. Tap Save on a crop to keep it here.,Wala pay na-save nga tanom. Pindota ang I-save sa usa ka tanom aron matipigan kini dinhi.,,,yes
+saved.askOfflineTitle,Keep this crop on your phone?,Tipigan ba kini nga tanom sa imong cellphone?,,,yes
+saved.askOfflineBody,Then you can open it even without internet.,Aron maablihan nimo kini bisan walay internet.,,,yes
+saved.keepOffline,Keep on phone,Tipigan sa cellphone,,,yes
+saved.notOffline,Not on phone,Ayaw tipigi,,,yes
+saved.failed,Could not save this crop. Please try again.,Wala ma-save kini nga tanom. Palihug sulayi pag-usab.,,,yes
+saved.removeFailed,Could not remove this crop. Please try again.,Wala matangtang kini nga tanom. Palihug sulayi pag-usab.,,,yes
+saved.offline,You're offline. Saved crops last updated on {{date}}.,Wala kay internet. Katapusang na-update ang gi-save nga tanom niadtong {{date}}.,,,yes
+myCrops.iPlantedThis,I planted this,Gitanom nako kini,,,yes
+myCrops.daysToHarvest_one,{{count}} day to harvest,{{count}} ka adlaw hangtod pag-ani,,,yes
+myCrops.daysToHarvest_other,{{count}} days to harvest,{{count}} ka adlaw hangtod pag-ani,,,yes
+myCrops.whenPlanted,When did you plant it?,Kanus-a nimo kini gitanom?,,,yes
+myCrops.yesterday,Yesterday,Gahapon,,,yes
+myCrops.estimatedHarvestLabel,Estimated harvest,Gibanabana nga pag-ani,,,yes
+myCrops.harvestWindow,{{from}} to {{to}},{{from}} hangtod {{to}},,,yes
+myCrops.reminderNote,"We'll remind you at 6 AM, 3 days before and on the day.","Pahinumdoman ka namo sa alas 6 sa buntag, 3 ka adlaw sa wala pa ug sa adlaw mismo.",,,yes
+myCrops.addToMyCrops,+ Add to My Crops,+ Idugang sa Akong mga Tanom,,,yes
+myCrops.saveDate,Save planting date,I-save ang petsa sa pagtanom,,,yes
+myCrops.countPlanted_one,{{count}} planted,{{count}} ang gitanom,,,yes
+myCrops.countPlanted_other,{{count}} planted,{{count}} ang gitanom,,,yes
+myCrops.planted,Planted {{date}},Gitanom {{date}},,,yes
+myCrops.percentGrown,{{percent}}% grown,{{percent}}% na ang pagtubo,,,yes
+myCrops.estHarvest,Est. harvest,Gibanabana nga pag-ani,,,yes
+myCrops.stage.growing,Growing,Nagtubo,,,yes
+myCrops.stage.early window,Early-harvest window,Panahon sa sayong pag-ani,,,yes
+myCrops.stage.ready,Ready to harvest,Andam na anihon,,,yes
+myCrops.stage.auto-clear warning,Past harvest date,Milabay na ang petsa sa pag-ani,,,yes
+myCrops.removeTitle,Remove this crop?,Tangtangon ba kini nga tanom?,,,yes
+myCrops.removeBody,Its planting date and harvest progress will be lost.,Mawala ang petsa sa pagtanom ug ang progreso sa pag-ani.,,,yes
+myCrops.autoClearTitle,Did you harvest {{crop}}?,Naani na ba nimo ang {{crop}}?,,,yes
+myCrops.autoClearBody_one,It will be removed from My Crops in {{count}} day.,Matangtang kini sa Akong mga Tanom human sa {{count}} ka adlaw.,,,yes
+myCrops.autoClearBody_other,It will be removed from My Crops in {{count}} days.,Matangtang kini sa Akong mga Tanom human sa {{count}} ka adlaw.,,,yes
+myCrops.emptyWithHint,"No crops in My Crops yet. Find a crop you planted and tap ""I planted this"".","Wala pay tanom sa Akong mga Tanom. Pangitaa ang imong gitanom ug pindota ang ""Gitanom nako kini"".",,,yes
+myCrops.findCrops,Find crops,Pangitag tanom,,,yes
+myCrops.unknownCrop,Crop,Tanom,,,yes
+myCrops.offline,You're offline. My Crops last updated on {{date}}.,Wala kay internet. Katapusang na-update ang Akong mga Tanom niadtong {{date}}.,,,yes
+weather.plantingCheck,Planting check,Pagsusi sa pagtanom,,,yes
+weather.plantingCheckIntro,See if the next 7 days of weather at your farm suit this crop.,Tan-awa kon haom ba niini nga tanom ang panahon sa imong umahan sa sunod 7 ka adlaw.,,,yes
+weather.checkAgain,Check again,Susiha pag-usab,,,yes
+weather.nextDays_one,Next {{count}} day: {{min}}–{{max}}°C and {{rain}} mm rain.,Sunod {{count}} ka adlaw: {{min}}–{{max}}°C ug {{rain}} mm nga ulan.,,,yes
+weather.nextDays_other,Next {{count}} days: {{min}}–{{max}}°C and {{rain}} mm rain.,Sunod {{count}} ka adlaw: {{min}}–{{max}}°C ug {{rain}} mm nga ulan.,,,yes
+weather.reason.ideal,Within {{crop}}'s ideal range. A good time to plant.,Sulod sa saktong panahon para sa {{crop}}. Maayong panahon sa pagtanom.,,,yes
+weather.reason.caution,Strong wind or heavy rain is possible. Plant with care.,Posible ang kusog nga hangin o kusog nga ulan. Pagtanom nga mag-amping.,,,yes
+weather.reason.notIdeal_one,{{count}} day is outside {{crop}}'s ideal temperature or rainfall. Plant with care.,{{count}} ka adlaw ang gawas sa saktong temperatura o ulan para sa {{crop}}. Pagtanom nga mag-amping.,,,yes
+weather.reason.notIdeal_other,{{count}} days are outside {{crop}}'s ideal temperature or rainfall. Plant with care.,{{count}} ka adlaw ang gawas sa saktong temperatura o ulan para sa {{crop}}. Pagtanom nga mag-amping.,,,yes
+weather.reason.storm,A storm is forecast. Wait before planting.,Gidahom ang bagyo. Paghulat una sa dili pa magtanom.,,,yes
+weather.lastSavedForecast,We couldn't get a new forecast. Using the last saved forecast from {{date}}.,Wala mi makakuha og bag-ong forecast. Gigamit ang katapusang na-save nga forecast gikan sa {{date}}.,,,yes
+weather.dateTime,"{{day}}, {{time}} {{half}}","{{day}}, {{time}} {{half}}",,,yes
+weather.checking,Checking the weather...,Gisusi ang panahon...,,,yes
+weather.plantedDay,Planted {{date}} · Day {{day}},Gitanom {{date}} · Adlaw {{day}},,,yes
+weather.harvestHeadline.Recommended,Ready to harvest,Andam na anihon,,,yes
+weather.harvestHeadline.Moderately Recommended,Harvest early,Ania og sayo,,,yes
+weather.harvestHeadline.Not Recommended yet,Not ready yet,Dili pa andam,,,yes
+weather.harvestHeadline.Not Recommended,Not ready yet,Dili pa andam,,,yes
+weather.harvestIn_one,"Your estimated harvest date is {{date}}, in {{count}} day.","Ang gibanabana nga petsa sa pag-ani kay {{date}}, sulod sa {{count}} ka adlaw.",,,yes
+weather.harvestIn_other,"Your estimated harvest date is {{date}}, in {{count}} days.","Ang gibanabana nga petsa sa pag-ani kay {{date}}, sulod sa {{count}} ka adlaw.",,,yes
+weather.harvestToday,Your estimated harvest date is today.,Ang gibanabana nga petsa sa pag-ani kay karong adlawa.,,,yes
+weather.harvestPassed,Your estimated harvest date was {{date}}.,Ang gibanabana nga petsa sa pag-ani kay {{date}}.,,,yes
+weather.stormExpected,Storm expected {{day}},Gidahom ang bagyo sa {{day}},,,yes
+weather.stormBody,Strong winds or heavy rain are forecast.,Gidahom ang kusog nga hangin o kusog nga ulan.,,,yes
+weather.harvestedNote,Harvested crops move out of My Crops.,Ang naani nga tanom matangtang sa Akong mga Tanom.,,,yes
+weather.markHarvested,Mark as harvested,Markahi nga naani na,,,yes
+weather.notYet,Not yet,Dili pa,,,yes
+calendar.previousMonth,Previous month,Miaging bulan,,,yes
+calendar.nextMonth,Next month,Sunod nga bulan,,,yes
+alerts.filter,Show alerts,Ipakita ang mga alerto,,,yes
+alerts.filters.all,All,Tanan,,,yes
+alerts.filters.weather,Weather,Panahon,,,yes
+alerts.filters.harvest,Harvest,Pag-ani,,,yes
+alerts.filters.season,Season,Panahon sa pagtanom,,,yes
+alerts.yesterday,Yesterday,Gahapon,,,yes
+alerts.earlier,Earlier,Kaniadto,,,yes
+alerts.none,No alerts yet. Harvest reminders and weather alerts will show here.,Wala pay alerto. Dinhi makita ang mga pahinumdom sa pag-ani ug alerto sa panahon.,,,yes
+alerts.noneForFilter,No alerts of this kind yet.,Wala pay alerto niini nga klase.,,,yes
+alerts.type.harvest reminder,Harvest reminder,Pahinumdom sa pag-ani,,,yes
+alerts.type.auto-clear warning,Did you harvest?,Naani na ba nimo?,,,yes
+alerts.type.auto-cleared,Removed from My Crops,Natangtang sa Akong mga Tanom,,,yes
+alerts.type.storm alert,Storm alert,Alerto sa bagyo,,,yes
+alerts.type.storm advisory,Storm advisory,Gidahom ang bagyo,,,yes
+alerts.type.all-clear,All clear,Normal na ang panahon,,,yes
+alerts.type.season alert,Planting season starts,Nagsugod na ang panahon sa pagtanom,,,yes
+alerts.type.other,SAKA,SAKA,,,yes
+settings.logOutConfirmTitle,Log out?,Mag-log out?,,,yes
+settings.logOutConfirmBody,You can log in again with your mobile number.,Makalog-in ka pag-usab gamit ang imong numero sa cellphone.,,,yes
+admin.field.name_english,Crop name (English),Ngalan sa tanom (English),,,yes
+admin.field.name_filipino,Filipino name,Ngalan sa Filipino,,,yes
+admin.field.name_cebuano,Cebuano name,Ngalan sa Binisaya,,,yes
+admin.field.local_names,Local names (optional),Lokal nga ngalan (opsyonal),,,yes
+admin.field.ideal_temp_min,Ideal temp (min °C),Saktong temperatura (min °C),,,yes
+admin.field.ideal_temp_max,Ideal temp (max °C),Saktong temperatura (max °C),,,yes
+admin.field.max_rainfall,"Max rainfall (mm per day, optional)","Pinakadaghang ulan (mm matag adlaw, opsyonal)",,,yes
+admin.field.description_cebuano,"How to grow (Cebuano, optional)","Unsaon pagtanom (Binisaya, opsyonal)",,,yes
+admin.badge,ADMIN,ADMIN,,,yes
+admin.cropDatabase,Crop Database,Tabla sa Tanom,Y,,yes
+admin.searchCrops,Search crops,Pangitaa ang tanom,,,yes
+admin.filter,Show crops,Ipakita ang mga tanom,,,yes
+admin.filters.all,All {{count}},Tanan {{count}},,,yes
+admin.filters.visible,Visible {{count}},Bisibol {{count}},Y,,yes
+admin.filters.hidden,Hidden {{count}},Tago {{count}},Y,,yes
+admin.visible,Visible,Bisibol,Y,,yes
+admin.hidden,Hidden,Tago,Y,,yes
+admin.editHint,Opens the crop to edit,Ablihan ang tanom aron usbon,,,yes
+admin.localNamesHint,Separate names with commas,Bulaga ang mga ngalan gamit ang koma,,,yes
+admin.chooseMonth,Choose a month,Pilia ang bulan,,,yes
+admin.showToFarmers,Show to farmers,Ipakita sa mga mag-uuma,,,yes
+admin.hiddenNote,Hidden crops stay in the database,Ang tago nga tanom magpabilin sa tabla,Y,,yes
+admin.saveCrop,Save crop,I-save ang tanom,,,yes
+admin.fieldError.required,Please fill this in.,Palihug pun-i kini.,,,yes
+admin.fieldError.invalid,Please check this value.,Palihug susiha kini nga value.,,,yes
+admin.fieldError.duplicate,Another crop already has this name.,Naa nay laing tanom nga ingon ani ang ngalan.,,,yes
+app.subtitle,Your farm's planting partner,Kauban sa imong umahan sa pagtanom,,,yes
+app.tagline,Plant smart. Harvest on time.,Tanom nga maalamon. Ani sa sakto nga panahon.,,,yes
+language.english,English,English,,,yes
+language.cebuano,Cebuano,Binisaya,,,yes
+login.logInOrSignUp,Log in or sign up,Mag-log in o mag-sign up,,,yes
+tabs.crops,Crops,Mga Tanom,,,yes
+placeholder.comingSoon,This screen is being built.,Gihimo pa kini nga screen.,,,yes
+masterAdmin.notInMvp,The Master Admin dashboard is not part of the MVP yet.,Ang Master Admin dashboard wala pa sa MVP.,,,yes
+errors.invalid_phone,"Please enter a valid, registered mobile number",Palihug i-type ang sakto ug rehistrado nga numero sa cellphone,,,yes
+errors.no_account,This number has no account. Please sign up.,Kini nga numero walay account. Palihug mag-sign up.,,,yes
+errors.has_account,This number already has an account. Please log in.,Kini nga numero naa nay account. Palihug mag-log in.,,,yes
+errors.terms_required,Please accept the Terms of Service and Privacy Policy.,Palihug dawata ang Terms of Service ug Privacy Policy.,,,yes
+errors.location_required,Please choose your farm location.,Palihug pilia ang lugar sa imong umahan.,,,yes
+errors.wrong_code,Wrong or expired code. You have {{triesLeft}} tries left.,Sayop o expired na ang code. Naa pa kay {{triesLeft}} ka sulay.,,,yes
+errors.resend_too_soon,Please wait before asking for a new code.,Palihug paghulat una sa dili pa mangayo og bag-ong code.,,,yes
+errors.sms_failed,We couldn't send the code. Please try again.,Wala namo mapadala ang code. Palihug sulayi pag-usab.,,,yes
+errors.network,Can't reach SAKA. Check your internet connection and try again.,Dili maabot ang SAKA. Susiha ang imong internet ug sulayi pag-usab.,,,yes
+errors.unknown,Something went wrong. Please try again.,Naay sayop. Palihug sulayi pag-usab.,,,yes
+crops.searchLabel,Search crops,Pangitaa ang tanom,,,yes
+crops.searchPlaceholder,"Search crops, e.g. ""talong""","Pangitaa ang tanom, pananglitan ""talong""",,,yes
+crops.suggestions,Suggestions,Mga sugyot,,,yes
+crops.season,Season,Panahon,,,yes
+crops.filterAny,Any,Bisan unsa,,,yes
+crops.filterHint,Opens the list of choices,Ablihan ang lista sa mapilian,,,yes
+crops.seasonFilter.Rainy,Rainy season,Ting-ulan,,,yes
+crops.seasonFilter.Dry,Dry season,Ting-init,,,yes
+crops.bestSeasonValue.Rainy,Rainy season,Ting-ulan,,,yes
+crops.bestSeasonValue.Dry,Dry season,Ting-init,,,yes
+crops.bestSeasonValue.Both,Rainy and dry,Ting-ulan ug ting-init,,,yes
+crops.count_one,{{count}} crop · Sorted by harvest time (shortest first),{{count}} ka tanom · Una ang pinakadali maani,,,yes
+crops.count_other,{{count}} crops · Sorted by harvest time (shortest first),{{count}} ka tanom · Una ang pinakadali maani,,,yes
+crops.loading,Loading crops...,Nagkarga sa mga tanom...,,,yes
+crops.offline,You're offline. Crop list last updated on {{date}}.,Wala kay internet. Katapusang na-update ang lista sa tanom niadtong {{date}}.,,,yes
+crops.offlineNeverLoaded,"You're offline, and the crop list is not saved on this phone yet. Connect to the internet and try again.","Wala kay internet, ug wala pa ma-save sa imong cellphone ang lista sa tanom. Kumonekta sa internet ug sulayi pag-usab.",,,yes
+crops.details,Crop details,Detalye sa tanom,,,yes
+crops.otherNames,Filipino: {{filipino}} · Cebuano: {{cebuano}},Filipino: {{filipino}} · Binisaya: {{cebuano}},,,yes
+crops.otherNamesCeb,English: {{english}} · Filipino: {{filipino}},English: {{english}} · Filipino: {{filipino}},,,yes
+crops.localNames,Also called: {{names}},Gitawag usab nga: {{names}},,,yes
+crops.toHarvest,To harvest,Hangtod pag-ani,,,yes
+crops.idealTemp,Ideal temp,Saktong temperatura,,,yes
+crops.tempRange,{{min}}–{{max}}°C,{{min}}–{{max}}°C,,,yes
+crops.notSet,Not set,Wala pa gibutang,,,yes
+crops.plantingStarts,Planting season starts in {{month}}.,Magsugod ang panahon sa pagtanom sa {{month}}.,,,yes
+crops.howToGrow,How to grow,Unsaon pagtanom,,,yes
+months,January | February | March | April | May | June | July | August | September | October | November | December,Enero | Pebrero | Marso | Abril | Mayo | Hunyo | Hulyo | Agosto | Septiyembre | Oktubre | Nobyembre | Disyembre,,,yes
+accountOnly.save.title,Save crops with a free account,I-save ang mga tanom gamit ang libre nga account,,,yes
+accountOnly.save.body,"Saved crops keep their growing guides one tap away, even without internet. Sign up or log in to save this crop.","Ang gi-save nga tanom dali ra maablihan ang giya sa pagtanom, bisan walay internet. Mag-sign up o mag-log in aron ma-save kini nga tanom.",,,yes
+accountOnly.savedCrops.title,Your saved crops,Imong gi-save nga tanom,,,yes
+accountOnly.savedCrops.body,"Save crops you are interested in, then open their growing guides quickly from here, even without internet. You need a free account.","I-save ang mga tanom nga imong gusto, unya ablihi dayon ang ilang giya sa pagtanom dinhi, bisan walay internet. Kinahanglan nimo og libre nga account.",,,yes
+accountOnly.notNow,Not now,Dili sa karon,,,yes
+accountOnly.myCrops.title,Track your planted crops,Subaya ang imong gitanom,,,yes
+accountOnly.myCrops.body,Add the crops you planted to My Crops. SAKA works out the harvest date and reminds you before it. You need a free account.,Idugang sa Akong mga Tanom ang imong gitanom. Ang SAKA mokuwenta sa petsa sa pag-ani ug mopahinumdom kanimo sa dili pa kini moabot. Kinahanglan nimo og libre nga account.,,,yes
+accountOnly.checkPlanting.title,Check the weather before planting,Susiha ang panahon sa dili pa magtanom,,,yes
+accountOnly.checkPlanting.body,"SAKA compares the next 7 days of weather at your farm with what this crop needs, and tells you if it is a good time to plant. You need a free account.","Ikumpara sa SAKA ang panahon sa imong umahan sa sunod 7 ka adlaw sa gikinahanglan niini nga tanom, ug isulti kon maayo ba nga panahon sa pagtanom. Kinahanglan nimo og libre nga account.",,,yes
+weekdaysShort,S | M | T | W | T | F | S,D | L | M | M | H | B | S,,,yes
+monthsShort,Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec,Ene | Peb | Mar | Abr | May | Hun | Hul | Ago | Sep | Okt | Nob | Dis,,,yes
+dayShort,{{month}} {{day}},{{month}} {{day}},,,yes
+weekdays,Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday,Domingo | Lunes | Martes | Miyerkules | Huwebes | Biyernes | Sabado,,,yes
+weekdaysMid,Sun | Mon | Tue | Wed | Thu | Fri | Sat,Dom | Lun | Mar | Miy | Huw | Biy | Sab,,,yes
+calendar.filterCrop,Crop,Tanom,,,yes
+calendar.filterEvent,Event,Panghitabo,,,yes
+calendar.filterSeason,Season,Panahon,,,yes
+calendar.eventCount_one,{{count}} event,{{count}} ka panghitabo,,,yes
+calendar.eventCount_other,{{count}} events,{{count}} ka panghitabo,,,yes
+calendar.inDays_one,In {{count}} day,Sa {{count}} ka adlaw,,,yes
+calendar.inDays_other,In {{count}} days,Sa {{count}} ka adlaw,,,yes
+calendar.noEventsDay,Nothing on this day.,Walay panghitabo niini nga adlaw.,,,yes
+calendar.notOnPhone,This crop is not saved on your phone.,Kini nga tanom wala natipigi sa imong telepono.,,,yes
+calendar.eventCount,{{count}} events,{{count}} ka panghitabo,,,yes
+calendar.inDays,In {{count}} days,Sa {{count}} ka adlaw,,,yes
+alerts.newCount,{{count}} new,{{count}} bag-o,,,yes
+alerts.newCount_one,{{count}} new,{{count}} bag-o,,,yes
+alerts.newCount_other,{{count}} new,{{count}} bag-o,,,yes
+settings.comingLater,Coming in a later update,Moabot sa sunod nga update,,,yes
+settings.smsComingSoon,SMS alerts are not available yet. They will come in a later update. You still get alerts in the app.,Dili pa magamit ang SMS alerts. Moabot kini sa sunod nga update. Makadawat gihapon ka og alerto sa app.,,,yes
+settings.sectionApp,App,App,,,yes
+settings.sectionHelp,"Terms, Privacy Policy, and Help","Mga Termino, Palisiya sa Privacy, ug Tabang",,,yes
+settings.terms,Terms of Service,Mga Termino sa Serbisyo,,,yes
+settings.privacy,Privacy Policy,Palisiya sa Privacy,,,yes
+settings.help,Help,Tabang,,,yes
+settings.textComingSoon,This page is not ready yet. The SAKA team will add it soon.,Wala pa andam kini nga panid. Idugang kini sa SAKA team sa dili madugay.,,,yes
+settings.roleFarmer,Farmer,Mag-uuma,,,yes
+settings.roleAdmin,Admin,Admin,,,yes
+settings.accountDetail,"Phone number, log out, delete account","Numero sa telepono, pag-logout, pagpapas sa account",,,yes
+settings.chooseCity,Please choose your city or municipality.,Palihug pilia ang imong siyudad o lungsod.,,,yes
+settings.locationHint,"Forecasts, alerts, and calendar seasons use this place.","Kini nga lugar ang gamiton sa forecast, alerto, ug mga panahon sa kalendaryo.",,,yes
+settings.profileMissing,"Please fill in your name, office, and position.","Palihug isulat ang imong ngalan, opisina, ug posisyon.",,,yes
+settings.profileSaved,Profile saved.,Natipig ang profile.,,,yes
+settings.profileNote,The SAKA team (Master Admin) is told when you change your profile.,Pahibaw-on ang SAKA team (Master Admin) kon usbon nimo ang imong profile.,,,yes
+settings.offline.whenSaving,When I save a crop,Kon magtipig ko og tanom,,,yes
+settings.offline.noCrops,No crops in Saved Crops or My Crops yet.,Wala pay tanom sa Gi-save nga Tanom o Akong mga Tanom.,,,yes

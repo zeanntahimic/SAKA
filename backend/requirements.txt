@@ -1,0 +1,9 @@
+# Python packages for the SAKA backend. Install with:
+#   .venv/bin/pip install -r requirements.txt
+fastapi==0.165.1          # web framework (the backend's API)
+uvicorn[standard]==0.55.0 # runs the FastAPI app
+supabase==2.34.1          # talks to the Supabase database and auth
+python-dotenv==1.2.4      # reads the keys from .env
+pytest==9.2.0             # runs the tests
+httpx==0.28.1             # FastAPI test client; also calls Open-Meteo and the Expo push service
+apscheduler==3.11.3       # Scheduler: the 6:00 AM daily jobs (UC5)

@@ -1,0 +1,20 @@
+# Secret keys: never commit these
+.env
+.env.*
+!.env.example
+
+# Installed packages (anyone can reinstall them)
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# macOS
+.DS_Store

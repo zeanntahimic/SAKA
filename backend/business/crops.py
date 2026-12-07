@@ -1,0 +1,250 @@
+"""Crop Information Management Subsystem: Crop Database Management Function (UC6, CLAUDE.md "Crops").
+
+MVP part: an Active admin adds and edits crops, and hides or unhides them ("Show to farmers").
+Deleting crops and photos come later. Rules:
+  * Required: name_english, name_filipino, name_cebuano, crop_type, best_season, planting_season_start
+    (month 1-12), days_to_harvest (whole number > 0). Optional: local_names, description_cebuano,
+    ideal_temp_min / ideal_temp_max (both or neither, min < max), max_rainfall (mm/day, >= 0).
+    Missing or invalid fields come back by name so the app can highlight them.
+  * A name used by another crop -> "Crop already exists."
+  * Every add / edit / hide / unhide goes to change_log (old and new details).
+  * All other Active admins are notified (admin_crop_changes).
+  * New visible crop -> "New Crop Alert!" to farmers (new_crop_alerts).
+  * days_to_harvest changed -> every My Crops entry of the crop gets new dates and reminders,
+    and its owner is told (harvest_reminders).
+  * Two admins editing: the app sends the last_updated it saw; if the crop changed since, the
+    later admin gets the latest version to review (409 "changed_by_other").
+"""
+
+from datetime import date, datetime
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
+
+from access import ADMIN, CurrentUser, require
+from business import harvest_notifications
+from business.my_crops import early_share, harvest_dates
+from business.notifications import notify
+from data import change_log, crops, my_crops, users
+from services import clock
+
+router = APIRouter(prefix="/crops", tags=["crop database"])
+
+CROP_TYPES = ("Cereals", "Vegetables", "Root crops", "Fruits")
+SEASONS = ("Rainy", "Dry", "Both")
+NAME_FIELDS = ("name_english", "name_filipino", "name_cebuano")
+EDITABLE = (
+    *NAME_FIELDS,
+    "local_names",
+    "description_cebuano",
+    "crop_type",
+    "best_season",
+    "planting_season_start",
+    "days_to_harvest",
+    "ideal_temp_min",
+    "ideal_temp_max",
+    "max_rainfall",
+    "is_hidden",
+)
+ALREADY_EXISTS = "Crop already exists."
+CHECK_FIELDS = "Please check the highlighted details."
+
+
+class CropInput(BaseModel):
+    """Loose on purpose: the checks below name every wrong field at once."""
+
+    name_english: str | None = None
+    name_filipino: str | None = None
+    name_cebuano: str | None = None
+    local_names: list[str] = []
+    description_cebuano: str | None = None
+    crop_type: str | None = None
+    best_season: str | None = None
+    planting_season_start: int | None = None
+    days_to_harvest: float | None = None
+    ideal_temp_min: float | None = None
+    ideal_temp_max: float | None = None
+    max_rainfall: float | None = None
+    is_hidden: bool = False
+
+
+class CropEdit(CropInput):
+    # The crop's last_updated when the admin opened it (for the "two admins editing" check).
+    last_updated: str
+
+
+def clean(body: CropInput) -> dict:
+    """The crop's details, tidied (spaces trimmed, empty optional text -> None)."""
+
+    def text(value: str | None) -> str | None:
+        value = (value or "").strip()
+        return value or None
+
+    return {
+        "name_english": text(body.name_english),
+        "name_filipino": text(body.name_filipino),
+        "name_cebuano": text(body.name_cebuano),
+        "local_names": [name.strip() for name in body.local_names if name.strip()],
+        "description_cebuano": text(body.description_cebuano),
+        "crop_type": body.crop_type,
+        "best_season": body.best_season,
+        "planting_season_start": body.planting_season_start,
+        "days_to_harvest": normalized(body.days_to_harvest),  # 35.0 -> 35; 30.5 stays and is refused
+        "ideal_temp_min": normalized(body.ideal_temp_min),
+        "ideal_temp_max": normalized(body.ideal_temp_max),
+        "max_rainfall": normalized(body.max_rainfall),
+        "is_hidden": body.is_hidden,
+    }
+
+
+def problems(crop: dict) -> dict[str, str]:
+    """{field: "required" | "invalid"}: every missing or invalid field."""
+    found: dict[str, str] = {}
+    for field in NAME_FIELDS:
+        if not crop[field]:
+            found[field] = "required"
+    for field, allowed in (("crop_type", CROP_TYPES), ("best_season", SEASONS)):
+        if not crop[field]:
+            found[field] = "required"
+        elif crop[field] not in allowed:
+            found[field] = "invalid"
+    month = crop["planting_season_start"]
+    if month is None:
+        found["planting_season_start"] = "required"
+    elif not 1 <= month <= 12:
+        found["planting_season_start"] = "invalid"
+    days = crop["days_to_harvest"]
+    if days is None:
+        found["days_to_harvest"] = "required"
+    elif not isinstance(days, int) or days <= 0:
+        found["days_to_harvest"] = "invalid"
+    low, high = crop["ideal_temp_min"], crop["ideal_temp_max"]
+    if (low is None) != (high is None):
+        found["ideal_temp_min" if low is None else "ideal_temp_max"] = "required"
+    elif low is not None and low >= high:
+        found["ideal_temp_max"] = "invalid"  # min must be below max
+    if crop["max_rainfall"] is not None and crop["max_rainfall"] < 0:
+        found["max_rainfall"] = "invalid"
+    return found
+
+
+def duplicate_names(crop: dict, own_id: int | None = None) -> dict[str, str]:
+    """Names this crop shares with another crop (any of its three names, any letter case)."""
+    taken = {}
+    for other in crops.names():
+        if other["crop_id"] == own_id:
+            continue
+        for name in (other["name_english"], other["name_filipino"], other["name_cebuano"]):
+            taken[name.strip().lower()] = other["crop_id"]
+    return {field: "duplicate" for field in NAME_FIELDS if crop[field] and crop[field].lower() in taken}
+
+
+def check(crop: dict, own_id: int | None = None) -> None:
+    found = problems(crop)
+    if found:
+        raise HTTPException(status_code=400, detail={"code": "invalid_crop", "message": CHECK_FIELDS, "fields": found})
+    duplicates = duplicate_names(crop, own_id)
+    if duplicates:
+        raise HTTPException(status_code=409, detail={"code": "crop_exists", "message": ALREADY_EXISTS, "fields": duplicates})
+
+
+def log(admin: CurrentUser, crop_id: int, action: str, old: dict | None, new: dict | None) -> None:
+    change_log.add({"admin_id": admin.user_id, "crop_id": crop_id, "action": action, "old_details": old, "new_details": new})
+
+
+def tell_other_admins(admin: CurrentUser, crop_id: int, message: str) -> None:
+    for admin_id in users.active_admin_ids():
+        if admin_id != admin.user_id:
+            notify(admin_id, "admin crop change", "admin_crop_changes", "Crop database changed", message,
+                   open_target="/admin/crop-database", source_type="crops", source_id=crop_id)
+
+
+def details(row: dict) -> dict:
+    """The parts of a crop row kept in the change log."""
+    return {field: row.get(field) for field in EDITABLE}
+
+
+@router.post("")
+def add_crop(body: CropInput, admin: CurrentUser = Depends(require(ADMIN))):
+    """Admin adds a crop."""
+    crop = clean(body)
+    check(crop)
+    saved = crops.add(crop)
+    log(admin, saved["crop_id"], "add", None, details(saved))
+    who = users.display_name(admin.user_id)
+    tell_other_admins(admin, saved["crop_id"], f"{who} added {saved['name_english']}.")
+    if not saved["is_hidden"]:
+        for user_id in users.ids_for_farmer_features():
+            notify(user_id, "new crop", "new_crop_alerts", "New Crop Alert!",
+                   f"New Crop Alert! {saved['name_english']} is now in SAKA.",
+                   open_target=f"/farmer/crops/{saved['crop_id']}", source_type="crops", source_id=saved["crop_id"])
+    return {"crop": saved}
+
+
+@router.patch("/{crop_id}")
+def edit_crop(crop_id: int, body: CropEdit, admin: CurrentUser = Depends(require(ADMIN))):
+    """Admin updates a crop (and/or hides or unhides it with "Show to farmers")."""
+    current = crops.get(crop_id)
+    current = dict(current) if current else None  # a copy: the old details must survive the update
+    if current is None:
+        raise HTTPException(status_code=404, detail={"code": "crop_not_found", "message": "This crop is not in the database."})
+    if not same_time(current["last_updated"], body.last_updated):
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "code": "changed_by_other",
+                "message": "Another admin changed this crop. Please review the latest version.",
+                "crop": current,
+            },
+        )
+
+    crop = clean(body)
+    check(crop, own_id=crop_id)
+    changed = {field: crop[field] for field in EDITABLE if crop[field] != normalized(current.get(field))}
+    if not changed:
+        return {"crop": current}
+
+    saved = crops.update(crop_id, changed)
+    who = users.display_name(admin.user_id)
+    hide_change = changed.pop("is_hidden", None)
+    if changed:
+        log(admin, crop_id, "edit", {field: current.get(field) for field in changed}, changed)
+        tell_other_admins(admin, crop_id, f"{who} edited {saved['name_english']}.")
+    if hide_change is not None:
+        action = "hide" if hide_change else "unhide"
+        log(admin, crop_id, action, {"is_hidden": current["is_hidden"]}, {"is_hidden": hide_change})
+        tell_other_admins(admin, crop_id, f"{who} {'hid' if hide_change else 'unhid'} {saved['name_english']}.")
+    if "days_to_harvest" in changed:
+        recalculate_harvest_dates(saved)
+    return {"crop": saved}
+
+
+def normalized(value):
+    """Database numbers may come back as 25.0 where the app sent 25; compare them as the same."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
+
+
+def same_time(saved: str, seen: str) -> bool:
+    """Is this the same moment? (The two texts may be written differently, e.g. "Z" or "+00:00".)"""
+    try:
+        return datetime.fromisoformat(saved) == datetime.fromisoformat(seen)
+    except ValueError:
+        return saved == seen
+
+
+def recalculate_harvest_dates(crop: dict) -> int:
+    """days_to_harvest changed: new dates and reminders for every My Crops entry, and tell each owner."""
+    today = clock.today()
+    share = early_share()
+    entries = my_crops.for_crop(crop["crop_id"])
+    for entry in entries:
+        dates = harvest_dates(date.fromisoformat(entry["planting_date"]), crop["days_to_harvest"], share)
+        updated = my_crops.update(entry["entry_id"], dates)
+        harvest_notifications.schedule_for_entry(updated, today)
+        harvest = date.fromisoformat(dates["estimated_harvest_date"])
+        notify(entry["user_id"], "harvest date changed", "harvest_reminders", "Harvest date changed",
+               f"The harvest time of {crop['name_english']} was updated. New estimated harvest date: {harvest_notifications.short_date(harvest)}.",
+               open_target="/farmer/my-crops", source_type="my_crops", source_id=entry["entry_id"])
+    return len(entries)

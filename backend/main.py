@@ -1,0 +1,52 @@
+"""SAKA backend: the starting point of the FastAPI app.
+
+Run it (from the backend folder):
+    .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+Then open http://127.0.0.1:8000/health or http://127.0.0.1:8000/docs
+
+Layers (CLAUDE.md section 3):
+    business/  routers + rules for the 6 subsystems   (added use case by use case)
+    services/  shared services: weather, SMS, push, scheduler, ...
+    data/      the only code that reads and saves records
+    access.py  Role and Access Control, checked before business code runs
+"""
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from business import auth, crops, daily_jobs, my_crops, notifications, settings, storm_alerts, usage, weather_recommendation
+from data.supabase_client import get_client
+from services import scheduler
+
+logging.basicConfig(level=logging.INFO)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """The Scheduler runs inside the backend: started with it, stopped with it."""
+    scheduler.start(daily_jobs.run, storm_alerts.run_storm_checks)
+    yield
+    scheduler.stop()
+
+
+app = FastAPI(title="SAKA backend", lifespan=lifespan)
+app.include_router(auth.router)
+app.include_router(usage.router)
+app.include_router(my_crops.router)
+app.include_router(weather_recommendation.router)
+app.include_router(notifications.router)
+app.include_router(crops.router)
+app.include_router(settings.router)
+
+
+@app.get("/health")
+def health():
+    """Shows that the backend is running and can reach the database."""
+    try:
+        rows = get_client().table("app_config").select("key").limit(1).execute().data
+        database = "ok" if rows is not None else "no data"
+    except Exception as error:  # show the reason instead of crashing
+        database = f"error: {error}"
+    return {"backend": "ok", "database": database}

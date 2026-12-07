@@ -378,8 +378,10 @@
       "storm advisory": "Storm advisory",
       "all-clear": "All clear",
       "season alert": "Planting season starts",
-      "other": "SAKA",
-      "sms failure": "SMS not sent"
+      "sms failure": "SMS not sent",
+      "new suggestion": "New crop suggestion",
+      "suggestion result": "Crop suggestion",
+      "other": "SAKA"
     },
     "newCount": "{{count}} new",
     "newCount_one": "{{count}} new",
@@ -417,7 +419,16 @@
       "pending": "Pending",
       "approved": "Approved",
       "rejected": "Rejected"
-    }
+    },
+    "intro": "Can't find a crop? Tell us and an admin will review it.",
+    "send": "Send suggestion",
+    "yourSuggestions": "Your suggestions",
+    "sentBody": "An admin will review {{crop}}. Check its status under Your suggestions.",
+    "notAvailable": "This crop is not available right now.",
+    "seeCrop": "See this crop",
+    "sentOn": "Sent {{date}}",
+    "addedToList": "Added to the crop list",
+    "tooLong": "Please use a shorter text."
   },
   "sms": {
     "stopLine": "Reply STOP to stop",
@@ -604,7 +615,16 @@
       "required": "Please fill this in.",
       "invalid": "Please check this value.",
       "duplicate": "Another crop already has this name."
-    }
+    },
+    "pendingCount": "Pending ({{count}})",
+    "reviewed": "Reviewed",
+    "suggestedBy_one": "Suggested by 1 farmer · {{date}}",
+    "suggestedBy_other": "Suggested by {{count}} farmers · first on {{date}}",
+    "approveAndAdd": "Approve and add",
+    "rejectTitle": "Reject \"{{crop}}\": reason for the farmer",
+    "sendRejection": "Send rejection",
+    "alreadyReviewed": "This suggestion was already reviewed by another admin.",
+    "approvingSuggestion": "Adding the suggested crop \"{{crop}}\". The suggestion is approved when you save."
   },
   "master": {
     "dashboard": "Master Admin Dashboard",
@@ -658,7 +678,8 @@
     "logInOrSignUp": "Log in or sign up"
   },
   "tabs": {
-    "crops": "Crops"
+    "crops": "Crops",
+    "requests": "Requests"
   },
   "placeholder": {
     "comingSoon": "This screen is being built."

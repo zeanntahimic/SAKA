@@ -9,8 +9,15 @@ def get(crop_id: int) -> dict | None:
 
 
 def names() -> list[dict]:
-    """Every crop's id and three names (hidden ones too), for the "Crop already exists." check."""
-    return get_client().table("crops").select("crop_id, name_english, name_filipino, name_cebuano").execute().data
+    """Every crop's id, names and local names (hidden ones too), for the "Crop already exists." check
+    and for Suggest a Crop (a suggested name may match any of them)."""
+    return (
+        get_client()
+        .table("crops")
+        .select("crop_id, name_english, name_filipino, name_cebuano, local_names, is_hidden")
+        .execute()
+        .data
+    )
 
 
 def add(crop: dict) -> dict:

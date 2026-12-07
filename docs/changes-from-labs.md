@@ -78,6 +78,8 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | C23 | Admin Settings > Demo mode (new, only with DEMO_MODE=true) | Location list (with the number of test users), Typhoon / Heavy rain / Clear, "Simulate weather", what is simulated now, a month list and "Send seasonal notification now", the result in one sentence, "Reset demo" (asks first). | Asked for the showcase, 8 Dec (B12). |
 | C24 | wf_09 Settings: notifications | **One "Push notifications" switch** instead of one switch per type. It turns every type of the user's role on or off together (admins: the admin types too). The database still keeps one value per type (`notification_settings`), so per-type switches can come back without a database change. Not affected: the rejected-suggestion pop-up and the "SMS not sent" notice (always shown). SMS has its own Subscribe / Unsubscribe page (C21). | Decision (Zeann), 8 Dec. Labs (UC13, CLAUDE.md "Notifications") say per-type toggles: update UC13 and wf_09, or go back. |
 | C15 | Crop Calendar: tapping an event | A My Crops event opens the My Crops list (there is no screen for a single entry). A Saved Crops event opens the crop's details. | |
+| C25 | Suggest a Crop: same crop from several farmers | Follows wf_12 ("Suggested by N farmers") instead of the lab rule that a second farmer only sees "This crop has already been suggested.". Each farmer who suggests a crop gets their own `crop_suggestions` row (no new table or column); the admin sees the Pending rows with the same name (any letter case) as one request with a farmer count, and approving or rejecting it answers every one of those farmers. "This crop has already been suggested." now means **the same farmer** suggested it before. Only the first suggestion of a crop notifies the admins. | Team decision (cielo), 8 Dec. |
+| C26 | Suggest a Crop: "Approve and add" | Approving opens the Add Crop form with the suggested name filled in. The request becomes Approved only when the crop is saved (`POST /crops` with `suggestion_ids`); if the admin leaves the form, it stays Pending. The farmers who suggested it get "Your suggested crop ... was added. Tap to see it." instead of the general "New Crop Alert!". | Team decision (cielo), 8 Dec. |
 
 ---
 
@@ -155,7 +157,6 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 ## G. Not built yet (later steps) and data still owed
 
 **Use cases still to build:**
-- UC7 Suggest a Crop
 - UC10 SMS Alerts: the rest (see F2)
 - UC14 Master Admin Dashboard, including invite-link admin sign-up
 - UC15 Quick Tour

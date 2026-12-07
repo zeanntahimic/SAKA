@@ -3,8 +3,8 @@
  * next four days, a storm warning (SAKA's own thresholds, next 3 days), a short list of My Crops with
  * days left to harvest, and crops whose planting season starts this month.
  * "Alerts" at the top right opens the notifications list (wf_07, UC5).
- * Not here yet (their features come later): "Suggest a crop" (UC7),
- * and the farmer's name (farmers do not enter a name at sign-up).
+ * "+ Suggest a Crop" at the bottom opens My Suggestions (wf_08, UC7).
+ * Not here yet: the farmer's name (farmers do not enter a name at sign-up).
  */
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -191,6 +191,9 @@ export default function FarmerHomeScreen() {
           );
         })
       )}
+
+      {/* "Suggest a Crop" is always on the main screen (UC7 trigger). */}
+      <BigButton variant="secondary" label={`+ ${t('nav.suggestCrop')}`} onPress={() => router.push('/farmer/home/suggest')} />
     </Screen>
   );
 }

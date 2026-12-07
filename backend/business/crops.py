@@ -22,7 +22,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from access import ADMIN, CurrentUser, require
-from business import harvest_notifications, sms_alerts
+from business import harvest_notifications, sms_alerts, suggestions
 from business.my_crops import early_share, harvest_dates
 from business.notifications import notify
 from data import change_log, crops, my_crops, users
@@ -66,6 +66,12 @@ class CropInput(BaseModel):
     ideal_temp_max: float | None = None
     max_rainfall: float | None = None
     is_hidden: bool = False
+
+
+class CropAdd(CropInput):
+    # Set when the admin tapped "Approve and add" on a crop request (UC7): those suggestions are
+    # approved once the crop is saved.
+    suggestion_ids: list[int] = []
 
 
 class CropEdit(CropInput):
@@ -165,16 +171,22 @@ def details(row: dict) -> dict:
 
 
 @router.post("")
-def add_crop(body: CropInput, admin: CurrentUser = Depends(require(ADMIN))):
-    """Admin adds a crop."""
+def add_crop(body: CropAdd, admin: CurrentUser = Depends(require(ADMIN))):
+    """Admin adds a crop (also through "Approve and add" on a crop request)."""
     crop = clean(body)
     check(crop)
+    approved = suggestions.check_can_approve(body.suggestion_ids) if body.suggestion_ids else []
     saved = crops.add(crop)
     log(admin, saved["crop_id"], "add", None, details(saved))
     who = users.display_name(admin.user_id)
     tell_other_admins(admin, saved["crop_id"], f"{who} added {saved['name_english']}.")
+    if approved:
+        suggestions.approve(approved, saved, admin)
+    suggested_by = {row["farmer_id"] for row in approved}  # already told "Your suggested crop ... was added."
     if not saved["is_hidden"]:
         for user_id in users.ids_for_farmer_features():
+            if user_id in suggested_by:
+                continue
             notify(user_id, "new crop", "new_crop_alerts", "New Crop Alert!",
                    f"New Crop Alert! {saved['name_english']} is now in SAKA.",
                    open_target=f"/farmer/crops/{saved['crop_id']}", source_type="crops", source_id=saved["crop_id"])

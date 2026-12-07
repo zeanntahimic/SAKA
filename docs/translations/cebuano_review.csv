@@ -642,3 +642,24 @@ demo.resetConfirm,Go back to the real weather forecast for every location?,Mobal
 settings.notif.all,Push notifications,Push notifications,,,"yes (one notifications switch, 8 Dec 2026)"
 settings.notif.allDetail,"Weather alerts, harvest reminders, planting season updates, new crops and suggestion results","Alerto sa panahon, pahinumdom sa pag-ani, pagsugod sa pagtanom, bag-ong tanom ug resulta sa sugyot",,,"yes (one notifications switch, 8 Dec 2026)"
 settings.notif.allDetailAdmin,"All farmer alerts, plus crop changes and crop suggestions","Tanang alerto sa mag-uuma, lakip ang kausaban sa tanom ug mga sugyot nga tanom",,,"yes (one notifications switch, 8 Dec 2026)"
+suggest.intro,Can't find a crop? Tell us and an admin will review it.,Wala makit-i ang tanom? Isulti kanamo ug susihon kini sa usa ka admin.,,,yes
+suggest.send,Send suggestion,Ipadala ang sugyot,,,yes
+suggest.yourSuggestions,Your suggestions,Imong mga sugyot,,,yes
+suggest.sentBody,An admin will review {{crop}}. Check its status under Your suggestions.,Susihon sa usa ka admin ang {{crop}}. Tan-awa ang kahimtang niini sa Imong mga sugyot.,,,yes
+suggest.notAvailable,This crop is not available right now.,Dili pa magamit kini nga tanom karon.,,,yes
+suggest.seeCrop,See this crop,Tan-awa kini nga tanom,,,yes
+suggest.sentOn,Sent {{date}},Gipadala {{date}},,,yes
+suggest.addedToList,Added to the crop list,Nadugang na sa listahan sa tanom,,,yes
+suggest.tooLong,Please use a shorter text.,Palihug mubo-a ang sulat.,,,yes
+alerts.type.new suggestion,New crop suggestion,Bag-ong sugyot nga tanom,,,yes
+alerts.type.suggestion result,Crop suggestion,Sugyot nga tanom,,,yes
+tabs.requests,Requests,Mga Hangyo,,,yes
+admin.pendingCount,Pending ({{count}}),Naghulat ({{count}}),,,yes
+admin.reviewed,Reviewed,Nasusi na,,,yes
+admin.suggestedBy_one,Suggested by 1 farmer · {{date}},Gisugyot sa 1 ka mag-uuma · {{date}},,,yes
+admin.suggestedBy_other,Suggested by {{count}} farmers · first on {{date}},Gisugyot sa {{count}} ka mag-uuma · una sa {{date}},,,yes
+admin.approveAndAdd,Approve and add,Aprobahan ug idugang,,,yes
+admin.rejectTitle,"Reject ""{{crop}}"": reason for the farmer","Dili aprobahan ang ""{{crop}}"": rason para sa mag-uuma",,,yes
+admin.sendRejection,Send rejection,Ipadala ang pagdumili,,,yes
+admin.alreadyReviewed,This suggestion was already reviewed by another admin.,Nasusi na kini nga sugyot sa laing admin.,,,yes
+admin.approvingSuggestion,"Adding the suggested crop ""{{crop}}"". The suggestion is approved when you save.","Gidugang ang gisugyot nga tanom nga ""{{crop}}"". Ma-aprobahan ang sugyot inig save nimo.",,,yes

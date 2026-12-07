@@ -1,23 +1,37 @@
 """OTP and Verification Service (Lab 12 Infrastructure Services, Figure 38).
 
-Supabase Auth makes the 6-digit code, texts it, and checks it. This service adds SAKA's own rules:
+Who makes and texts the 6-digit code (team decision 8 Dec 2026, docs/changes-from-labs.md C27):
+  * Numbers on Supabase's test list (Authentication > Phone > Test phone numbers): Supabase accepts
+    their fixed code and texts nothing, so no load is used.
+  * Every other number: Supabase has no SMS company set up (its Twilio setting is only a filler), so
+    SAKA makes the code itself, keeps it (hashed) in users.otp_code / users.otp_expires_at for
+    5 minutes, and texts it through SMSGate (services/sms.py, purpose "login code"). When the code
+    is right, the backend marks the number verified in Supabase Auth and logs the person in.
+SAKA's own rules for both:
   * 5 wrong tries lock codes for 15 minutes (counted in users.wrong_otp_tries / users.locked_until)
-  * 60 seconds between codes (Supabase's SMS limit; we turn its error into a clear message)
+  * 60 seconds between codes
 """
 
+import hashlib
+import logging
 import re
+import secrets
 from datetime import datetime, timedelta, timezone
 
 from supabase import ClientOptions, create_client
 from supabase_auth.errors import AuthApiError
 
 import config
+from data import users
 from data.supabase_client import get_client
+
+log = logging.getLogger("saka.otp")
 
 # Fixed rules from the labs (CLAUDE.md section 5).
 MAX_WRONG_TRIES = 5
 LOCK_TIME = timedelta(minutes=15)
 RESEND_WAIT_SECONDS = 60
+CODE_LIFETIME = timedelta(minutes=5)  # SAKA's own codes (Supabase's test codes follow Supabase)
 
 
 class OtpError(Exception):
@@ -67,6 +81,32 @@ def parse_time(value: str | None) -> datetime | None:
     return datetime.fromisoformat(value) if value else None
 
 
+def make_code() -> str:
+    """A random 6-digit code, e.g. "048213"."""
+    return f"{secrets.randbelow(1_000_000):06d}"
+
+
+def code_hash(phone: str, code: str) -> str:
+    """What is saved in users.otp_code: never the code itself."""
+    return hashlib.sha256(f"{phone}:{code}".encode()).hexdigest()
+
+
+def resend_wait_left(otp_expires_at: datetime | None, now: datetime) -> int:
+    """Seconds still to wait before a new SAKA code may be sent (0 = may send now)."""
+    if otp_expires_at is None:
+        return 0
+    sent_at = otp_expires_at - CODE_LIFETIME
+    left = RESEND_WAIT_SECONDS - (now - sent_at).total_seconds()
+    return max(0, int(left + 0.999))
+
+
+def is_right_code(saved_hash: str | None, otp_expires_at: datetime | None, phone: str, code: str, now: datetime) -> bool:
+    """Right = same code as the one texted, and its 5 minutes are not over."""
+    if not saved_hash or otp_expires_at is None or now >= otp_expires_at:
+        return False
+    return secrets.compare_digest(saved_hash, code_hash(phone, code.strip()))
+
+
 # ---------------------------------------------------------------------------
 # Supabase Auth calls
 # ---------------------------------------------------------------------------
@@ -105,18 +145,57 @@ def is_phone_verified(user_id: str) -> bool:
     return user.phone_confirmed_at is not None
 
 
+SMS_COULD_NOT_SEND = "We couldn't send the code. Please try again."
+
+
 def send_code(phone: str) -> None:
-    """Ask Supabase to text a 6-digit code (or accept a test number's fixed code)."""
+    """Get a code to the number: a Supabase test number needs nothing; any other number gets
+    SAKA's own code by SMS (SMSGate)."""
     try:
         _one_time_auth_client().sign_in_with_otp({"phone": phone, "options": {"should_create_user": False}})
     except AuthApiError as error:
         if error.code == "over_sms_send_rate_limit":
             raise OtpError("resend_too_soon", 429, "Please wait before asking for a new code.")
-        raise OtpError("sms_failed", 502, f"We couldn't send the code. ({error.code}: {error.message})")
+        if error.code != "sms_send_failed":
+            raise OtpError("sms_failed", 502, f"We couldn't send the code. ({error.code}: {error.message})")
+        # Supabase could not text it (no SMS company): SAKA texts its own code.
+        send_own_code(phone)
+        return
+    # A Supabase test number: its fixed code is used, so forget any older SAKA code.
+    user = users.find_by_phone(phone)
+    if user and user.get("otp_code"):
+        users.update(user["user_id"], {"otp_code": None, "otp_expires_at": None})
+
+
+def send_own_code(phone: str) -> None:
+    """Make a code, text it through SMSGate, and keep its hash for 5 minutes."""
+    from services import sms, sms_texts  # here, because services/sms.py imports this file
+
+    user = users.find_by_phone(phone)
+    if user is None:
+        raise OtpError("no_account", 404, "This number has no account. Please sign up.")
+    current = now()
+    if user.get("otp_code") and resend_wait_left(parse_time(user.get("otp_expires_at")), current) > 0:
+        raise OtpError("resend_too_soon", 429, "Please wait before asking for a new code.")
+    if sms.settings().mode == sms.MOCK:
+        log.warning("Login code for %s not sent: SMS_MODE=mock. Use cloud or local, or a Supabase test number.", sms.mask(phone))
+        raise OtpError("sms_failed", 502, SMS_COULD_NOT_SEND)
+
+    code = make_code()
+    language = user.get("language")
+    row = sms.send_sms(phone, sms_texts.text(language, "loginCode", code=code), sms.LOGIN_CODE,
+                       user_id=user["user_id"], language=language)
+    if row.get("status") == sms.FAILED:
+        raise OtpError("sms_failed", 502, SMS_COULD_NOT_SEND)
+    users.update(user["user_id"], {"otp_code": code_hash(phone, code),
+                                   "otp_expires_at": (current + CODE_LIFETIME).isoformat()})
 
 
 def check_code(phone: str, code: str) -> dict | None:
     """Return the login tokens if the code is right, or None if it is wrong or expired."""
+    user = users.find_by_phone(phone)
+    if user and user.get("otp_code"):
+        return check_own_code(user, phone, code)
     try:
         response = _one_time_auth_client().verify_otp({"phone": phone, "token": code, "type": "sms"})
     except AuthApiError as error:
@@ -126,6 +205,18 @@ def check_code(phone: str, code: str) -> dict | None:
     session = response.session
     if session is None:
         return None
+    return {"access_token": session.access_token, "refresh_token": session.refresh_token}
+
+
+def check_own_code(user: dict, phone: str, code: str) -> dict | None:
+    """SAKA's own code: if right, mark the number verified in Supabase Auth and log the person in.
+    The login itself uses a long random password made for this one log in and never kept."""
+    if not is_right_code(user.get("otp_code"), parse_time(user.get("otp_expires_at")), phone, code, now()):
+        return None
+    users.update(user["user_id"], {"otp_code": None, "otp_expires_at": None})  # a code works once
+    one_time_password = secrets.token_urlsafe(32)
+    get_client().auth.admin.update_user_by_id(user["user_id"], {"phone_confirm": True, "password": one_time_password})
+    session = _one_time_auth_client().sign_in_with_password({"phone": phone, "password": one_time_password}).session
     return {"access_token": session.access_token, "refresh_token": session.refresh_token}
 
 

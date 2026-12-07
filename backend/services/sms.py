@@ -25,6 +25,7 @@ Rules (CLAUDE.md "SMS"):
 
 import logging
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -53,6 +54,7 @@ QUEUED, PENDING, SENT, DELIVERED, FAILED, MOCKED = "queued", "pending", "sent", 
 GATEWAY_STATES = {"Pending": PENDING, "Processed": PENDING, "Sent": SENT, "Delivered": DELIVERED, "Failed": FAILED}
 
 TEST = "test"  # purpose of the admin test text: never retried, nobody is notified
+LOGIN_CODE = "login code"  # sign-up / log in codes (services/otp.py): never retried, code hidden in logs
 
 # The characters one GSM-7 text can carry (basic set). Anything else is replaced or left out,
 # so a text never turns into a 70-character Unicode text.
@@ -210,7 +212,8 @@ def send_sms(
     language: str | None = None,
 ) -> dict:
     """Send one text and save it in sms_messages. Returns the saved row (status: mocked, pending,
-    sent or failed). `text` must already be final (see with_stop_line)."""
+    sent or failed). `text` must already be final (see with_stop_line).
+    A login code is sent as written but saved and logged with the code hidden ("******")."""
     cfg = settings()
     if sms_length(text) > SMS_LIMIT:
         raise ValueError("An SMS must be at most 160 characters: shorten it with with_stop_line()")
@@ -218,7 +221,7 @@ def send_sms(
     row = {
         "user_id": user_id,
         "subscription_id": subscription_id,
-        "message": text,
+        "message": hide_code(text) if purpose == LOGIN_CODE else text,
         "language": sms_texts.language_code(language) if language else None,
         "purpose": purpose,
         "mode": cfg.mode,
@@ -234,18 +237,24 @@ def send_sms(
     row["phone_number"] = number
 
     if cfg.mode == MOCK:
-        log.info("Mock SMS (%s) to %s: %s", purpose, mask(number), text)
+        log.info("Mock SMS (%s) to %s: %s", purpose, mask(number), row["message"])
         return sms_messages.add({**row, "status": MOCKED, "sent_at": now.isoformat()})
 
     saved = sms_messages.add({**row, "status": QUEUED})
-    return _try_send(saved, cfg)
+    return _try_send(saved, cfg, text)
 
 
-def _try_send(row: dict, cfg: SmsSettings) -> dict:
-    """One try (with its quick retries). On failure, the next 30-minute try is planned."""
+def hide_code(text: str) -> str:
+    """"Your SAKA code is 048213" -> "Your SAKA code is ******" (for the saved copy and logs)."""
+    return re.sub(r"\d{6}", "******", text)
+
+
+def _try_send(row: dict, cfg: SmsSettings, text: str | None = None) -> dict:
+    """One try (with its quick retries). On failure, the next 30-minute try is planned.
+    `text` is the real text when the saved copy hides a code."""
     now = clock.now()
     try:
-        gateway_id, status = _post_text(cfg, row["phone_number"], row["message"])
+        gateway_id, status = _post_text(cfg, row["phone_number"], text or row["message"])
     except GatewayError as problem:
         fields = {"status": FAILED, "error": str(problem), "next_try_at": next_try(row, now), "updated_at": now.isoformat()}
         log.warning("SMS %s (%s) to %s failed, try %s: %s", row["sms_id"], row["purpose"], mask(row["phone_number"]), row["tries"], problem)
@@ -264,7 +273,7 @@ def _try_send(row: dict, cfg: SmsSettings) -> dict:
 
 def next_try(row: dict, now: datetime) -> str | None:
     """30 minutes later, unless this was the 3rd try (or an admin test text)."""
-    if row.get("purpose") == TEST or (row.get("tries") or 1) >= MAX_TRIES:
+    if row.get("purpose") in (TEST, LOGIN_CODE) or (row.get("tries") or 1) >= MAX_TRIES:
         return None
     return (now + RETRY_EVERY).isoformat()
 

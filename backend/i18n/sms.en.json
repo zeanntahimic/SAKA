@@ -29,5 +29,6 @@
   "season.Storm": "Wait before planting",
   "advice.harvestEarly": "harvest early if mature",
   "advice.protect": "protect your crop",
-  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "loginCode": "Your SAKA code is {{code}}. It works for 5 minutes. Do not share it with anyone."
 }

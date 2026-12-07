@@ -74,3 +74,16 @@ def delete_account(user_id: str) -> None:
     """Delete the login (Supabase Auth). The users row and every row that belongs to it go with it
     (on delete cascade); usage_events have no user id, so the anonymous totals stay."""
     get_client().auth.admin.delete_user(user_id)
+
+
+def newest_accounts(limit: int = 50) -> list[dict]:
+    """The newest accounts (for the admin Test SMS screen's number list)."""
+    return (
+        get_client()
+        .table("users")
+        .select("user_id, phone_number, role, first_name, last_name, created_at")
+        .order("created_at", desc=True)
+        .limit(limit)
+        .execute()
+        .data
+    )

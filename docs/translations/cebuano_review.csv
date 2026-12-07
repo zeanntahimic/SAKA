@@ -664,3 +664,10 @@ admin.sendRejection,Send rejection,Ipadala ang pagdumili,,,yes
 admin.alreadyReviewed,This suggestion was already reviewed by another admin.,Nasusi na kini nga sugyot sa laing admin.,,,yes
 admin.approvingSuggestion,"Adding the suggested crop ""{{crop}}"". The suggestion is approved when you save.","Gidugang ang gisugyot nga tanom nga ""{{crop}}"". Ma-aprobahan ang sugyot inig save nimo.",,,yes
 crop.photoOf,Photo of {{crop}},Litrato sa {{crop}},,,"yes (crop photos, 8 Dec 2026)"
+backend sms loginCode,Your SAKA code is {{code}}. It works for 5 minutes. Do not share it with anyone.,Ang imong SAKA code: {{code}}. Magamit kini sulod sa 5 ka minuto. Ayaw kini ihatag kang bisan kinsa.,,,"yes (login code SMS, 8 Dec 2026)"
+smsTest.pickAccount,Send to an account,Ipadala sa usa ka account,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.typeNumber,Type a number,Mag-type og numero,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.me,you,ikaw,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.role.farmer,farmer,mag-uuma,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.role.admin,admin,admin,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.role.master_admin,master admin,master admin,,,"yes (Test SMS account list, 8 Dec 2026)"

@@ -827,6 +827,14 @@
       "delivered": "Delivered",
       "failed": "Failed",
       "mocked": "Mock mode: not really sent"
+    },
+    "pickAccount": "Send to an account",
+    "typeNumber": "Type a number",
+    "me": "you",
+    "role": {
+      "farmer": "farmer",
+      "admin": "admin",
+      "master_admin": "master admin"
     }
   },
   "demo": {

@@ -302,6 +302,7 @@ def unsubscribe(user: CurrentUser = Depends(require(FARMER))):
 
 class TestSmsRequest(BaseModel):
     phone_number: str | None = Field(default=None, max_length=20)   # empty: the admin's own number
+    user_id: str | None = Field(default=None, max_length=64)        # or an account picked from the list
     text: str | None = Field(default=None, max_length=sms.BODY_LIMIT)
 
 
@@ -324,7 +325,13 @@ def admin_view(row: dict) -> dict:
 @admin_router.post("/test")
 def send_test_sms(body: TestSmsRequest, admin: CurrentUser = Depends(require(ADMIN, MASTER_ADMIN))):
     """Send one test text (to the admin's own number unless another is given). Not retried."""
-    phone = body.phone_number or (users.get(admin.user_id) or {}).get("phone_number") or ""
+    if body.user_id:
+        account = users.get(body.user_id)
+        if account is None:
+            raise HTTPException(status_code=404, detail={"code": "no_account", "message": "This account was not found."})
+        phone = account.get("phone_number") or ""
+    else:
+        phone = body.phone_number or (users.get(admin.user_id) or {}).get("phone_number") or ""
     try:
         phone = sms.to_e164(phone)
     except sms.InvalidPhone:
@@ -333,6 +340,22 @@ def send_test_sms(body: TestSmsRequest, admin: CurrentUser = Depends(require(ADM
     text = sms.with_stop_line(body.text or sms_texts.text(language, "test"), language)
     row = sms.send_sms(phone, text, sms.TEST, user_id=admin.user_id, language=language)
     return admin_view(row)
+
+
+@admin_router.get("/recipients")
+def test_sms_recipients(admin: CurrentUser = Depends(require(ADMIN, MASTER_ADMIN))):
+    """Accounts the Test SMS screen can pick from (team decision 8 Dec 2026, docs/changes-from-labs.md C28).
+    Numbers are partly hidden; the full number never leaves the backend."""
+    return [
+        {
+            "user_id": row["user_id"],
+            "phone_number": sms.mask(row.get("phone_number")),
+            "role": row.get("role"),
+            "name": " ".join(part for part in (row.get("first_name"), row.get("last_name")) if part) or None,
+            "is_me": row["user_id"] == admin.user_id,
+        }
+        for row in users.newest_accounts()
+    ]
 
 
 @admin_router.get("/status/{sms_id}")

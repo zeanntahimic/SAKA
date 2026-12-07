@@ -53,7 +53,7 @@ def given_up(since_iso: str) -> list[dict]:
         .eq("status", "failed")
         .is_("next_try_at", "null")
         .not_.is_("user_id", "null")
-        .neq("purpose", "test")
+        .not_.in_("purpose", ["test", "login code"])  # these never tell the user
         .gte("created_at", since_iso)
         .execute()
         .data

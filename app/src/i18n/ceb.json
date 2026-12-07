@@ -827,6 +827,14 @@
       "delivered": "Naabot na",
       "failed": "Napakyas",
       "mocked": "Mock mode: wala gyud gipadala"
+    },
+    "pickAccount": "Ipadala sa usa ka account",
+    "typeNumber": "Mag-type og numero",
+    "me": "ikaw",
+    "role": {
+      "farmer": "mag-uuma",
+      "admin": "admin",
+      "master_admin": "master admin"
     }
   },
   "demo": {

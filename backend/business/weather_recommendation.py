@@ -15,7 +15,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from access import FARMER, CurrentUser, require
-from business import usage
+from business import sms_alerts, usage
 from business.my_crops import early_share, own_entry_or_404
 from data import app_config, crops, locations, usage_events, weather_checks
 from services import clock, weather_data, weather_rules
@@ -99,6 +99,7 @@ def planting_check(body: PlantingCheckRequest, user: CurrentUser = Depends(requi
     hours = forecast.next_days(clock.today(), window_days("planting_window_days", DEFAULT_PLANTING_DAYS))
     check = weather_rules.check_planting(crop, hours["wind"], hours["rain"], hours["temperature"], thresholds())
     save_check(user, crop["crop_id"], "planting", check["result"], forecast)
+    sms_alerts.in_background(sms_alerts.planting_check_copy, user.user_id, crop, check["result"])
     return {"available": True, **check, **forecast_info(forecast)}
 
 
@@ -118,6 +119,7 @@ def harvest_check(body: HarvestCheckRequest, user: CurrentUser = Depends(require
         storm_forecast=storm_hour is not None,
     )
     save_check(user, entry["crop_id"], "harvest", result, forecast, entry_id=entry["entry_id"])
+    sms_alerts.in_background(sms_alerts.harvest_check_copy, user.user_id, entry, entry.get("crops") or crops.get(entry["crop_id"]) or {}, result)
 
     storm_at = forecast.time_of_hour(now, storm_hour) if storm_hour is not None else None
     return {

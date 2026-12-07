@@ -141,3 +141,30 @@ def test_no_all_clear_while_still_caution(fakes):
     fakes.location["storm_alert_level"] = "Storm"
     fakes.forecast = forecast(rain=8)
     assert sa.run_storm_checks(NOW.replace(hour=10)) == {"City of Talisay": "storm continues"}
+
+
+# --- SMS copies (UC10) -------------------------------------------------------------------------
+
+
+def test_storm_and_all_clear_are_texted_to_subscribers(fakes, monkeypatch, no_real_sms):
+    from data import sms_subscriptions
+
+    phones = {"farmer-with-crops": "+639171111111", "farmer-no-crops": "+639172222222"}
+    monkeypatch.setattr(
+        sms_subscriptions, "active_for_users",
+        lambda ids, sms_type: {u: {"subscription_id": 1, "phone_number": phones[u], "language": "en"} for u in ids if u in phones},
+    )
+    fakes.forecast = forecast(wind=70)
+    sa.run_storm_checks(NOW)
+    texts = {row["phone_number"]: row["message"] for row in no_real_sms.rows}
+    assert texts["+639171111111"] == (
+        "SAKA: Storm alert in City of Talisay. Pechay: protect your crop, Okra: harvest early if mature. "
+        "Open the app for details. Reply STOP to stop"
+    )
+    assert texts["+639172222222"].startswith("SAKA: Storm expected in City of Talisay. Planting is not recommended")
+
+    no_real_sms.rows.clear()
+    fakes.location["storm_alert_level"] = "Storm"
+    fakes.forecast = forecast(wind=10)
+    sa.run_storm_checks(NOW)
+    assert len(no_real_sms.rows) == 2 and all("back to normal" in row["message"] for row in no_real_sms.rows)

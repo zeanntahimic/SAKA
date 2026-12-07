@@ -22,7 +22,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from access import ADMIN, CurrentUser, require
-from business import harvest_notifications
+from business import harvest_notifications, sms_alerts
 from business.my_crops import early_share, harvest_dates
 from business.notifications import notify
 from data import change_log, crops, my_crops, users
@@ -239,6 +239,7 @@ def recalculate_harvest_dates(crop: dict) -> int:
     today = clock.today()
     share = early_share()
     entries = my_crops.for_crop(crop["crop_id"])
+    harvest_by_user: dict[str, date] = {}
     for entry in entries:
         dates = harvest_dates(date.fromisoformat(entry["planting_date"]), crop["days_to_harvest"], share)
         updated = my_crops.update(entry["entry_id"], dates)
@@ -247,4 +248,7 @@ def recalculate_harvest_dates(crop: dict) -> int:
         notify(entry["user_id"], "harvest date changed", "harvest_reminders", "Harvest date changed",
                f"The harvest time of {crop['name_english']} was updated. New estimated harvest date: {harvest_notifications.short_date(harvest)}.",
                open_target="/farmer/my-crops", source_type="my_crops", source_id=entry["entry_id"])
+        harvest_by_user[entry["user_id"]] = max(harvest, harvest_by_user.get(entry["user_id"], harvest))
+    if harvest_by_user:
+        sms_alerts.in_background(sms_alerts.harvest_date_changed_copies, crop, harvest_by_user)
     return len(entries)

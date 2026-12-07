@@ -16,7 +16,19 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from business import ai_planning, auth, crops, daily_jobs, my_crops, notifications, settings, storm_alerts, usage, weather_recommendation
+from business import (
+    ai_planning,
+    auth,
+    crops,
+    daily_jobs,
+    my_crops,
+    notifications,
+    settings,
+    sms_alerts,
+    storm_alerts,
+    usage,
+    weather_recommendation,
+)
 from data.supabase_client import get_client
 from services import scheduler
 
@@ -26,7 +38,7 @@ logging.basicConfig(level=logging.INFO)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """The Scheduler runs inside the backend: started with it, stopped with it."""
-    scheduler.start(daily_jobs.run, storm_alerts.run_storm_checks)
+    scheduler.start(daily_jobs.run, storm_alerts.run_storm_checks, sms_alerts.run_sms_job)
     yield
     scheduler.stop()
 
@@ -40,6 +52,8 @@ app.include_router(notifications.router)
 app.include_router(crops.router)
 app.include_router(settings.router)
 app.include_router(ai_planning.router)
+app.include_router(sms_alerts.router)
+app.include_router(sms_alerts.admin_router)
 
 
 @app.get("/health")

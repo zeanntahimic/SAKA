@@ -16,12 +16,14 @@ For each location (Lucid "Location" states: Clear <-> Storm Alert Active):
     so a location already alerted is not alerted again until it has been cleared).
 Sent right away at any hour, only to users with weather_alerts on (notify() checks the setting).
 If Open-Meteo fails, the last saved forecast is used (Weather Data Service).
-Messages are English for now, like the harvest reminders. SMS copies come with UC10.
+Push messages are English for now. SMS copies (UC10) go to subscribers who chose weather alerts,
+in their language (business/sms_alerts.py).
 """
 
 import logging
 from datetime import date, datetime, timedelta
 
+from business import sms_alerts
 from business.notifications import notify
 from business.weather_recommendation import crop_storm_advice, thresholds
 from data import app_config, locations, my_crops, storm_alerts, users
@@ -143,6 +145,14 @@ def send_storm_alerts(location: dict, hours: dict, storm_hour: int, limits, now:
                 source_id=advisory["alert_id"],
             )
             sent["advisories"] += 1 if saved else 0
+    # SMS copies: per-crop advice to users with planted crops, the advisory to everyone else.
+    today = now.date()
+    sms_alerts.storm_alert_copies(
+        place,
+        {user_id: [(entry.get("crops") or {}, crop_storm_advice(entry, today)) for entry in entries]
+         for user_id, entries in entries_by_user.items() if user_id in user_ids},
+    )
+    sms_alerts.storm_advisory_copies(place, [user_id for user_id in user_ids if user_id not in entries_by_user])
     locations.set_storm_alert_level(psgc_code, STORM)
     return sent
 
@@ -154,7 +164,8 @@ def send_all_clear(location: dict, now: datetime) -> int:
         {"psgc_code": psgc_code, "alert_level": CLEAR, "alert_type": "all-clear", "alerted_at": now.isoformat()}
     )
     sent = 0
-    for user_id in users.ids_in_location(psgc_code):
+    user_ids = users.ids_in_location(psgc_code)
+    for user_id in user_ids:
         saved = notify(
             user_id,
             notification_type=ALL_CLEAR,
@@ -166,6 +177,7 @@ def send_all_clear(location: dict, now: datetime) -> int:
             source_id=alert["alert_id"],
         )
         sent += 1 if saved else 0
+    sms_alerts.all_clear_copies(location["city_municipality"], user_ids)
     locations.set_storm_alert_level(psgc_code, CLEAR)
     return sent
 

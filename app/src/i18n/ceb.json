@@ -378,7 +378,8 @@
       "storm advisory": "Gidahom ang bagyo",
       "all-clear": "Normal na ang panahon",
       "season alert": "Nagsugod na ang panahon sa pagtanom",
-      "other": "SAKA"
+      "other": "SAKA",
+      "sms failure": "Wala mapadala ang SMS"
     },
     "newCount": "{{count}} bag-o",
     "newCount_one": "{{count}} bag-o",
@@ -465,7 +466,13 @@
       "codeWrong": "Sayop o expired na ang code",
       "unsubscribe": "Mohunong sa SMS alerts",
       "unsubscribeConfirm": "Hunongon ang SMS alerts? Makadawat gihapon ka og push notifications.",
-      "allOffConfirm": "Gi-off nimo ang tanang klase sa SMS alerts. Mohunong na ba sa SMS alerts?"
+      "allOffConfirm": "Gi-off nimo ang tanang klase sa SMS alerts. Mohunong na ba sa SMS alerts?",
+      "on": "Naka-on: {{phone}}",
+      "off": "Naka-off",
+      "onBody": "Makadawat ka og libreng SMS alerts sa {{phone}}.",
+      "offBody": "Wala kay madawat nga SMS alerts. Makadawat gihapon ka og alerto sa app.",
+      "subscribed": "Naka-subscribe na ka sa SMS alerts.",
+      "unsubscribed": "Nahunong na ang SMS alerts."
     },
     "offline": {
       "storageUsed": "Nagamit nga storage: {{used}} (bakante: {{free}})",
@@ -503,7 +510,8 @@
     "locationHint": "Kini nga lugar ang gamiton sa forecast, alerto, ug mga panahon sa kalendaryo.",
     "profileMissing": "Palihug isulat ang imong ngalan, opisina, ug posisyon.",
     "profileSaved": "Natipig ang profile.",
-    "profileNote": "Pahibaw-on ang SAKA team (Master Admin) kon usbon nimo ang imong profile."
+    "profileNote": "Pahibaw-on ang SAKA team (Master Admin) kon usbon nimo ang imong profile.",
+    "smsTest": "Test SMS"
   },
   "tour": {
     "next": "Sunod",
@@ -664,7 +672,8 @@
     "resend_too_soon": "Palihug paghulat una sa dili pa mangayo og bag-ong code.",
     "sms_failed": "Wala namo mapadala ang code. Palihug sulayi pag-usab.",
     "network": "Dili maabot ang SAKA. Susiha ang imong internet ug sulayi pag-usab.",
-    "unknown": "Naay sayop. Palihug sulayi pag-usab."
+    "unknown": "Naay sayop. Palihug sulayi pag-usab.",
+    "already_subscribed": "Naka-subscribe na kini nga numero."
   },
   "crops": {
     "searchLabel": "Pangitaa ang tanom",
@@ -776,5 +785,22 @@
     "Huw",
     "Biy",
     "Sab"
-  ]
+  ],
+  "smsTest": {
+    "title": "Test SMS",
+    "hint": "Magpadala og usa ka text pinaagi sa SMS gateway aron masusi kon nagana kini. Ayaw sudli ang numero aron gamiton ang imo.",
+    "phoneLabel": "Numero sa cellphone (dili kinahanglan)",
+    "send": "Ipadala ang test SMS",
+    "gateway": "Gateway: {{detail}}",
+    "state": "Kahimtang: {{status}}",
+    "sentTo": "Gipadala sa {{phone}}",
+    "status": {
+      "queued": "Naghulat ipadala",
+      "pending": "Nadawat sa gateway",
+      "sent": "Napadala na",
+      "delivered": "Naabot na",
+      "failed": "Napakyas",
+      "mocked": "Mock mode: wala gyud gipadala"
+    }
+  }
 }

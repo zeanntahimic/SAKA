@@ -9,12 +9,14 @@ farmer or admin lives, with advice from that location's 7-day forecast (Weather 
 Several crops make one alert per user. Only users with planting_season_updates on (notify() checks).
 Each location's alert is recorded in season_alerts, so a second run on the same day sends nothing.
 If Open-Meteo fails, the last saved forecast is used (Weather Data Service).
-Messages are English for now, like the other alerts. SMS copies (up to three crops) come with UC10.
+Push messages are English for now. SMS copies (UC10, up to three crops, in the subscriber's language)
+go to subscribers who chose planting season updates (business/sms_alerts.py).
 """
 
 import logging
 from datetime import date
 
+from business import sms_alerts
 from business.notifications import notify
 from business.weather_recommendation import DEFAULT_PLANTING_DAYS, thresholds, window_days
 from data import crops, locations, season_alerts, users
@@ -79,7 +81,8 @@ def send_season_alerts(today: date) -> int:
                 "sent_date": today.isoformat(),
             }
         )
-        for user_id in users.ids_in_location(psgc_code):
+        user_ids = users.ids_in_location(psgc_code)
+        for user_id in user_ids:
             saved = notify(
                 user_id,
                 notification_type="season alert",
@@ -91,4 +94,5 @@ def send_season_alerts(today: date) -> int:
                 source_id=alert["alert_id"],
             )
             sent += 1 if saved else 0
+        sms_alerts.season_copies(starting, level, user_ids)
     return sent

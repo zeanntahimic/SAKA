@@ -13,7 +13,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from data import locations, notification_settings, sms_subscriptions, users
-from services import otp
+from services import otp, sms_texts
 
 router = APIRouter(prefix="/auth", tags=["UC1 Authentication"])
 
@@ -84,7 +84,12 @@ def sign_up(body: SignUpRequest):
         users.create_farmer(user_id, phone, body.psgc_code, body.language)
 
     notification_settings.create_defaults(user_id)
-    sms_subscriptions.replace_pending(user_id, phone if body.sms_alerts else None)
+    sms_subscriptions.replace_pending(
+        user_id,
+        phone if body.sms_alerts else None,
+        language=sms_texts.language_code(body.language),
+        psgc_code=body.psgc_code,
+    )
     return send_or_fail(phone)
 
 

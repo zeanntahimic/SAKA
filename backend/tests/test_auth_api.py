@@ -46,7 +46,7 @@ class Fake:
             if row["user_id"] == user_id:
                 row.update(fields)
 
-    def replace_pending(self, user_id, phone):
+    def replace_pending(self, user_id, phone, language="en", psgc_code=None):
         self.pending_sms.pop(user_id, None)
         if phone:
             self.pending_sms[user_id] = phone

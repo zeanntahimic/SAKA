@@ -378,7 +378,8 @@
       "storm advisory": "Storm advisory",
       "all-clear": "All clear",
       "season alert": "Planting season starts",
-      "other": "SAKA"
+      "other": "SAKA",
+      "sms failure": "SMS not sent"
     },
     "newCount": "{{count}} new",
     "newCount_one": "{{count}} new",
@@ -465,7 +466,13 @@
       "codeWrong": "Code is wrong or expired",
       "unsubscribe": "Unsubscribe",
       "unsubscribeConfirm": "Stop SMS alerts? You will still get push notifications.",
-      "allOffConfirm": "You turned off all SMS alert types. Unsubscribe from SMS alerts?"
+      "allOffConfirm": "You turned off all SMS alert types. Unsubscribe from SMS alerts?",
+      "on": "On: {{phone}}",
+      "off": "Off",
+      "onBody": "You get free SMS alerts at {{phone}}.",
+      "offBody": "You do not get SMS alerts. You still get alerts in the app.",
+      "subscribed": "You are now subscribed to SMS alerts.",
+      "unsubscribed": "SMS alerts stopped."
     },
     "offline": {
       "storageUsed": "Storage used: {{used}} (free: {{free}})",
@@ -503,7 +510,8 @@
     "locationHint": "Forecasts, alerts, and calendar seasons use this place.",
     "profileMissing": "Please fill in your name, office, and position.",
     "profileSaved": "Profile saved.",
-    "profileNote": "The SAKA team (Master Admin) is told when you change your profile."
+    "profileNote": "The SAKA team (Master Admin) is told when you change your profile.",
+    "smsTest": "Test SMS"
   },
   "tour": {
     "next": "Next",
@@ -664,7 +672,8 @@
     "resend_too_soon": "Please wait before asking for a new code.",
     "sms_failed": "We couldn't send the code. Please try again.",
     "network": "Can't reach SAKA. Check your internet connection and try again.",
-    "unknown": "Something went wrong. Please try again."
+    "unknown": "Something went wrong. Please try again.",
+    "already_subscribed": "This number is already subscribed."
   },
   "crops": {
     "searchLabel": "Search crops",
@@ -776,5 +785,22 @@
     "Thu",
     "Fri",
     "Sat"
-  ]
+  ],
+  "smsTest": {
+    "title": "Test SMS",
+    "hint": "Sends one text through the SMS gateway to check that it works. Leave the number empty to use your own.",
+    "phoneLabel": "Mobile number (optional)",
+    "send": "Send test SMS",
+    "gateway": "Gateway: {{detail}}",
+    "state": "State: {{status}}",
+    "sentTo": "Sent to {{phone}}",
+    "status": {
+      "queued": "Waiting to send",
+      "pending": "Taken by the gateway",
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "failed": "Failed",
+      "mocked": "Mock mode: not really sent"
+    }
+  }
 }

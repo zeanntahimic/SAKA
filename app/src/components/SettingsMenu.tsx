@@ -4,20 +4,22 @@
  * then Terms, Privacy Policy and Help. `base` is the role's settings folder ("/farmer/settings" or
  * "/admin/settings"), so the same rows open that role's pages.
  *
- * Notification switches are saved right away. SMS Alerts comes with UC10; until then the row says so.
+ * Notification switches are saved right away. SMS Alerts (UC10) opens its own page; admins also get
+ * "Test SMS" to check the SMS gateway.
  */
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
-import { apiPatch } from '@/lib/api';
+import { apiGet, apiPatch } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/state/session';
 
 import { AppText } from './AppText';
 import { BasicSettings } from './BasicSettings';
 import { NavRow, RowGroup, SectionLabel, ToggleRow } from './SettingsRows';
+import type { SmsSubscription } from './settings/SmsSettings';
 import { colors, radii, spacing } from './theme';
 
 type NotificationType =
@@ -56,6 +58,7 @@ export function SettingsMenu({ base }: { base: '/farmer/settings' | '/admin/sett
   const { userId, role } = useSession();
   const [account, setAccount] = useState<Account | null>(null);
   const [toggles, setToggles] = useState<Partial<Record<NotificationType, boolean>>>({});
+  const [sms, setSms] = useState<SmsSubscription | null>(null);
   const types = role === 'admin' ? [...FARMER_TYPES, ...ADMIN_TYPES] : FARMER_TYPES;
 
   // Read again each time Settings is shown (e.g. after changing the location).
@@ -72,6 +75,7 @@ export function SettingsMenu({ base }: { base: '/farmer/settings' | '/admin/sett
       Promise.resolve(supabase.from('notification_settings').select('*').eq('user_id', userId).maybeSingle()).then(
         ({ data }) => setToggles((data ?? {}) as Partial<Record<NotificationType, boolean>>),
       );
+      apiGet<SmsSubscription>('/sms/subscription').then(setSms, () => setSms(null));
     }, [userId]),
   );
 
@@ -107,9 +111,10 @@ export function SettingsMenu({ base }: { base: '/farmer/settings' | '/admin/sett
         ))}
         <NavRow
           label={t('settings.smsAlerts')}
-          detail={t('settings.comingLater')}
-          onPress={() => Alert.alert(t('settings.smsAlerts'), t('settings.smsComingSoon'))}
+          detail={sms ? (sms.subscribed ? t('settings.sms.on', { phone: sms.phone_number ?? '' }) : t('settings.sms.off')) : undefined}
+          onPress={() => go('sms')}
         />
+        {role === 'admin' ? <NavRow label={t('settings.smsTest')} onPress={() => go('sms-test')} /> : null}
       </RowGroup>
 
       <SectionLabel text={t('settings.sectionApp')} />

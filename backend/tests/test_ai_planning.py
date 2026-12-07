@@ -49,6 +49,11 @@ def test_parse_plan_accepts_fenced_json_and_thinking_and_sorts_steps():
     assert [step["title"] for step in plan["steps"]] == ["Prepare the soil", "Plant seedlings", "Harvest"]
 
 
+def test_parse_plan_drops_gemma_thought_with_braces():
+    text = "<thought>The shape is {summary, steps}.</thought>\n" + GOOD_ANSWER
+    assert connector.parse_plan(text, TODAY)["planting_date"] == "2026-12-09"
+
+
 @pytest.mark.parametrize(
     "answer",
     [

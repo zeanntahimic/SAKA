@@ -312,7 +312,7 @@ def test_every_sms_text_fits_with_ordinary_values(language):
         if key.startswith("_") or not isinstance(template, str) or not template.startswith("SAKA"):
             continue
         body = sms_texts.text(language, key, **values)
-        assert len(body) <= 160 - len(data["stopLine"]) - 1, key
+        assert sms.sms_length(body) <= 160 - len(data["stopLine"]) - 1, key
         assert sms.to_gsm7(body) == body, key
 
 
@@ -534,3 +534,9 @@ def test_a_number_subscribed_by_someone_else(as_user, monkeypatch):
     monkeypatch.setattr(sms_subscriptions, "active_for_phone", lambda phone: {"user_id": "someone-else"})
     answer = client.post("/sms/subscribe")
     assert answer.status_code == 409 and answer.json()["detail"]["message"] == "This number is already subscribed."
+
+
+def test_brackets_are_kept_and_count_twice():
+    assert sms.to_gsm7("[DEMO] SAKA") == "[DEMO] SAKA"
+    assert sms.sms_length("[DEMO]") == 8
+    assert sms.with_stop_line("[" + "x" * 135, "en").startswith("SAKA:")  # 136 characters, but "[" counts twice: 137

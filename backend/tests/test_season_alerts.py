@@ -39,7 +39,7 @@ class Fakes:
         monkeypatch.setattr(locations, "get_many", lambda codes: [TALISAY])
         monkeypatch.setattr(season_alerts, "sent_on", lambda psgc, day: self.already_sent)
         monkeypatch.setattr(season_alerts, "add", lambda row: self.alerts.append(row) or {**row, "alert_id": 1})
-        monkeypatch.setattr(weather_data, "get_forecast", lambda psgc: self.forecast)
+        monkeypatch.setattr(weather_data, "get_forecast", lambda psgc, real_only=False: self.forecast)
         monkeypatch.setattr(notification_settings, "is_on", lambda user, setting: True)
         monkeypatch.setattr(notifications, "add", lambda row: self.saved.append(row) or row)
         monkeypatch.setattr(push, "send", lambda *args: 0)

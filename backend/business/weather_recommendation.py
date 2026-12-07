@@ -75,7 +75,7 @@ def save_check(user: CurrentUser, crop_id: int, check_type: str, result: str, fo
 
 def forecast_info(forecast: weather_data.Forecast) -> dict:
     """Shown under every result: when the forecast was made, and whether it is the last saved one."""
-    return {"forecast_date": forecast.retrieved_at.isoformat(), "outdated": forecast.outdated}
+    return {"forecast_date": forecast.retrieved_at.isoformat(), "outdated": forecast.outdated, "simulated": forecast.simulated}
 
 
 class PlantingCheckRequest(BaseModel):
@@ -99,7 +99,7 @@ def planting_check(body: PlantingCheckRequest, user: CurrentUser = Depends(requi
     hours = forecast.next_days(clock.today(), window_days("planting_window_days", DEFAULT_PLANTING_DAYS))
     check = weather_rules.check_planting(crop, hours["wind"], hours["rain"], hours["temperature"], thresholds())
     save_check(user, crop["crop_id"], "planting", check["result"], forecast)
-    sms_alerts.in_background(sms_alerts.planting_check_copy, user.user_id, crop, check["result"])
+    sms_alerts.in_background(sms_alerts.planting_check_copy, user.user_id, crop, check["result"], forecast.simulated)
     return {"available": True, **check, **forecast_info(forecast)}
 
 
@@ -119,7 +119,8 @@ def harvest_check(body: HarvestCheckRequest, user: CurrentUser = Depends(require
         storm_forecast=storm_hour is not None,
     )
     save_check(user, entry["crop_id"], "harvest", result, forecast, entry_id=entry["entry_id"])
-    sms_alerts.in_background(sms_alerts.harvest_check_copy, user.user_id, entry, entry.get("crops") or crops.get(entry["crop_id"]) or {}, result)
+    crop = entry.get("crops") or crops.get(entry["crop_id"]) or {}
+    sms_alerts.in_background(sms_alerts.harvest_check_copy, user.user_id, entry, crop, result, forecast.simulated)
 
     storm_at = forecast.time_of_hour(now, storm_hour) if storm_hour is not None else None
     return {

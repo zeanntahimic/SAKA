@@ -455,7 +455,10 @@
       "suggestionResults": "Suggestion results",
       "adminCropChanges": "Crop changes by other admins",
       "adminUndone": "Undone changes",
-      "adminSuggestions": "New crop suggestions"
+      "adminSuggestions": "New crop suggestions",
+      "all": "Push notifications",
+      "allDetail": "Weather alerts, harvest reminders, planting season updates, new crops and suggestion results",
+      "allDetailAdmin": "All farmer alerts, plus crop changes and crop suggestions"
     },
     "sms": {
       "subscribe": "Subscribe to SMS alerts",
@@ -511,7 +514,8 @@
     "profileMissing": "Please fill in your name, office, and position.",
     "profileSaved": "Profile saved.",
     "profileNote": "The SAKA team (Master Admin) is told when you change your profile.",
-    "smsTest": "Test SMS"
+    "smsTest": "Test SMS",
+    "demo": "Demo mode"
   },
   "tour": {
     "next": "Next",
@@ -802,5 +806,26 @@
       "failed": "Failed",
       "mocked": "Mock mode: not really sent"
     }
+  },
+  "demo": {
+    "title": "Demo mode",
+    "note": "For the showcase only. Demo alerts start with [DEMO] and go only to test users.",
+    "testUsers_one": "{{count}} test user",
+    "testUsers_other": "{{count}} test users",
+    "weatherTitle": "Simulate weather",
+    "location": "Location",
+    "scenario": "Weather",
+    "scenarios": {
+      "typhoon": "Typhoon",
+      "heavy_rain": "Heavy rain",
+      "clear": "Clear"
+    },
+    "simulate": "Simulate weather",
+    "simulating": "{{place}}: {{scenario}} ({{level}})",
+    "seasonTitle": "Seasonal notification",
+    "month": "Planting season starts in",
+    "sendSeason": "Send seasonal notification now",
+    "reset": "Reset demo",
+    "resetConfirm": "Go back to the real weather forecast for every location?"
   }
 }

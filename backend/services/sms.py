@@ -60,6 +60,8 @@ GSM7 = set(
     "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?"
     "¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà"
 )
+# The GSM-7 extension characters: allowed, but each one counts as 2 of the 160 (e.g. "[DEMO]").
+GSM7_EXTENSION = set("^{}\\[~]|€")
 REPLACE = {"–": "-", "—": "-", "‘": "'", "’": "'", "“": '"', "”": '"', "…": "...", "°": " deg", "·": "-", " ": " "}
 
 
@@ -129,7 +131,12 @@ def mask(phone: str | None) -> str:
 def to_gsm7(text: str) -> str:
     for old, new in REPLACE.items():
         text = text.replace(old, new)
-    return "".join(char for char in text if char in GSM7)
+    return "".join(char for char in text if char in GSM7 or char in GSM7_EXTENSION)
+
+
+def sms_length(text: str) -> int:
+    """How much of the 160 a text uses: extension characters ([ ] { } ...) count twice."""
+    return len(text) + sum(1 for char in text if char in GSM7_EXTENSION)
 
 
 def with_stop_line(body: str, language: str | None, fallback: str | None = None) -> str:
@@ -138,9 +145,9 @@ def with_stop_line(body: str, language: str | None, fallback: str | None = None)
     stop = sms_texts.text(language, "stopLine")
     limit = min(BODY_LIMIT, SMS_LIMIT - len(stop) - 1)
     body = to_gsm7(body).strip()
-    if len(body) > limit:
+    if sms_length(body) > limit:
         body = to_gsm7(fallback or "").strip()
-        if not body or len(body) > limit:
+        if not body or sms_length(body) > limit:
             body = to_gsm7(sms_texts.text(language, "tooLong"))
     return f"{body} {stop}"
 
@@ -205,7 +212,7 @@ def send_sms(
     """Send one text and save it in sms_messages. Returns the saved row (status: mocked, pending,
     sent or failed). `text` must already be final (see with_stop_line)."""
     cfg = settings()
-    if len(text) > SMS_LIMIT:
+    if sms_length(text) > SMS_LIMIT:
         raise ValueError("An SMS must be at most 160 characters: shorten it with with_stop_line()")
     now = clock.now()
     row = {

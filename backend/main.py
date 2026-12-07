@@ -16,11 +16,14 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+import config
+
 from business import (
     ai_planning,
     auth,
     crops,
     daily_jobs,
+    demo,
     my_crops,
     notifications,
     settings,
@@ -54,6 +57,8 @@ app.include_router(settings.router)
 app.include_router(ai_planning.router)
 app.include_router(sms_alerts.router)
 app.include_router(sms_alerts.admin_router)
+# Demo mode (showcase): only when DEMO_MODE=true; otherwise every /demo route answers 404 and is not listed in /docs.
+app.include_router(demo.router, include_in_schema=config.DEMO_MODE)
 
 
 @app.get("/health")

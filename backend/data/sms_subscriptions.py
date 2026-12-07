@@ -91,18 +91,18 @@ def follow_account(user_id: str, fields: dict) -> None:
         get_client().table(TABLE).update({**fields, "updated_at": _now()}).eq("user_id", user_id).execute()
 
 
-def active_for_users(user_ids: list[str], sms_type: str) -> dict[str, dict]:
-    """Active subscriptions of these users that chose this SMS type, by user id. Inactive ones never get texts."""
+def active_for_users(user_ids: list[str], sms_type: str, test_only: bool = False) -> dict[str, dict]:
+    """Active subscriptions of these users that chose this SMS type, by user id. Inactive ones never get texts.
+    test_only (demo mode): only subscriptions marked is_test."""
     if not user_ids or sms_type not in SMS_TYPES:
         return {}
-    rows = (
-        get_client()
-        .table(TABLE)
-        .select("*")
-        .in_("user_id", user_ids)
-        .eq("is_active", True)
-        .eq(sms_type, True)
-        .execute()
-        .data
-    )
-    return {row["user_id"]: row for row in rows}
+    query = get_client().table(TABLE).select("*").in_("user_id", user_ids).eq("is_active", True).eq(sms_type, True)
+    if test_only:
+        query = query.eq("is_test", True)
+    return {row["user_id"]: row for row in query.execute().data}
+
+
+def test_user_ids() -> list[str]:
+    """Demo mode: the users whose SMS subscription is marked is_test (set by the team in the SQL Editor)."""
+    rows = get_client().table(TABLE).select("user_id").eq("is_test", True).not_.is_("user_id", "null").execute().data
+    return sorted({row["user_id"] for row in rows})

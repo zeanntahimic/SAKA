@@ -38,6 +38,8 @@ SETTING = "weather_alerts"
 MY_CROPS_SCREEN = "/farmer/my-crops"
 HOME_SCREEN = "/farmer/home"
 
+DEMO_TAG = "[DEMO] "  # demo mode (business/demo.py): start of every demo push and SMS
+
 # What each kind of message is called in `notifications` (the Alerts screen files them under "Weather").
 STORM_ALERT, ADVISORY, ALL_CLEAR = "storm alert", "storm advisory", "all-clear"
 
@@ -100,20 +102,30 @@ def clear_limits() -> tuple[float, float]:
     return values["clear_wind"], values["clear_rain"]
 
 
-def send_storm_alerts(location: dict, hours: dict, storm_hour: int, limits, now: datetime) -> dict:
-    """Clear -> Storm: per-crop advice to users with planted crops, an advisory to everyone else."""
+def record(psgc_code: str, level: str, alert_type: str, now: datetime, demo: bool) -> dict:
+    """A storm_alerts row; demo alerts are not recorded (they must not change the real alert history)."""
+    if demo:
+        return {"alert_id": None}
+    return storm_alerts.add({"psgc_code": psgc_code, "alert_level": level, "alert_type": alert_type, "alerted_at": now.isoformat()})
+
+
+def send_storm_alerts(
+    location: dict, hours: dict, storm_hour: int, limits, now: datetime, demo_user_ids: list[str] | None = None
+) -> dict:
+    """Clear -> Storm: per-crop advice to users with planted crops, an advisory to everyone else.
+    demo_user_ids (demo mode): only these test users, "[DEMO]" in front, nothing recorded, level unchanged."""
+    demo = demo_user_ids is not None
+    tag = DEMO_TAG if demo else ""
     psgc_code, place = location["psgc_code"], location["city_municipality"]
     when = when_text(now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=storm_hour), now)
     cause = cause_text(hours["wind"], hours["rain"], limits)
-    user_ids = users.ids_in_location(psgc_code)
+    user_ids = demo_user_ids if demo else users.ids_in_location(psgc_code)
     entries_by_user: dict[str, list[dict]] = {}
     for entry in my_crops.for_users(user_ids):
         entries_by_user.setdefault(entry["user_id"], []).append(entry)
 
     sent = {"storm_alerts": 0, "advisories": 0}
-    alert = storm_alerts.add(
-        {"psgc_code": psgc_code, "alert_level": STORM, "alert_type": "storm alert", "alerted_at": now.isoformat()}
-    )
+    alert = record(psgc_code, STORM, "storm alert", now, demo)
     advisory = None
     for user_id in user_ids:
         entries = entries_by_user.get(user_id)
@@ -122,8 +134,8 @@ def send_storm_alerts(location: dict, hours: dict, storm_hour: int, limits, now:
                 user_id,
                 notification_type=STORM_ALERT,
                 setting=SETTING,
-                title="Storm alert",
-                message=storm_alert_message(place, cause, when, entries, now.date()),
+                title=tag + "Storm alert",
+                message=tag + storm_alert_message(place, cause, when, entries, now.date()),
                 open_target=MY_CROPS_SCREEN,
                 source_type="storm_alerts",
                 source_id=alert["alert_id"],
@@ -131,15 +143,13 @@ def send_storm_alerts(location: dict, hours: dict, storm_hour: int, limits, now:
             sent["storm_alerts"] += 1 if saved else 0
         else:
             if advisory is None:
-                advisory = storm_alerts.add(
-                    {"psgc_code": psgc_code, "alert_level": STORM, "alert_type": "advisory", "alerted_at": now.isoformat()}
-                )
+                advisory = record(psgc_code, STORM, "advisory", now, demo)
             saved = notify(
                 user_id,
                 notification_type=ADVISORY,
                 setting=SETTING,
-                title="Storm advisory",
-                message=advisory_message(place, cause, when),
+                title=tag + "Storm advisory",
+                message=tag + advisory_message(place, cause, when),
                 open_target=HOME_SCREEN,
                 source_type="storm_alerts",
                 source_id=advisory["alert_id"],
@@ -151,45 +161,68 @@ def send_storm_alerts(location: dict, hours: dict, storm_hour: int, limits, now:
         place,
         {user_id: [(entry.get("crops") or {}, crop_storm_advice(entry, today)) for entry in entries]
          for user_id, entries in entries_by_user.items() if user_id in user_ids},
+        prefix=tag,
+        test_only=demo,
     )
-    sms_alerts.storm_advisory_copies(place, [user_id for user_id in user_ids if user_id not in entries_by_user])
-    locations.set_storm_alert_level(psgc_code, STORM)
+    sms_alerts.storm_advisory_copies(
+        place, [user_id for user_id in user_ids if user_id not in entries_by_user], prefix=tag, test_only=demo
+    )
+    if not demo:
+        locations.set_storm_alert_level(psgc_code, STORM)
     return sent
 
 
-def send_all_clear(location: dict, now: datetime) -> int:
-    """Storm -> Clear: everyone in the location hears that the weather is back to normal."""
+def send_all_clear(location: dict, now: datetime, demo_user_ids: list[str] | None = None) -> int:
+    """Storm -> Clear: everyone in the location hears that the weather is back to normal.
+    demo_user_ids: as in send_storm_alerts."""
+    demo = demo_user_ids is not None
+    tag = DEMO_TAG if demo else ""
     psgc_code = location["psgc_code"]
-    alert = storm_alerts.add(
-        {"psgc_code": psgc_code, "alert_level": CLEAR, "alert_type": "all-clear", "alerted_at": now.isoformat()}
-    )
+    alert = record(psgc_code, CLEAR, "all-clear", now, demo)
     sent = 0
-    user_ids = users.ids_in_location(psgc_code)
+    user_ids = demo_user_ids if demo else users.ids_in_location(psgc_code)
     for user_id in user_ids:
         saved = notify(
             user_id,
             notification_type=ALL_CLEAR,
             setting=SETTING,
-            title="All clear",
-            message=all_clear_message(location["city_municipality"]),
+            title=tag + "All clear",
+            message=tag + all_clear_message(location["city_municipality"]),
             open_target=HOME_SCREEN,
             source_type="storm_alerts",
             source_id=alert["alert_id"],
         )
         sent += 1 if saved else 0
-    sms_alerts.all_clear_copies(location["city_municipality"], user_ids)
-    locations.set_storm_alert_level(psgc_code, CLEAR)
+    sms_alerts.all_clear_copies(location["city_municipality"], user_ids, prefix=tag, test_only=demo)
+    if not demo:
+        locations.set_storm_alert_level(psgc_code, CLEAR)
     return sent
 
 
 def check_location(location: dict, now: datetime, limits, clear_wind: float, clear_rain: float) -> str:
     """Check one location's next 3 days and send what is needed. Returns what happened, for the log."""
-    level = location.get("storm_alert_level") or CLEAR
     try:
         # Always a new forecast here: this check is what keeps forecasts fresh (every 3 hours, hourly in a storm).
+        # It is always the real one: a demo simulation never reaches the real alerts.
         forecast = weather_data.refresh(location["psgc_code"])
     except weather_data.ForecastUnavailable:
         return "no forecast"
+    return apply_rules(location, location.get("storm_alert_level") or CLEAR, forecast, now, limits, clear_wind, clear_rain)
+
+
+def apply_rules(
+    location: dict,
+    level: str,
+    forecast: weather_data.Forecast,
+    now: datetime,
+    limits,
+    clear_wind: float,
+    clear_rain: float,
+    demo_user_ids: list[str] | None = None,
+) -> str:
+    """The Weather Rule Engine on one forecast, from the location's current level (Clear or Storm):
+    Clear + storm in the next 3 days -> storm alerts; Storm + all below the clear limits -> all-clear;
+    anything else sends nothing. Demo mode (business/demo.py) calls this with a simulated forecast."""
     hours = forecast.next_hours(now, LOOK_AHEAD_DAYS * 24)
     if not hours["wind"]:
         return "forecast too old"
@@ -198,11 +231,11 @@ def check_location(location: dict, now: datetime, limits, clear_wind: float, cle
         storm_hour = weather_rules.first_storm_hour(hours["wind"], hours["rain"], limits)
         if storm_hour is None:
             return "clear"
-        sent = send_storm_alerts(location, hours, storm_hour, limits, now)
+        sent = send_storm_alerts(location, hours, storm_hour, limits, now, demo_user_ids)
         return f"storm alert ({sent['storm_alerts']} alerts, {sent['advisories']} advisories)"
 
     if weather_rules.is_all_clear(hours["wind"], hours["rain"], clear_wind, clear_rain):
-        return f"all-clear ({send_all_clear(location, now)} sent)"
+        return f"all-clear ({send_all_clear(location, now, demo_user_ids)} sent)"
     return "storm continues"
 
 

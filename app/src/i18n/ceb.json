@@ -455,7 +455,10 @@
       "suggestionResults": "Resulta sa mga sugyot",
       "adminCropChanges": "Kausaban sa tanom sa ubang admin",
       "adminUndone": "Gibawi nga kausaban",
-      "adminSuggestions": "Bag-ong sugyot nga tanom"
+      "adminSuggestions": "Bag-ong sugyot nga tanom",
+      "all": "Push notifications",
+      "allDetail": "Alerto sa panahon, pahinumdom sa pag-ani, pagsugod sa pagtanom, bag-ong tanom ug resulta sa sugyot",
+      "allDetailAdmin": "Tanang alerto sa mag-uuma, lakip ang kausaban sa tanom ug mga sugyot nga tanom"
     },
     "sms": {
       "subscribe": "Mag-subscribe sa SMS alerts",
@@ -511,7 +514,8 @@
     "profileMissing": "Palihug isulat ang imong ngalan, opisina, ug posisyon.",
     "profileSaved": "Natipig ang profile.",
     "profileNote": "Pahibaw-on ang SAKA team (Master Admin) kon usbon nimo ang imong profile.",
-    "smsTest": "Test SMS"
+    "smsTest": "Test SMS",
+    "demo": "Demo mode"
   },
   "tour": {
     "next": "Sunod",
@@ -802,5 +806,26 @@
       "failed": "Napakyas",
       "mocked": "Mock mode: wala gyud gipadala"
     }
+  },
+  "demo": {
+    "title": "Demo mode",
+    "note": "Para lang sa showcase. Ang demo nga alerto nagsugod sa [DEMO] ug moadto lang sa test users.",
+    "testUsers_one": "{{count}} ka test user",
+    "testUsers_other": "{{count}} ka test users",
+    "weatherTitle": "Sulayi ang panahon",
+    "location": "Lugar",
+    "scenario": "Panahon",
+    "scenarios": {
+      "typhoon": "Bagyo",
+      "heavy_rain": "Kusog nga ulan",
+      "clear": "Maayong panahon"
+    },
+    "simulate": "Sulayi ang panahon",
+    "simulating": "{{place}}: {{scenario}} ({{level}})",
+    "seasonTitle": "Pahibalo sa panahon sa pagtanom",
+    "month": "Magsugod ang pagtanom sa",
+    "sendSeason": "Ipadala karon ang pahibalo",
+    "reset": "I-reset ang demo",
+    "resetConfirm": "Mobalik sa tinuod nga forecast sa panahon sa tanang lugar?"
   }
 }

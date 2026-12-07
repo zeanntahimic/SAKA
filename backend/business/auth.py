@@ -7,6 +7,7 @@ Flow:  app -> /auth/sign-up or /auth/request-otp  (code is texted)
 Method names follow the Lab 8 User / Farmer classes: signUp(), requestOTP(), verifyOTP().
 """
 
+import logging
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
@@ -14,6 +15,8 @@ from pydantic import BaseModel
 
 from data import locations, notification_settings, sms_subscriptions, users
 from services import otp, sms_texts
+
+log = logging.getLogger("saka.auth")
 
 router = APIRouter(prefix="/auth", tags=["UC1 Authentication"])
 
@@ -128,5 +131,8 @@ def verify_otp(body: VerifyOtpRequest):
         raise fail("wrong_code", 400, "Wrong or expired code.", tries_left=otp.MAX_WRONG_TRIES - tries)
 
     users.update(user["user_id"], {"wrong_otp_tries": 0, "locked_until": None})
-    sms_subscriptions.activate_pending(user["user_id"])  # "Send me SMS alerts" from sign-up
+    try:
+        sms_subscriptions.activate_pending(user["user_id"])  # "Send me SMS alerts" from sign-up
+    except Exception:  # noqa: BLE001  (an SMS problem must never stop a log in)
+        log.exception("Could not turn on the sign-up SMS subscription of %s", user["user_id"])
     return tokens

@@ -36,6 +36,7 @@ log = logging.getLogger("saka.sms_alerts")
 
 WEATHER, SEASON, HARVEST = "weather_alerts", "planting_season_updates", "harvest_reminders"
 SMS_FAILURE = "sms failure"
+DEMO_TAG = "[DEMO] "  # demo mode (business/demo.py)
 ALERTS_SCREEN = "/farmer/home/alerts"
 SMS_FAILED_MESSAGE = (
     "We couldn't text you this alert. Please check that your phone is on and has a signal, "
@@ -50,14 +51,16 @@ admin_router = APIRouter(prefix="/admin/sms", tags=["sms"])
 # --- Sending copies ----------------------------------------------------------------------------------
 
 
-def _send(subscriptions: dict[str, dict], purpose: str, body_for) -> int:
+def _send(subscriptions: dict[str, dict], purpose: str, body_for, prefix: str = "") -> int:
     """One text per subscriber, sent one at a time (SMS_SEND_DELAY_SECONDS apart).
-    body_for(user_id, language) -> (body, fallback or None).
+    body_for(user_id, language) -> (body, fallback or None). prefix: "[DEMO] " in demo mode.
     A gateway problem never stops the push alerts that called this: it is logged instead."""
     texts = []
     for user_id, subscription in subscriptions.items():
         language = subscription.get("language")
         body, fallback = body_for(user_id, language)
+        if prefix:
+            body, fallback = prefix + body, prefix + (fallback or sms_texts.text(language, "tooLong"))
         texts.append(
             {
                 "phone": subscription["phone_number"],
@@ -81,18 +84,20 @@ def in_background(function, *args) -> None:
     threading.Thread(target=function, args=args, daemon=True).start()
 
 
-def _safe_subscribers(user_ids: list[str], sms_type: str) -> dict[str, dict]:
+def _safe_subscribers(user_ids: list[str], sms_type: str, test_only: bool = False) -> dict[str, dict]:
     try:
+        if test_only:
+            return sms_subscriptions.active_for_users(user_ids, sms_type, test_only=True)
         return sms_subscriptions.active_for_users(user_ids, sms_type)
     except Exception:  # noqa: BLE001
         log.exception("Could not read SMS subscriptions")
         return {}
 
 
-def storm_alert_copies(place: str, advice_by_user: dict[str, list[tuple[dict, str]]]) -> int:
+def storm_alert_copies(place: str, advice_by_user: dict[str, list[tuple[dict, str]]], prefix: str = "", test_only: bool = False) -> int:
     """Storm alert to subscribers with planted crops: "Pechay: harvest early if mature, Okra: protect your crop".
     advice_by_user: {user_id: [(crop, "Harvest early if mature" | "Protect your crop"), ...]}."""
-    subscribers = _safe_subscribers(list(advice_by_user), WEATHER)
+    subscribers = _safe_subscribers(list(advice_by_user), WEATHER, test_only)
 
     def build(user_id, language):
         lines = []
@@ -105,19 +110,21 @@ def storm_alert_copies(place: str, advice_by_user: dict[str, list[tuple[dict, st
         short = sms_texts.text(language, "stormAlert", place=place, advice=sms_texts.text(language, "stormAdviceShort"))
         return full, short
 
-    return _send(subscribers, "storm alert", build)
+    return _send(subscribers, "storm alert", build, prefix)
 
 
-def storm_advisory_copies(place: str, user_ids: list[str]) -> int:
+def storm_advisory_copies(place: str, user_ids: list[str], prefix: str = "", test_only: bool = False) -> int:
     """Storm advisory to subscribers without planted crops (planting is not recommended for now)."""
-    return _send(_safe_subscribers(user_ids, WEATHER), "storm advisory", lambda user_id, lang: (sms_texts.text(lang, "stormAdvisory", place=place), None))
+    subscribers = _safe_subscribers(user_ids, WEATHER, test_only)
+    return _send(subscribers, "storm advisory", lambda user_id, lang: (sms_texts.text(lang, "stormAdvisory", place=place), None), prefix)
 
 
-def all_clear_copies(place: str, user_ids: list[str]) -> int:
-    return _send(_safe_subscribers(user_ids, WEATHER), "all-clear", lambda user_id, lang: (sms_texts.text(lang, "allClear", place=place), None))
+def all_clear_copies(place: str, user_ids: list[str], prefix: str = "", test_only: bool = False) -> int:
+    subscribers = _safe_subscribers(user_ids, WEATHER, test_only)
+    return _send(subscribers, "all-clear", lambda user_id, lang: (sms_texts.text(lang, "allClear", place=place), None), prefix)
 
 
-def season_copies(starting: list[dict], level: str, user_ids: list[str]) -> int:
+def season_copies(starting: list[dict], level: str, user_ids: list[str], prefix: str = "", test_only: bool = False) -> int:
     """Planting season starts for up to three crops, then the weather advice (Clear / Caution / Storm)."""
 
     def build(user_id, language):
@@ -125,7 +132,7 @@ def season_copies(starting: list[dict], level: str, user_ids: list[str]) -> int:
         advice = sms_texts.text(language, f"season.{level}")
         return sms_texts.text(language, "seasonAlert", crops=names, advice=advice), None
 
-    return _send(_safe_subscribers(user_ids, SEASON), "season alert", build)
+    return _send(_safe_subscribers(user_ids, SEASON, test_only), "season alert", build, prefix)
 
 
 def harvest_reminder_text(crops_by_days: dict[int, list[dict]], today: date, language: str | None) -> str:
@@ -182,7 +189,8 @@ def auto_clear_warning_copies(entries: list[dict]) -> int:
     return _send(subscribers, "auto-clear warning", build)
 
 
-def planting_check_copy(user_id: str, crop: dict, result: str) -> int:
+def planting_check_copy(user_id: str, crop: dict, result: str, demo: bool = False) -> int:
+    """demo: the check used a simulated forecast, so the text says [DEMO] and goes only to a test subscriber."""
     def build(_user_id, language):
         body = sms_texts.text(
             language,
@@ -193,10 +201,10 @@ def planting_check_copy(user_id: str, crop: dict, result: str) -> int:
         )
         return body, None
 
-    return _send(_safe_subscribers([user_id], WEATHER), "planting check", build)
+    return _send(_safe_subscribers([user_id], WEATHER, demo), "planting check", build, DEMO_TAG if demo else "")
 
 
-def harvest_check_copy(user_id: str, entry: dict, crop: dict, result: str) -> int:
+def harvest_check_copy(user_id: str, entry: dict, crop: dict, result: str, demo: bool = False) -> int:
     """Uses the My Crops planting date and its estimated harvest date, so a far-off harvest is never "now"."""
 
     def build(_user_id, language):
@@ -212,7 +220,7 @@ def harvest_check_copy(user_id: str, entry: dict, crop: dict, result: str) -> in
         )
         return body, None
 
-    return _send(_safe_subscribers([user_id], WEATHER), "harvest check", build)
+    return _send(_safe_subscribers([user_id], WEATHER, demo), "harvest check", build, DEMO_TAG if demo else "")
 
 
 # --- Retries, states, and telling the user -----------------------------------------------------------

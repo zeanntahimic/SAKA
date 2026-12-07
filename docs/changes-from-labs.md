@@ -1,4 +1,4 @@
-# SAKA prototype: changes from the labs (after the MVP, 6 Dec 2026)
+# SAKA prototype: changes from the labs (after the MVP, 6 Dec 2026; updated 8 Dec 2026)
 
 What the working prototype does differently from, or adds to, the lab documents (Lucid diagrams, Lab 12 ERD) and the wireframes. Use it to update the labs, or to decide that the prototype should change instead.
 
@@ -21,9 +21,12 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | A9 | **`harvest_reminders.status` values:** Scheduled, Sent, Dropped (user turned harvest reminders off), Skipped (harvest date already passed when the reminder came due). | The ERD gives status no values. | ERD or state diagram for Harvest Reminder. |
 | A10 | **`my_crops.status` values:** only "Growing" and "Keeping Track" are stored. "In Early-Harvest Window", "Ready to Harvest" and "Auto-Clear Warning" are worked out from the dates each time. | Stored stages would go out of date every day. | My Crop Entry state diagram: note that these states come from the dates. |
 | A11 | **Dropped notifications are not saved.** `notifications.status` is only Scheduled or Sent. A type the user turned off is never written. | The state "Dropped" exists in the Notification state diagram but has no row. | Notification state diagram: Dropped ends without a record. |
-| A12 | **`notification_type` values in use:** harvest reminder, auto-clear warning, auto-cleared, harvest date changed, new crop, admin crop change. | The ERD gives no list. | ERD or Notification class: list the types. |
+| A12 | **`notification_type` values in use:** harvest reminder, auto-clear warning, auto-cleared, harvest date changed, new crop, admin crop change, storm alert, storm advisory, all-clear, season alert, sms failure. | The ERD gives no list. | ERD or Notification class: list the types. |
 | A13 | **`usage_events.event_type` values:** crop view, search no results, save, add to My Crops, harvested, removed, auto-cleared, weather check. | Same as above. | Usage Event class: list the types. |
 | A14 | **Weather forecast hours start at midnight** (Philippine time) of the day the forecast was retrieved. There is no column for this; it follows from how Open-Meteo is asked. | Needed to match hourly values to dates. | Optional note on D12. |
+| A16 | **`sms_messages` (D21) has more columns** (migration `20261208000000_sms_gateway.sql`): user_id, phone_number, purpose (storm alert, season alert, harvest reminder, test, ...), mode (mock / local / cloud), gateway_message_id, error, next_try_at, created_at, updated_at. `subscription_id` may be empty (admin test texts). `status` values are now the gateway states: queued, pending, sent, delivered, failed, mocked (the ERD had Sent / Failed). `tries` counts the 30-minute tries (at most 3). | The SMS gateway gives each text an id and a state that changes later; retries need a due time. Team decision (Zeann), 8 Dec: add columns, keep the ERD names. | ERD: add the columns and the status values to D21. |
+| A17 | **`sms_subscriptions` (D20) has more columns:** language ('en' / 'ceb'), psgc_code (→ locations), created_at, updated_at. `user_id` may be empty (for a later number that is not an account). Language and location follow the account when the user changes them in Settings. | Each text goes out in the subscriber's language, to the right place. Same decision, 8 Dec. | ERD: add the columns to D20; make user_id optional. |
+| A18 | **`sms_subscriptions.is_test`** (boolean, default false; migration `20261208010000_demo_test_subscribers.sql`). Marks the test users who get demo-mode alerts. Set in the SQL Editor. | Demo mode must never reach real farmers (B12). | Not needed in the labs (showcase tool), or note it on D20. |
 | A15 | **Not used yet:** D8 `offline_library` (the phone keeps its own copy, see F3), D9 `calendar_events` (UC17 not built), D22 `quick_tours`, D24 `usage_statistics`. | Later use cases. | None yet. |
 
 ---
@@ -38,6 +41,11 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | B4 | **Harvest check storm window:** the next **3 days**, the same as the storm alerts. | 5 Dec | Weather Rule Engine "Checking Harvest", UC9 |
 | B5 | **Real push needs a "development build".** Expo Go on Android cannot receive push since Expo SDK 53. Until the team makes one, notifications are saved and shown in the Alerts screen only. | 6 Dec | Push Notification Service, UC5, Lab 11 (technology) |
 | B6 | **First crops** (team data): White corn, Eggplant, Okra, Pechay, Mustard. | 5 Dec | Seed data / crop list |
+| B8 | **SMS gateway = SMSGate** ("SMS Gateway for Android", the Android-to-SIM gateway of Lab 11). `SMS_MODE` in `backend/.env` chooses: **cloud** (default, SMSGate's cloud server, works from any network), **local** (the gateway phone on the same Wi-Fi) or **mock** (nothing sent). Switching needs only a `.env` change and a backend restart. | 8 Dec | Lab 11 (technology), SMS Service (Lab 12) |
+| B9 | **SMS retries, both kinds:** a network error or gateway error 5xx is tried again right away up to 2 times (never on 4xx); a text that still fails is tried again every 30 minutes, at most 3 tries in all, then the push + banner. Many texts go out one at a time, 2 seconds apart (`SMS_SEND_DELAY_SECONDS`). | 8 Dec | SMS Message state diagram, UC5/UC11/UC12 exceptions |
+| B10 | **SMS subscription, simple version for now:** subscribe at sign-up or in Settings (the account's own number, all three types on), unsubscribe in Settings. Not yet: another number with a code, choosing types, the STOP reply. | 8 Dec | UC10 (Lucid p. 46), SMS Subscription state diagram |
+| B11 | **SMS copies for every lab type:** storm alert (per-crop advice), storm advisory (no planted crops: planting not recommended), all-clear, planting season alert, harvest reminders (also harvest date changed and the auto-clear warning), planting and harvest check results. Each goes only to active subscribers who chose that type (weather alerts / planting season updates / harvest reminders), admins included. | 8 Dec | UC5, UC9, UC11, UC12 |
+| B12 | **Demo mode for the showcase** (`DEMO_MODE=true` in `backend/.env`; off by default). Admins get Settings > Demo mode: **simulate weather** (location + typhoon / heavy rain / clear) fed to the real storm rules (UC12) and, while on, to Home and the planting/harvest checks (UC9); **send seasonal notification now** (UC11) for a chosen month; **reset demo** (back to Open-Meteo). Every demo push and SMS starts with "[DEMO]" and goes only to test users (A18). Thresholds and rules unchanged; the scenario values are taken from them. Demo runs keep their own storm level, write no storm_alerts / season_alerts rows, and the real scheduled jobs keep using real forecasts. Kept in memory: restarting the backend resets the demo. When off, the routes answer 404 and the screen is hidden. | 8 Dec | Not in the labs (showcase tool) |
 | B7 | **Crop list of 20** (team list): Lettuce, Pechay, Alugbati, Okra, Cowpea, String beans, Mungbean, Eggplant, Ampalaya, Tomato, Cabbage, Squash, Carrot, White corn, Garlic, Potato, Rice, Sweet potato, Taro, Cassava. Mustard removed. Filipino/Cebuano names filled in by Claude, to be checked. | 7 Dec | Seed data / crop list |
 
 ---
@@ -54,7 +62,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | C6 | wf_02 Home | The **four-day forecast** is only displayed; every check still uses 7 days. | CLAUDE.md section 10. |
 | C7 | wf_02 Home | "In season this month" advice tags reuse the seasonal alert words: Good time to plant, Plant with care, Wait before planting (7-day level). | Same words as UC11. |
 | C8 | wf_18 Check harvest | The text uses one estimated date ("Your estimated harvest date is Dec 9, in 3 days"), not a "30 to 45 days" range. | One days_to_harvest (C1). |
-| C9 | wf_07 Alerts | Opened from Home. The SMS-failure banner comes with UC10. | UC10 not built. |
+| C9 | wf_07 Alerts | Opened from Home. A text that failed 3 times shows as an "SMS not sent" alert, and for 3 days as the banner "We couldn't text you this alert..." at the top. | Built with UC10, 8 Dec. |
 | C10 | wf_11 Crop database | "In N My Crops" counts and Delete are not shown yet. | Later step. |
 | C11 | Look | Colors, rounding and shadows come from the old Figma draft (frame "01 Welcome"). Text is larger than the draft. The phone's own font is used (no Inter). The logo is from the team's files. | CLAUDE.md conventions. |
 | C12 | wf_03 Search | The three filters (season, crop type, harvest time) are dropdown buttons instead of rows of chips. Only one value per filter can be chosen, so the list opens only when tapped; "Any" turns a filter off. | Requested by Zeann, 6 Dec. |
@@ -62,9 +70,13 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | C14 | Crop Calendar data | The `calendar_events` table (D9) is not filled. The app works out the same events from the My Crops and Saved Crops lists kept on the phone, so the calendar also works offline and is never out of step. `season_periods` (D10) is filled by the backend's Season Check Service (last, this and next year). | Simpler; same event types and names as D9. |
 | C16 | wf_02 Home: Alerts | Alerts is the bell icon at the top right (Figma draft "02 Home"), with a red count of alerts that arrived since Alerts was last opened on this phone (kept on the phone; the database has no "opened" field). | |
 | C17 | wf_09 Settings | One screen in the CLAUDE.md order: account card, Notifications (switches saved right away), SMS Alerts, My Location, Offline Library, Language, Text Size, Account, Terms / Privacy / Help. Account, My Location and Offline Library open their own pages. Guests get Language, Text Size and Terms / Privacy / Help (button on the guest crop list). | Built 6 Dec. |
-| C18 | Settings: parts left for later | SMS Alerts row says "Coming in a later update" (UC10). Change phone number is shown but cannot be opened yet. Terms, Privacy Policy and Help are placeholder pages until the team writes them. "Replay Quick Tour" comes with UC15. | Team decisions (Zeann), 6 Dec. |
+| C18 | Settings: parts left for later | ~~SMS Alerts row says "Coming in a later update" (UC10).~~ Done 8 Dec (C21). Change phone number is shown but cannot be opened yet. Terms, Privacy Policy and Help are placeholder pages until the team writes them. "Replay Quick Tour" comes with UC15. | Team decisions (Zeann), 6 Dec. |
 | C19 | Offline Library | Storage used = everything SAKA keeps on the phone; free space from `expo-file-system` (installed 6 Dec, approved). A crop switched off (in Saved Crops or My Crops, and not on in the other) is taken out of the crop copy on the phone. "Remove all" switches every crop off; the lists and calendar dates stay. Crops that are in neither list stay in the phone copy for offline search (MVP simplification). | |
 | C20 | AI Planning Assistant: provider and plan format | AI = **Qwen on OpenRouter** (free models), with **Gemma on Google AI Studio** as automatic backup when Qwen fails or its daily free limit is used up; both called with `httpx`, no new library. Keys and model names in `backend/.env`. `planting_plans.plan_text` holds the plan as JSON (summary, planting date, dated steps) so the app can draw the wf_06 timeline without a new column. The expected harvest date is computed by SAKA (planting date + days_to_harvest), not by the AI. One saved plan per farmer and crop. | Decision (loui), 7 Dec. |
+| C21 | Settings > SMS Alerts (no wireframe page) | The row shows "On: [number]" or "Off" and opens a page: what SMS alerts are, that they are free, and one button: "Subscribe to SMS alerts" or "Unsubscribe" (asks first: "Stop SMS alerts? You will still get push notifications."). | Simple version (B10), 8 Dec. |
+| C22 | Admin Settings > Test SMS (new, admins only) | A number field (empty = the admin's own number), "Send test SMS", the gateway status (local: the phone's /health; cloud: "cloud mode"), and the text's state, asked again every 4 seconds until delivered or failed. Backend: POST /admin/sms/test, GET /admin/sms/status/{id}, GET /admin/sms/health. | Asked for in the SMS task, 8 Dec. Not in the labs: an admin tool for checking the gateway. |
+| C23 | Admin Settings > Demo mode (new, only with DEMO_MODE=true) | Location list (with the number of test users), Typhoon / Heavy rain / Clear, "Simulate weather", what is simulated now, a month list and "Send seasonal notification now", the result in one sentence, "Reset demo" (asks first). | Asked for the showcase, 8 Dec (B12). |
+| C24 | wf_09 Settings: notifications | **One "Push notifications" switch** instead of one switch per type. It turns every type of the user's role on or off together (admins: the admin types too). The database still keeps one value per type (`notification_settings`), so per-type switches can come back without a database change. Not affected: the rejected-suggestion pop-up and the "SMS not sent" notice (always shown). SMS has its own Subscribe / Unsubscribe page (C21). | Decision (Zeann), 8 Dec. Labs (UC13, CLAUDE.md "Notifications") say per-type toggles: update UC13 and wf_09, or go back. |
 | C15 | Crop Calendar: tapping an event | A My Crops event opens the My Crops list (there is no screen for a single entry). A Saved Crops event opens the crop's details. | |
 
 ---
@@ -83,6 +95,11 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | D8 | Missed reminders (backend off at 6 AM) | The scheduler still runs if it starts again within 3 hours. Otherwise missed reminders go out at the next run, with the days counted again. Reminders for a harvest date that has passed are skipped. A crop added after 6 AM on its harvest day gets no "on the date" reminder. |
 | D9 | Weather forecast refresh on demand | A saved forecast younger than 3 hours is reused. Older → a new fetch. If the fetch fails → the last saved one, with its date. |
 | D10 | Storm on Home / Check harvest | "Storm expected [weekday]" uses the first storm hour in the next 3 days. |
+| D12 | SMS length with the team's Cebuano STOP line | Every text is at most 160 characters with the STOP line, and the text before it at most 136. The team's Cebuano STOP line ("Tubaga og STOP aron mohunong", 28 characters) is longer than the English one, so Cebuano texts get at most 131. A longer text is replaced by the short "open the app" text, never split. |
+| D13 | SMS and the push switches | The SMS types are separate from the push switches: someone who turned weather pushes off but keeps weather SMS still gets the text. The "SMS not sent" notice cannot be turned off. The auto-cleared message ("[crop] was removed") has no SMS copy (it is not a reminder). |
+| D14 | Check results by SMS | Planting and harvest check results are texted to subscribers (B11), while their push copy is still not built. The harvest-check text names the My Crops planting date and the estimated harvest date, so a far-off harvest never reads as "harvest now". |
+| D15 | AI models in use (backend/.env) | The free Qwen model on OpenRouter is gone, so OpenRouter now uses free **Gemma** (`google/gemma-4-31b-it:free`) and Google AI Studio uses **`gemini-flash-lite-latest`** (the free Gemma there was overloaded). The models are set in `.env` only; the team should confirm (C20 said Qwen first, Gemma backup). |
+| D16 | Demo mode readings | "Seasonal notification for a chosen season" = the crops whose planting season starts in a chosen **month** (that is how UC11 works). Storm demo alerts go to test users **living in the chosen location**; the season demo goes to every test user, with their own location's forecast (simulated if one is on). Simulating a storm while a demo storm alert is active sends nothing (as with real weather); simulate "Clear" to send the all-clear. SMS texts can now contain "[" and "]" (GSM-7 extension characters, counted as 2 of the 160). |
 | D11 | Pending admin (`access.py`) | A Pending, Declined or Deactivated admin gets farmer features only. Still open: what a Pending admin who never had a farmer account may use. |
 
 ---
@@ -106,6 +123,15 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 - New crop: "New Crop Alert! [crop] is now in SAKA." Admins: "[Admin name] added / edited / hid / unhid [crop]."
 - Two admins editing: "Another admin changed this crop. Please review the latest version."
 - Form errors: "Please check the highlighted details.", "Please fill this in.", "Another crop already has this name."
+- SMS texts (backend `backend/i18n/sms.en.json` / `sms.ceb.json`; the team's `sms.*` texts are used where they exist, the rest need the team's check):
+  - "SAKA: [crop] will be ready to harvest in [N] days ([date])." (missed reminders, not 3 days)
+  - "SAKA: Ready to harvest today: [crops]. Coming soon: [crops]. See the app for more."
+  - "SAKA: The harvest time of [crop] changed. New harvest date: [date]."
+  - "SAKA: Did you harvest [crop]? It will be removed from My Crops in 7 days."
+  - "SAKA: Harvest check for [crop] (planted [date]): [result]. Harvest date: [date]."
+  - Storm alert advice when the crop list is too long: "Harvest mature crops early and protect the rest".
+  - "SAKA test message. SMS alerts are working."
+- SMS Alerts page and Test SMS screen texts (22 new keys, in `docs/translations/cebuano_review.csv`).
 
 ---
 
@@ -114,7 +140,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | # | Item | Now | Full version |
 |---|---|---|---|
 | F1 | Push notifications | Saved and shown in Alerts. The sender and phone registration are ready. | Development build + Expo/EAS project + Firebase (B5). |
-| F2 | SMS | Not sent. | Mock SMS service, then a real gateway (UC10). |
+| F2 | SMS | Real texts through SMSGate (cloud or local) or mock (B8). Simple subscription (B10). | Another number with a verification code, choosing SMS types, the STOP reply (needs SMSGate's webhook, which needs a public HTTPS address for the backend). |
 | F3 | Offline library | The phone keeps a full copy of visible crops, refreshed when online. Saved Crops and My Crops lists are kept on the phone too. | D8 `offline_library` with delta sync, storage numbers and per-crop toggles (UC13). |
 | F4 | "Not enough storage" check | Not done; offline access is always allowed. | Needs `expo-file-system` (ask the team). |
 | F5 | Languages | English screens and messages only. AI plans stay English as decided. | `ceb.json` and Cebuano messages. |
@@ -130,8 +156,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 
 **Use cases still to build:**
 - UC7 Suggest a Crop
-- UC8 AI Planning Assistant
-- UC10 SMS Alerts
+- UC10 SMS Alerts: the rest (see F2)
 - UC14 Master Admin Dashboard, including invite-link admin sign-up
 - UC15 Quick Tour
 - UC16 Usage Statistics (events are already recorded)

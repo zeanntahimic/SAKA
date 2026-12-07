@@ -4,6 +4,8 @@ Jobs so far:
   * 6:00 AM every day: harvest reminders, auto-clear warnings, auto-clear, season check (business/daily_jobs.py).
   * Every hour, on the hour: storm checks (business/storm_alerts.py). Each location is checked every
     3 hours, or every hour while its storm alert is active.
+  * Every 5 minutes: SMS follow-up (business/sms_alerts.py): gateway states, the 30-minute retries
+    that are due, and telling users about texts that failed 3 times.
 Coming with a later use case: the daily statistics totals.
 
 If the backend was off at 6:00 AM, the job still runs when it starts again within 3 hours.
@@ -23,8 +25,9 @@ MISSED_RUN_GRACE_SECONDS = 3 * 60 * 60
 _scheduler: BackgroundScheduler | None = None
 
 
-def start(daily_job, hourly_job) -> None:
-    """daily_job(today) is called at 6:00 AM Philippine time, hourly_job() every hour on the hour."""
+def start(daily_job, hourly_job, sms_job=None) -> None:
+    """daily_job(today) is called at 6:00 AM Philippine time, hourly_job() every hour on the hour,
+    sms_job() every 5 minutes."""
     global _scheduler
     if _scheduler is not None:
         return
@@ -46,6 +49,8 @@ def start(daily_job, hourly_job) -> None:
         coalesce=True,
         misfire_grace_time=30 * 60,
     )
+    if sms_job is not None:
+        _scheduler.add_job(sms_job, trigger="interval", minutes=5, id="sms_follow_up", coalesce=True, max_instances=1)
     _scheduler.start()
     log.info("Scheduler started: daily jobs at 6:00 AM, storm checks every hour (%s)", TIME_ZONE)
 

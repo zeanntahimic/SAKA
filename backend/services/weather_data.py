@@ -7,6 +7,12 @@ screen can show its date ("Using Last Saved Forecast").
 
 The hourly lists start at midnight (Philippine time) of the day the forecast was retrieved, because
 Open-Meteo is asked for `timezone=Asia/Manila`. That is how the hours are matched to dates below.
+
+Demo mode (DEMO_MODE=true in .env, business/demo.py): an admin can simulate the weather of a location.
+The simulated forecast is kept in the backend's memory only (never saved in weather_forecasts) and is
+returned by get_forecast() for that location, so Home and the planting/harvest checks show it too.
+The real scheduled jobs never use it: the storm check calls refresh() and the season check asks for
+real_only. "Reset demo" (or restarting the backend) goes back to Open-Meteo.
 """
 
 from dataclasses import dataclass
@@ -14,6 +20,7 @@ from datetime import date, datetime, timedelta
 
 import httpx
 
+import config
 from data import locations, weather_forecasts
 from services import clock
 
@@ -35,6 +42,7 @@ class Forecast:
     hourly_rain: list[float]        # mm in each hour
     hourly_temperature: list[float]  # °C
     outdated: bool = False          # True = Open-Meteo failed, this is the last saved forecast
+    simulated: bool = False         # True = demo mode, made up by an admin (not Open-Meteo)
 
     @property
     def first_hour(self) -> datetime:
@@ -99,8 +107,30 @@ def fetch_open_meteo(latitude: float, longitude: float) -> dict:
     }
 
 
-def get_forecast(psgc_code: str) -> Forecast:
-    """getNextDays(): the saved forecast if fresh, else a new one; the last saved one if Open-Meteo fails."""
+# Demo mode: simulated forecasts by psgc_code (memory only).
+_simulated: dict[str, Forecast] = {}
+
+
+def simulate(forecast: Forecast) -> None:
+    if not config.DEMO_MODE:
+        raise RuntimeError("Demo mode is off (DEMO_MODE in .env)")
+    _simulated[forecast.psgc_code] = forecast
+
+
+def simulated_forecast(psgc_code: str) -> Forecast | None:
+    return _simulated.get(psgc_code) if config.DEMO_MODE else None
+
+
+def clear_simulations() -> None:
+    _simulated.clear()
+
+
+def get_forecast(psgc_code: str, real_only: bool = False) -> Forecast:
+    """getNextDays(): the saved forecast if fresh, else a new one; the last saved one if Open-Meteo fails.
+    In demo mode, a simulated forecast for this location comes first (unless real_only)."""
+    simulated = None if real_only else simulated_forecast(psgc_code)
+    if simulated is not None:
+        return simulated
     saved = weather_forecasts.latest(psgc_code)
     now = clock.now()
     if saved:

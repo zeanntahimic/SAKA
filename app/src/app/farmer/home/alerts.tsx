@@ -3,7 +3,8 @@
  * with filters All / Weather / Harvest / Season. Tapping one opens its screen (open_target).
  * Harvest reminders (UC5) show here even when the phone cannot get push (Expo Go).
  * Storm alerts, advisories and all-clears (UC12) show under Weather; planting season alerts (UC11) under Season.
- * Coming later: the "We couldn't send your SMS" banner (UC10).
+ * An SMS alert that failed 3 times (UC10) shows as an "SMS not sent" alert and, for 3 days, as the
+ * "We couldn't text you this alert..." banner at the top.
  */
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -46,6 +47,8 @@ const FILTER_OF: Record<string, Filter> = {
 };
 
 const SHOWN = 100;
+const SMS_FAILURE = 'sms failure';
+const BANNER_DAYS = 3;
 
 export default function AlertsScreen() {
   const { t } = useTranslation();
@@ -78,6 +81,10 @@ export default function AlertsScreen() {
   const shown = (items ?? []).filter((item) => filter === 'all' || FILTER_OF[item.notification_type] === filter);
   const today = todayIso();
   const yesterday = addDays(today, -1);
+  const bannerSince = addDays(today, -BANNER_DAYS);
+  const smsFailed = (items ?? []).some(
+    (item) => item.notification_type === SMS_FAILURE && toIsoDate(new Date(item.send_time)) >= bannerSince,
+  );
   const groups: { label: string; items: Notification[] }[] = [];
   for (const item of shown) {
     const day = toIsoDate(new Date(item.send_time));
@@ -98,6 +105,7 @@ export default function AlertsScreen() {
       />
 
       {offline ? <OfflineBanner text={t('common.needsInternet')} /> : null}
+      {smsFailed ? <OfflineBanner text={t('alerts.smsFailedBanner')} /> : null}
 
       {items === null && !offline ? (
         <AppText muted>{t('crops.loading')}</AppText>

@@ -25,7 +25,8 @@ from pydantic import BaseModel, Field
 from access import ADMIN, FARMER, CurrentUser, require
 from business.my_crops import own_entry_or_404
 from business.notifications import notify
-from data import locations, my_crops, notification_settings, saved_crops, users
+from data import locations, my_crops, notification_settings, saved_crops, sms_subscriptions, users
+from services import sms_texts
 
 router = APIRouter(prefix="/settings", tags=["settings"])
 
@@ -52,6 +53,7 @@ def change_location(body: LocationRequest, user: CurrentUser = Depends(require(F
     if location is None:
         raise HTTPException(status_code=400, detail={"code": "invalid_location", "message": "Please choose your city or municipality."})
     users.update(user.user_id, {"psgc_code": body.psgc_code})
+    sms_subscriptions.follow_account(user.user_id, {"psgc_code": body.psgc_code})  # SMS alerts follow the new place
     return {
         "message": LOCATION_CHANGED,
         "location": {k: location[k] for k in ("psgc_code", "province", "city_municipality")},
@@ -98,6 +100,8 @@ def save_preferences(body: PreferencesRequest, user: CurrentUser = Depends(requi
     fields = body.model_dump(exclude_none=True)
     if fields:
         users.update(user.user_id, fields)
+    if body.language:  # SMS alerts follow the app's language
+        sms_subscriptions.follow_account(user.user_id, {"language": sms_texts.language_code(body.language)})
 
 
 # --- Offline Library ------------------------------------------------------------------------------

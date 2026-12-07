@@ -4,20 +4,23 @@
  * then Terms, Privacy Policy and Help. `base` is the role's settings folder ("/farmer/settings" or
  * "/admin/settings"), so the same rows open that role's pages.
  *
- * Notification switches are saved right away. SMS Alerts comes with UC10; until then the row says so.
+ * Notifications is one switch (team decision 8 Dec 2026, instead of one per type): it turns every
+ * push notification type of this role on or off together, saved right away. SMS Alerts (UC10) opens its own page; admins also get
+ * "Test SMS" to check the SMS gateway.
  */
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
-import { apiPatch } from '@/lib/api';
+import { apiGet, apiPatch } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/state/session';
 
 import { AppText } from './AppText';
 import { BasicSettings } from './BasicSettings';
 import { NavRow, RowGroup, SectionLabel, ToggleRow } from './SettingsRows';
+import type { SmsSubscription } from './settings/SmsSettings';
 import { colors, radii, spacing } from './theme';
 
 type NotificationType =
@@ -56,6 +59,8 @@ export function SettingsMenu({ base }: { base: '/farmer/settings' | '/admin/sett
   const { userId, role } = useSession();
   const [account, setAccount] = useState<Account | null>(null);
   const [toggles, setToggles] = useState<Partial<Record<NotificationType, boolean>>>({});
+  const [sms, setSms] = useState<SmsSubscription | null>(null);
+  const [demoMode, setDemoMode] = useState(false); // the backend has demo routes only when DEMO_MODE=true
   const types = role === 'admin' ? [...FARMER_TYPES, ...ADMIN_TYPES] : FARMER_TYPES;
 
   // Read again each time Settings is shown (e.g. after changing the location).
@@ -72,15 +77,20 @@ export function SettingsMenu({ base }: { base: '/farmer/settings' | '/admin/sett
       Promise.resolve(supabase.from('notification_settings').select('*').eq('user_id', userId).maybeSingle()).then(
         ({ data }) => setToggles((data ?? {}) as Partial<Record<NotificationType, boolean>>),
       );
-    }, [userId]),
+      apiGet<SmsSubscription>('/sms/subscription').then(setSms, () => setSms(null));
+      if (role === 'admin') apiGet('/demo/status').then(() => setDemoMode(true), () => setDemoMode(false));
+    }, [userId, role]),
   );
 
   /** Saved right away; if it fails, the switch goes back and the user is told. */
-  function toggle(type: NotificationType, value: boolean) {
-    const before = toggles[type] ?? true;
-    setToggles((current) => ({ ...current, [type]: value }));
-    apiPatch('/settings/notifications', { [type]: value }).catch(() => {
-      setToggles((current) => ({ ...current, [type]: before }));
+  /** One switch for every type of this role. On = every type on (a type turned off earlier counts as off). */
+  const allOn = types.every(([type]) => toggles[type] ?? true);
+  function toggleAll(value: boolean) {
+    const before = toggles;
+    const changes = Object.fromEntries(types.map(([type]) => [type, value])) as Partial<Record<NotificationType, boolean>>;
+    setToggles((current) => ({ ...current, ...changes }));
+    apiPatch('/settings/notifications', changes).catch(() => {
+      setToggles(before);
       Alert.alert(t('common.errorGeneric'));
     });
   }
@@ -102,14 +112,19 @@ export function SettingsMenu({ base }: { base: '/farmer/settings' | '/admin/sett
 
       <SectionLabel text={t('settings.notifications')} />
       <RowGroup>
-        {types.map(([type, label]) => (
-          <ToggleRow key={type} label={t(label)} value={toggles[type] ?? true} onChange={(value) => toggle(type, value)} />
-        ))}
+        <ToggleRow
+          label={t('settings.notif.all')}
+          detail={t(role === 'admin' ? 'settings.notif.allDetailAdmin' : 'settings.notif.allDetail')}
+          value={allOn}
+          onChange={toggleAll}
+        />
         <NavRow
           label={t('settings.smsAlerts')}
-          detail={t('settings.comingLater')}
-          onPress={() => Alert.alert(t('settings.smsAlerts'), t('settings.smsComingSoon'))}
+          detail={sms ? (sms.subscribed ? t('settings.sms.on', { phone: sms.phone_number ?? '' }) : t('settings.sms.off')) : undefined}
+          onPress={() => go('sms')}
         />
+        {role === 'admin' ? <NavRow label={t('settings.smsTest')} onPress={() => go('sms-test')} /> : null}
+        {role === 'admin' && demoMode ? <NavRow label={t('settings.demo')} onPress={() => go('demo')} /> : null}
       </RowGroup>
 
       <SectionLabel text={t('settings.sectionApp')} />

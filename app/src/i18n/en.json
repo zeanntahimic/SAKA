@@ -313,7 +313,15 @@
     "generateNew": "Generate New Plan",
     "planAnother": "Plan Another Crop",
     "forecastDate": "Forecast from {{date}}",
-    "createdAt": "Made on {{date}}"
+    "createdAt": "Made on {{date}}",
+    "planFor": "Plan for",
+    "change": "Change",
+    "inShort": "Your plan in short",
+    "plantOn": "Plant on {{date}}",
+    "expectedHarvest": "Expected harvest: {{date}}",
+    "steps": "Steps",
+    "newPlanForWeather": "New plan for new weather",
+    "intro": "Get a simple planting plan for a crop, based on the weather forecast at your farm."
   },
   "calendar": {
     "title": "Crop Calendar",
@@ -721,6 +729,10 @@
     "checkPlanting": {
       "title": "Check the weather before planting",
       "body": "SAKA compares the next 7 days of weather at your farm with what this crop needs, and tells you if it is a good time to plant. You need a free account."
+    },
+    "aiPlanner": {
+      "title": "Get a planting plan",
+      "body": "SAKA's AI Planner makes a simple plan for this crop: when to plant, what to do, and when to expect harvest, using the weather at your farm. You need a free account."
     }
   },
   "weekdaysShort": [

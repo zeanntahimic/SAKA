@@ -49,7 +49,7 @@ Diagram PNGs in `docs/diagrams/`: `erd.png`, `architecture.png`, `component_tree
 | Data handling | **Supabase** (Postgres, Auth phone OTP, Storage, Row Level Security) | Database from the ERD, roles, crop photos. The Python backend uses `supabase-py` with the **secret key** (`sb_secret_...`, in `backend/.env`); the app uses `supabase-js` with the **publishable key** (`sb_publishable_...`) for simple reads/saves allowed by RLS and the grants in `supabase/migrations/*_grants.sql`. Do not use the legacy anon/service_role keys. Backend runs on Python 3.12 (`backend/.venv`, made with `/opt/homebrew/bin/python3.12`) |
 | Scheduled jobs | **APScheduler** inside the FastAPI service | 6:00 AM reminders, daily season check, storm checks, auto-clear, daily statistics |
 | Weather | **Open-Meteo** forecast API (hourly `wind_speed_10m`, `precipitation`, `temperature_2m`, 7 days, by latitude/longitude, timezone Asia/Manila) | |
-| AI planning | **Gemini API** (Google AI Studio free tier, `google-genai` Python SDK), called only from the backend | The team said "the built-in AI" — **confirm with the team; swap the provider in `services/ai_planning.py` only** |
+| AI planning | **Qwen** via OpenRouter free models (first) and **Gemma** via Google AI Studio (backup when Qwen fails or hits its daily limit), called only from the backend with `httpx` (both use the OpenAI chat format; no extra library) | Team decision 7 Dec 2026. Keys and model names in `backend/.env` (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `GOOGLE_AI_API_KEY`, `GOOGLE_AI_MODEL`); change the provider in `services/ai_planning_connector.py` only |
 | Offline | **expo-sqlite** | Offline crop library, Saved Crops, My Crops, calendar dates |
 | Push | **Expo Notifications** (Expo push service, called from the backend) | Needs a development build: Expo Go on Android has no push since SDK 53 (team decision 6 Dec 2026: Alerts screen until then) |
 | SMS | **Mock SMS service** for the demo (writes to `sms_messages` and logs). Lab 11 names an **Android-to-SIM SMS gateway** for the prototype; add it behind the same `SmsService` interface later | |
@@ -461,7 +461,7 @@ Lab 12 components (one Lucid page each, pages 83–110) and what they must do:
 - **Harvest Notification (UC5)** has no dedicated screen: it shows as push notifications and entries in the Alerts screen.
 - Guest home, Offline Library settings, Admin/Master Admin Statistics report download, Help/Terms pages, and Change Log undo dialog are described in the labs but not fully drawn: build them in the same style as the wireframes.
 - Values still not decided: real `max_rainfall` values (placeholders now), Rice's ideal minimum temperature, and a check of the new crops' Filipino/Cebuano names. Caution thresholds and Cebu season months are decided (see section 5). Put them in a `config` table / settings file and **ask the team**; do not guess silently.
-- AI provider: assumed Gemini (team said "the built-in AI"). Confirm before wiring keys.
+- ~~AI provider~~: decided 7 Dec 2026, Qwen (OpenRouter) first, Gemma (Google AI Studio) as backup.
 - The old Figma draft shows a "four-day forecast" on the homepage; the rule engine uses a **7-day** forecast. Show what the wireframe shows, but compute with 7 days.
 
 ## 11. Build order (team decision, 5 Dec 2026: MVP first)
@@ -490,7 +490,7 @@ MVP shortcuts: seed crops and the Master Admin (and MVP admin accounts) with SQL
 
 11. ~~UC13 Settings~~ (code done 6 Dec 2026: backend `business/settings.py` (`/settings/location`, `/preferences`, `/notifications`, `/offline/...`, `/profile` (admins, Master Admins notified), `DELETE /settings/account`), `data/saved_crops.py`, tests `test_settings_api.py`; app `components/SettingsMenu.tsx`, `SettingsRows.tsx`, `components/settings/` (Location, OfflineLibrary, Account, Profile), routes `farmer/settings/`, `admin/settings/`, `guest/settings.tsx`, `info/[page].tsx`; `lib/phoneStorage.ts` (uses `expo-file-system`, installed with approval)). Team decisions 6 Dec 2026: SMS Alerts row "coming later" until UC10; Change phone number later; Terms / Privacy / Help are placeholder pages until the team writes them. Details in `docs/changes-from-labs.md` C17–C19.
 
-**Next** (reuse what the MVP builds): UC8 AI Planning Assistant.
+12. ~~UC8 AI Planning Assistant~~ (code done 7 Dec 2026: `backend/services/ai_planning_connector.py` (AI Planning Connector: Qwen first, Gemma backup, checks the answer), `business/ai_planning.py` (`POST /plans` generate or replace, `GET /plans`, `GET /plans/{id}`; 7-day forecast, last saved one if Open-Meteo fails; expected harvest = planting date + days_to_harvest; usage event "planting plan"), `data/planting_plans.py`, tests `test_ai_planning.py` (AI faked); app `lib/plans.ts`, Planner tab `farmer/planner/` (list, and `plan.tsx` = wf_06), `components/PlanButton.tsx` ("Generate Planting Plan" on crop details)). Details in `docs/changes-from-labs.md` C20. Not tested live yet: needs the two free keys in `backend/.env`.
 
 **Last:** UC10 SMS Alerts (needs a real gateway; mocked until then), UC7 Suggest a Crop, UC14 Master Admin Dashboard (incl. invite-link admin sign-up), UC15 Quick Tour, UC16 Crop Usage Statistics. Then polish: Cebuano strings, Large text, offline banners, exact messages from section 5.
 

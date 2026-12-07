@@ -1,6 +1,6 @@
 /**
  * Farmer tabs (wireframes: Home, Crops, My Crops, Planner, Settings).
- * Planner (UC8) is added after the MVP.
+ * Planner = AI Planning Assistant (UC8).
  */
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +25,10 @@ export default function FarmerTabs() {
       <NativeTabs.Trigger name="my-crops">
         <NativeTabs.Trigger.Label>{t('nav.myCrops')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="list.bullet" md="potted_plant" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="planner">
+        <NativeTabs.Trigger.Label>{t('nav.aiPlanner')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="list.bullet.clipboard" md="event_note" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings">
         <NativeTabs.Trigger.Label>{t('nav.settings')}</NativeTabs.Trigger.Label>

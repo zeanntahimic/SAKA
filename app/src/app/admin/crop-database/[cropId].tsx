@@ -1,5 +1,6 @@
 /**
  * Add or edit a crop (UC6, wireframe wf_19). cropId "new" = Add crop.
+ * Also used by "Approve and add" on a crop request (UC7, route admin/requests/add).
  * Fields follow the labs (CLAUDE.md "Crops"), not the wireframe's min/max days: one days_to_harvest.
  * The backend checks everything (backend/business/crops.py) and names the wrong fields; they are
  * highlighted here. If another admin saved the crop first, the latest version is loaded to review.
@@ -102,9 +103,12 @@ function toBody(form: Form) {
 
 export default function EditCropScreen() {
   const { t } = useTranslation();
-  const { cropId } = useLocalSearchParams<{ cropId: string }>();
-  const isNew = cropId === 'new';
-  const [form, setForm] = useState<Form>(EMPTY);
+  // Also opened as admin/requests/add ("Approve and add", UC7): no cropId, the suggested name and the
+  // suggestions it answers come as params; they are approved when the crop is saved.
+  const { cropId, name, suggestionIds } = useLocalSearchParams<{ cropId?: string; name?: string; suggestionIds?: string }>();
+  const isNew = cropId === 'new' || cropId === undefined;
+  const fromSuggestion = (suggestionIds ?? '').split(',').map(Number).filter((id) => id > 0);
+  const [form, setForm] = useState<Form>(name ? { ...EMPTY, name_english: name } : EMPTY);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
   const [loading, setLoading] = useState(!isNew);
   const [busy, setBusy] = useState(false);
@@ -139,7 +143,7 @@ export default function EditCropScreen() {
     setError(null);
     setFieldErrors({});
     try {
-      if (isNew) await apiPost('/crops', toBody(form));
+      if (isNew) await apiPost('/crops', { ...toBody(form), suggestion_ids: fromSuggestion });
       else await apiPatch(`/crops/${cropId}`, { ...toBody(form), last_updated: lastUpdated });
       router.back();
       return;
@@ -154,6 +158,8 @@ export default function EditCropScreen() {
         setForm(toForm(latest));
         setLastUpdated(latest.last_updated);
         Alert.alert(problem.message);
+      } else if (problem.code === 'already_reviewed') {
+        setError(t('admin.alreadyReviewed')); // another admin rejected or approved the suggestion first
       } else {
         setFieldErrors((problem.details.fields as Record<string, string>) ?? {});
         setError(problem.message); // "Crop already exists." or "Please check the highlighted details."
@@ -177,6 +183,7 @@ export default function EditCropScreen() {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Screen>
         <BackHeader title={isNew ? t('admin.addCrop') : t('admin.editCrop')} />
+        {fromSuggestion.length > 0 ? <AppText muted>{t('admin.approvingSuggestion', { crop: name ?? '' })}</AppText> : null}
 
         <TextField label={t('admin.field.name_english')} value={form.name_english} onChangeText={(v) => set('name_english', v)} error={fieldError('name_english')} />
         <TextField label={t('admin.field.name_filipino')} value={form.name_filipino} onChangeText={(v) => set('name_filipino', v)} error={fieldError('name_filipino')} />

@@ -15,6 +15,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 import config
 
@@ -29,6 +30,7 @@ from business import (
     settings,
     sms_alerts,
     storm_alerts,
+    suggestions,
     usage,
     weather_recommendation,
 )
@@ -47,6 +49,14 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="SAKA backend", lifespan=lifespan)
+# The app's browser version (Expo web on port 8081, e.g. Safari on an iPhone on the same Wi-Fi)
+# may call the backend. Only this computer and local-network addresses are allowed, not the internet.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):8081",
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 app.include_router(auth.router)
 app.include_router(usage.router)
 app.include_router(my_crops.router)
@@ -55,6 +65,7 @@ app.include_router(notifications.router)
 app.include_router(crops.router)
 app.include_router(settings.router)
 app.include_router(ai_planning.router)
+app.include_router(suggestions.router)
 app.include_router(sms_alerts.router)
 app.include_router(sms_alerts.admin_router)
 # Demo mode (showcase): only when DEMO_MODE=true; otherwise every /demo route answers 404 and is not listed in /docs.

@@ -589,3 +589,13 @@ settings.profileSaved,Profile saved.,Natipig ang profile.,,,yes
 settings.profileNote,The SAKA team (Master Admin) is told when you change your profile.,Pahibaw-on ang SAKA team (Master Admin) kon usbon nimo ang imong profile.,,,yes
 settings.offline.whenSaving,When I save a crop,Kon magtipig ko og tanom,,,yes
 settings.offline.noCrops,No crops in Saved Crops or My Crops yet.,Wala pay tanom sa Gi-save nga Tanom o Akong mga Tanom.,,,yes
+ai.planFor,Plan for,Plano para sa,,,yes
+ai.change,Change,Usba,,,yes
+ai.inShort,Your plan in short,Mubo nga plano,,,yes
+ai.plantOn,Plant on {{date}},Itanom sa {{date}},,,yes
+ai.expectedHarvest,Expected harvest: {{date}},Gidahom nga ani: {{date}},,,yes
+ai.steps,Steps,Mga lakang,,,yes
+ai.newPlanForWeather,New plan for new weather,Bag-ong plano para sa bag-ong panahon,,,yes
+ai.intro,"Get a simple planting plan for a crop, based on the weather forecast at your farm.",Pagkuha og simple nga plano sa pagtanom base sa forecast sa panahon sa imong uma.,,,yes
+accountOnly.aiPlanner.title,Get a planting plan,Pagkuha og plano sa pagtanom,,,yes
+accountOnly.aiPlanner.body,"SAKA's AI Planner makes a simple plan for this crop: when to plant, what to do, and when to expect harvest, using the weather at your farm. You need a free account.","Ang AI Planner sa SAKA mohimo og simple nga plano para niini nga tanom: kanus-a itanom, unsay buhaton, ug kanus-a gidahom ang ani, base sa panahon sa imong uma. Kinahanglan nimo og libre nga account.",,,yes

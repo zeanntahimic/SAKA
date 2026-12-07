@@ -64,6 +64,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | C17 | wf_09 Settings | One screen in the CLAUDE.md order: account card, Notifications (switches saved right away), SMS Alerts, My Location, Offline Library, Language, Text Size, Account, Terms / Privacy / Help. Account, My Location and Offline Library open their own pages. Guests get Language, Text Size and Terms / Privacy / Help (button on the guest crop list). | Built 6 Dec. |
 | C18 | Settings: parts left for later | SMS Alerts row says "Coming in a later update" (UC10). Change phone number is shown but cannot be opened yet. Terms, Privacy Policy and Help are placeholder pages until the team writes them. "Replay Quick Tour" comes with UC15. | Team decisions (Zeann), 6 Dec. |
 | C19 | Offline Library | Storage used = everything SAKA keeps on the phone; free space from `expo-file-system` (installed 6 Dec, approved). A crop switched off (in Saved Crops or My Crops, and not on in the other) is taken out of the crop copy on the phone. "Remove all" switches every crop off; the lists and calendar dates stay. Crops that are in neither list stay in the phone copy for offline search (MVP simplification). | |
+| C20 | AI Planning Assistant: provider and plan format | AI = **Qwen on OpenRouter** (free models), with **Gemma on Google AI Studio** as automatic backup when Qwen fails or its daily free limit is used up; both called with `httpx`, no new library. Keys and model names in `backend/.env`. `planting_plans.plan_text` holds the plan as JSON (summary, planting date, dated steps) so the app can draw the wf_06 timeline without a new column. The expected harvest date is computed by SAKA (planting date + days_to_harvest), not by the AI. One saved plan per farmer and crop. | Decision (loui), 7 Dec. |
 | C15 | Crop Calendar: tapping an event | A My Crops event opens the My Crops list (there is no screen for a single entry). A Saved Crops event opens the crop's details. | |
 
 ---
@@ -145,5 +146,5 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 - Cool-weather crops (Pechay 18–22 °C, Lettuce, Cabbage, Carrot, Potato, Tomato) need checking: every forecast day in Cebu is 25–31 °C, so their planting check is never "Recommended".
 - A native speaker's check of the Filipino/Cebuano names of the 16 crops added 7 Dec 2026 (list in `supabase/seed.sql`).
 - One Master Admin account per team member.
-- The AI provider (Gemini assumed).
+- ~~The AI provider (Gemini assumed).~~ Decided 7 Dec: Qwen (OpenRouter) with Gemma (Google AI Studio) as backup, see C20.
 - An English "How to grow" text, if wanted (the ERD has only `description_cebuano`).

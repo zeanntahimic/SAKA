@@ -12,16 +12,8 @@ export function useKeyboardOpen(): boolean {
 
   useEffect(() => {
     if (Platform.OS !== 'android') return;
-    // TEMPORARY debug logs (remove after testing).
-    console.log('[keyboard] listening, Android version', Platform.Version);
-    const shown = Keyboard.addListener('keyboardDidShow', () => {
-      console.log('[keyboard] opened -> hiding tab bar');
-      setOpen(true);
-    });
-    const hidden = Keyboard.addListener('keyboardDidHide', () => {
-      console.log('[keyboard] closed -> showing tab bar');
-      setOpen(false);
-    });
+    const shown = Keyboard.addListener('keyboardDidShow', () => setOpen(true));
+    const hidden = Keyboard.addListener('keyboardDidHide', () => setOpen(false));
     return () => {
       shown.remove();
       hidden.remove();

@@ -25,6 +25,7 @@ HARVESTED = "harvested"
 REMOVED = "removed"
 AUTO_CLEARED = "auto-cleared"
 WEATHER_CHECK = "weather check"  # business/weather_recommendation.py
+PLANTING_PLAN = "planting plan"  # business/ai_planning.py
 CROP_EVENTS = {CROP_VIEW, SAVE}  # events about one crop: crop_id needed, no search text
 
 MAX_SEARCH_TEXT = 60

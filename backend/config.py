@@ -20,5 +20,12 @@ SUPABASE_SECRET_KEY = _required("SUPABASE_SECRET_KEY")
 # Used only for one-time Supabase Auth calls (sending and checking phone codes).
 SUPABASE_PUBLISHABLE_KEY = _required("SUPABASE_PUBLISHABLE_KEY")
 
+# AI Planning Connector (UC8). Optional: without a key that AI service is skipped.
+# Qwen on OpenRouter is tried first; Gemma on Google AI Studio is the backup (team decision 7 Dec 2026).
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL") or "qwen/qwen3-14b:free"
+GOOGLE_AI_API_KEY = os.getenv("GOOGLE_AI_API_KEY", "")
+GOOGLE_AI_MODEL = os.getenv("GOOGLE_AI_MODEL") or "gemma-4-31b-it"
+
 # Everything in SAKA runs on Philippine time (CLAUDE.md section 3).
 TIME_ZONE = "Asia/Manila"

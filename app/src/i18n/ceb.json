@@ -313,7 +313,15 @@
     "generateNew": "Paghimo og Bag-ong Plano",
     "planAnother": "Planohi ang Laing Tanom",
     "forecastDate": "Forecast gikan sa {{date}}",
-    "createdAt": "Gihimo niadtong {{date}}"
+    "createdAt": "Gihimo niadtong {{date}}",
+    "planFor": "Plano para sa",
+    "change": "Usba",
+    "inShort": "Mubo nga plano",
+    "plantOn": "Itanom sa {{date}}",
+    "expectedHarvest": "Gidahom nga ani: {{date}}",
+    "steps": "Mga lakang",
+    "newPlanForWeather": "Bag-ong plano para sa bag-ong panahon",
+    "intro": "Pagkuha og simple nga plano sa pagtanom base sa forecast sa panahon sa imong uma."
   },
   "calendar": {
     "title": "Kalendaryo sa Pananom",
@@ -721,6 +729,10 @@
     "checkPlanting": {
       "title": "Susiha ang panahon sa dili pa magtanom",
       "body": "Ikumpara sa SAKA ang panahon sa imong umahan sa sunod 7 ka adlaw sa gikinahanglan niini nga tanom, ug isulti kon maayo ba nga panahon sa pagtanom. Kinahanglan nimo og libre nga account."
+    },
+    "aiPlanner": {
+      "title": "Pagkuha og plano sa pagtanom",
+      "body": "Ang AI Planner sa SAKA mohimo og simple nga plano para niini nga tanom: kanus-a itanom, unsay buhaton, ug kanus-a gidahom ang ani, base sa panahon sa imong uma. Kinahanglan nimo og libre nga account."
     }
   },
   "weekdaysShort": [

@@ -22,6 +22,7 @@ import { useSettings } from '@/state/settings';
 import { AppText } from './AppText';
 import { PlantedButton } from './PlantedButton';
 import { PlantingCheckCard } from './PlantingCheckCard';
+import { PlanButton } from './PlanButton';
 import { SaveButton } from './SaveButton';
 import { cardShadow, colors, headerGradient, minTouchSize, radii, radius, spacing } from './theme';
 
@@ -109,6 +110,8 @@ export function CropDetails({ cropId }: { cropId: number }) {
           </View>
 
           <PlantingCheckCard crop={crop} />
+
+          <PlanButton cropId={crop.crop_id} />
 
           <View style={styles.card}>
             <AppText>

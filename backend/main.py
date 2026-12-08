@@ -29,6 +29,7 @@ from business import (
     notifications,
     settings,
     sms_alerts,
+    statistics,
     storm_alerts,
     suggestions,
     usage,
@@ -66,6 +67,7 @@ app.include_router(crops.router)
 app.include_router(settings.router)
 app.include_router(ai_planning.router)
 app.include_router(suggestions.router)
+app.include_router(statistics.router)
 app.include_router(sms_alerts.router)
 app.include_router(sms_alerts.admin_router)
 # Demo mode (showcase): only when DEMO_MODE=true; otherwise every /demo route answers 404 and is not listed in /docs.

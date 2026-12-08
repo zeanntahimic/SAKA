@@ -5,7 +5,7 @@
  *   guest        -> src/app/guest/   (no account)
  *   farmer       -> src/app/farmer/  (farmers, and admins who are not Active)
  *   admin        -> src/app/admin/   (admins with admin_status = 'Active')
- *   master_admin -> no screens in the MVP yet
+ *   master_admin -> src/app/master-admin/ (Statistics for now; the dashboard comes with UC14)
  */
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
@@ -108,9 +108,9 @@ export function homeFor(role: AppRole) {
       return '/farmer/home' as const;
     case 'admin':
       return '/admin/crop-database' as const;
+    case 'master_admin':
+      return '/master-admin/statistics' as const;
     case 'guest':
       return '/guest/login' as const;
-    default:
-      return null; // master_admin: no screens in the MVP yet
   }
 }

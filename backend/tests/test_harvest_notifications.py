@@ -128,8 +128,10 @@ def test_daily_run_does_all_jobs(fakes, monkeypatch):
     monkeypatch.setattr(my_crops, "delete", lambda entry_id: None)
     monkeypatch.setattr(usage_events, "add", lambda **event: None)
     monkeypatch.setattr(daily_jobs.season_check, "update_season_periods", lambda day: 0)
+    monkeypatch.setattr(daily_jobs.statistics, "update_daily_totals", lambda day: 0)
     assert daily_jobs.run(TODAY) == {
         "harvest_reminders": 1, "auto_clear_warnings": 1, "auto_cleared": 1, "season_alerts": 0, "season_periods_added": 0,
+        "usage_totals_saved": 0,
     }
     assert [row["notification_type"] for row in fakes.saved] == ["harvest reminder", "auto-clear warning", "auto-cleared"]
     assert fakes.saved[-1]["message"] == "White corn was removed from My Crops."

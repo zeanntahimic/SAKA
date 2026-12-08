@@ -106,3 +106,20 @@ def test_user_ids() -> list[str]:
     """Demo mode: the users whose SMS subscription is marked is_test (set by the team in the SQL Editor)."""
     rows = get_client().table(TABLE).select("user_id").eq("is_test", True).not_.is_("user_id", "null").execute().data
     return sorted({row["user_id"] for row in rows})
+
+
+def active_count_by_location() -> dict[str, int]:
+    """How many active SMS subscriptions each location (psgc_code) has. Totals only, for statistics (UC16)."""
+    counts: dict[str, int] = {}
+    done = 0
+    while True:
+        page = (
+            get_client().table(TABLE).select("psgc_code").eq("is_active", True)
+            .order("subscription_id").range(done, done + 999).execute().data
+        )
+        for row in page:
+            if row["psgc_code"]:
+                counts[row["psgc_code"]] = counts.get(row["psgc_code"], 0) + 1
+        done += len(page)
+        if len(page) < 1000:
+            return counts

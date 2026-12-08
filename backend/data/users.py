@@ -87,3 +87,19 @@ def newest_accounts(limit: int = 50) -> list[dict]:
         .execute()
         .data
     )
+
+def count_by_location() -> dict[str, int]:
+    """How many farmers and admins have each location (psgc_code). Totals only, for statistics (UC16)."""
+    counts: dict[str, int] = {}
+    done = 0
+    while True:  # Supabase returns at most 1000 rows per request
+        page = (
+            get_client().table("users").select("psgc_code").in_("role", ["farmer", "admin"])
+            .order("user_id").range(done, done + 999).execute().data
+        )
+        for row in page:
+            if row["psgc_code"]:
+                counts[row["psgc_code"]] = counts.get(row["psgc_code"], 0) + 1
+        done += len(page)
+        if len(page) < 1000:
+            return counts

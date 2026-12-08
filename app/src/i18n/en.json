@@ -665,7 +665,36 @@
     "downloadReport": "Download report",
     "mostViewed": "Most viewed crops",
     "mostPlanted": "Most planted crops",
-    "noResultSearches": "Searches with no results"
+    "noResultSearches": "Searches with no results",
+    "period": "Period",
+    "place": "City or municipality",
+    "allCebu": "All Cebu",
+    "updated": "Totals updated {{date}}",
+    "cropViews": "Crop views",
+    "inMyCrops": "In My Crops",
+    "plansMade": "Plans made",
+    "weatherChecks": "Weather checks",
+    "none": "None for this period.",
+    "considerAdding": "Consider adding these crops",
+    "farmersPerPlace": "Farmers and SMS subscribers",
+    "farmers": "Farmers",
+    "smsSubscribers": "SMS subscribers",
+    "cropTable": "Crops",
+    "cropTableHint": "Tap a crop to see its details.",
+    "cropDetailsHint": "Opens this crop's statistics",
+    "cropDetails": "Crop statistics",
+    "views": "Views",
+    "savedNow": "In Saved Crops",
+    "myCropsNow": "In My Crops now",
+    "planted": "Times planted",
+    "harvested": "Harvested",
+    "removed": "Removed",
+    "autoCleared": "Auto-cleared",
+    "plans": "Planting plans",
+    "chooseFormat": "PDF is for reading and sharing with partners. CSV is for spreadsheets.",
+    "pdf": "PDF",
+    "csv": "CSV",
+    "privacyNote": "Totals only, no names or phone numbers. Counts from 1 to 4 show as \"fewer than 5\"."
   },
   "app": {
     "subtitle": "Your farm's planting partner",
@@ -680,13 +709,15 @@
   },
   "tabs": {
     "crops": "Crops",
-    "requests": "Requests"
+    "requests": "Requests",
+    "stats": "Stats"
   },
   "placeholder": {
     "comingSoon": "This screen is being built."
   },
   "masterAdmin": {
-    "notInMvp": "The Master Admin dashboard is not part of the MVP yet."
+    "notInMvp": "The Master Admin dashboard is not part of the MVP yet.",
+    "badge": "MASTER ADMIN · SAKA TEAM"
   },
   "errors": {
     "invalid_phone": "Please enter a valid, registered mobile number",

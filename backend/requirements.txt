@@ -7,3 +7,4 @@ python-dotenv==1.2.4      # reads the keys from .env
 pytest==9.2.0             # runs the tests
 httpx==0.28.1             # FastAPI test client; also calls Open-Meteo and the Expo push service
 apscheduler==3.11.3       # Scheduler: the 6:00 AM daily jobs (UC5)
+reportlab==5.1.3         # Report Service: statistics as PDF (UC16)

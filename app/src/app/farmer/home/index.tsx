@@ -40,6 +40,12 @@ const plantingAdvice: Record<WeatherLevel, { key: string; tone: 'green' | 'orang
 
 const MY_CROPS_SHOWN = 3;
 
+const ADMIN_STATUS_NOTE = {
+  Pending: 'adminSignup.waiting',
+  Declined: 'adminSignup.declined',
+  Deactivated: 'adminSignup.deactivated',
+} as const;
+
 export default function FarmerHomeScreen() {
   const { t } = useTranslation();
   const { language } = useSettings();
@@ -66,7 +72,7 @@ export default function FarmerHomeScreen() {
   useFocusEffect(loadWeather);
 
   // The count on the bell, updated each time Home is shown (e.g. after coming back from Alerts).
-  const { userId } = useSession();
+  const { userId, adminStatus } = useSession();
   const [newAlerts, setNewAlerts] = useState(0);
   useFocusEffect(
     useCallback(() => {
@@ -103,6 +109,13 @@ export default function FarmerHomeScreen() {
           />
         </View>
       </View>
+
+      {/* An admin who is not Active uses the farmer screens; tell them why (UC14). */}
+      {adminStatus && adminStatus !== 'Active' ? (
+        <Card>
+          <AppText>{t(ADMIN_STATUS_NOTE[adminStatus])}</AppText>
+        </Card>
+      ) : null}
 
       {weather ? (
         <HomeWeatherCard weather={weather} />

@@ -97,7 +97,27 @@
     "prc": "PRC number (optional)",
     "responsibility": "I will keep crop information accurate and up to date.",
     "waiting": "Your account is waiting for approval from the SAKA team.",
-    "declined": "Your admin request was declined. You can still use SAKA as a farmer."
+    "declined": "Your admin request was declined. You can still use SAKA as a farmer.",
+    "haveInvite": "I have an admin invite",
+    "pasteHelp": "Paste the invite link you got from the SAKA Master Admin. You can paste the whole message.",
+    "inviteLink": "Invite link",
+    "pasteFirst": "Please paste your invite link.",
+    "continue": "Continue",
+    "expiredTitle": "This invite link has expired",
+    "expiredBody": "Invite links only work for 7 days. Ask the Master Admin to send you a new one.",
+    "sent": "Sent",
+    "expired": "Expired",
+    "backToLogIn": "Back to Log In",
+    "invited": "You're invited as an admin",
+    "fromMaster": "From the SAKA Master Admin",
+    "expiresIn_one": "Link expires in 1 day",
+    "expiresIn_other": "Link expires in {{count}} days",
+    "affOtherLabel": "Your affiliation",
+    "location": "Your location",
+    "pushAlerts": "Send me admin notifications",
+    "pushAlertsHint": "Crop changes, undone changes and new crop suggestions",
+    "nextSteps": "Next, we'll send a code to your number. The Master Admin then checks your details before you can manage crops.",
+    "deactivated": "Your admin access was removed by the SAKA team. You can still use SAKA as a farmer."
   },
   "nav": {
     "home": "Home",
@@ -656,6 +676,39 @@
       "pending": "Pending",
       "declined": "Declined",
       "deactivated": "Deactivated"
+    },
+    "adminControl": "Admin Control",
+    "verifyCount": "Verify ({{count}})",
+    "admins": "Admins",
+    "invites": "Invites",
+    "sendInviteLink": "Send admin invite link",
+    "waiting": "Waiting for verification",
+    "recentChanges": "Recent changes",
+    "noChanges": "No crop changes yet.",
+    "noAdmins": "No admin accounts yet.",
+    "noInvites": "No invite links yet.",
+    "inviteMessage": "You are invited to be a SAKA admin. Open the SAKA app, tap \"I have an admin invite\" on the Log In screen, and paste this link. It works once, for 7 days.",
+    "declineTitle": "Decline {{name}}?",
+    "declineBody": "They won't get admin access. You can send a new invite later.",
+    "wasFarmer": "already a farmer in SAKA",
+    "deactivateTitle": "Deactivate {{name}}?",
+    "cancelLinkTitle": "Cancel this invite link?",
+    "cancelLinkBody": "The link will stop working. You can send a new one later.",
+    "cancelLink": "Cancel link",
+    "shareAgain": "Share again",
+    "expiresIn_one": "expires in 1 day",
+    "expiresIn_other": "expires in {{count}} days",
+    "sentOn": "sent {{date}}",
+    "inviteFor": "Invite link for {{name}}",
+    "inviteNewAdmin": "Invite link for a new admin",
+    "undone": "Undone",
+    "action": {
+      "add": "{{admin}} added {{crop}}",
+      "edit": "{{admin}} edited {{crop}}",
+      "hide": "{{admin}} hid {{crop}}",
+      "unhide": "{{admin}} unhid {{crop}}",
+      "delete": "{{admin}} deleted {{crop}}",
+      "undo": "{{admin}} undid a change to {{crop}}"
     }
   },
   "stats": {
@@ -714,7 +767,8 @@
   "tabs": {
     "crops": "Crops",
     "requests": "Requests",
-    "stats": "Stats"
+    "stats": "Stats",
+    "adminControl": "Admin Control"
   },
   "placeholder": {
     "comingSoon": "This screen is being built."
@@ -734,7 +788,17 @@
     "sms_failed": "We couldn't send the code. Please try again.",
     "network": "Can't reach SAKA. Check your internet connection and try again.",
     "unknown": "Something went wrong. Please try again.",
-    "already_subscribed": "This number is already subscribed."
+    "already_subscribed": "This number is already subscribed.",
+    "invite_invalid": "This invite link is invalid, expired, or already used.",
+    "invite_expired": "This invite link has expired.",
+    "already_admin": "This number already has an admin account.",
+    "invalid_details": "Please check the highlighted details.",
+    "crop_gone": "This crop is no longer in the database, so this change cannot be undone.",
+    "crop_exists": "Another crop now uses this name, so this change cannot be undone.",
+    "already_undone": "This change was already undone.",
+    "cannot_undo_undo": "An undo cannot be undone.",
+    "wrong_admin_status": "This admin account was already changed. The list was updated.",
+    "invite_not_unused": "Only unused invite links can be cancelled."
   },
   "crops": {
     "searchLabel": "Search crops",

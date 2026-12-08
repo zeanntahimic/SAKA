@@ -97,7 +97,27 @@
     "prc": "PRC number (opsyonal)",
     "responsibility": "Akong atimanon nga sakto ug bag-o ang impormasyon sa mga tanom.",
     "waiting": "Naghulat pa sa pag-aprobar sa SAKA team ang imong account.",
-    "declined": "Wala na-aprobahan ang imong hangyo nga mahimong admin. Magamit gihapon nimo ang SAKA isip mag-uuma."
+    "declined": "Wala na-aprobahan ang imong hangyo nga mahimong admin. Magamit gihapon nimo ang SAKA isip mag-uuma.",
+    "haveInvite": "Naa koy admin invite",
+    "pasteHelp": "I-paste ang invite link nga imong nadawat gikan sa SAKA Master Admin. Mahimo nimong i-paste ang tibuok mensahe.",
+    "inviteLink": "Invite link",
+    "pasteFirst": "Palihug i-paste ang imong invite link.",
+    "continue": "Padayon",
+    "expiredTitle": "Expired na kini nga invite link",
+    "expiredBody": "Ang invite link magamit lang sulod sa 7 ka adlaw. Pangayo og bag-o sa Master Admin.",
+    "sent": "Gipadala",
+    "expired": "Na-expire",
+    "backToLogIn": "Balik sa Log In",
+    "invited": "Gi-imbitar ka isip admin",
+    "fromMaster": "Gikan sa SAKA Master Admin",
+    "expiresIn_one": "Mo-expire ang link sulod sa 1 ka adlaw",
+    "expiresIn_other": "Mo-expire ang link sulod sa {{count}} ka adlaw",
+    "affOtherLabel": "Imong kauban nga grupo",
+    "location": "Imong lugar",
+    "pushAlerts": "Padalhi ko og mga pahibalo sa admin",
+    "pushAlertsHint": "Kausaban sa tanom, nabawi nga kausaban, ug bag-ong sugyot nga tanom",
+    "nextSteps": "Sunod, magpadala kami og code sa imong numero. Susihon dayon sa Master Admin ang imong detalye una ka makadumala sa mga tanom.",
+    "deactivated": "Gitangtang sa SAKA team ang imong admin access. Magamit pa nimo ang SAKA isip mag-uuma."
   },
   "nav": {
     "home": "Panid",
@@ -656,6 +676,39 @@
       "pending": "Naghulat",
       "declined": "Wala gidawat",
       "deactivated": "Gi-deactivate"
+    },
+    "adminControl": "Pagdumala sa Admin",
+    "verifyCount": "I-verify ({{count}})",
+    "admins": "Mga Admin",
+    "invites": "Mga Invite",
+    "sendInviteLink": "Ipadala ang invite link sa admin",
+    "waiting": "Naghulat nga ma-verify",
+    "recentChanges": "Bag-ong mga kausaban",
+    "noChanges": "Wala pay kausaban sa mga tanom.",
+    "noAdmins": "Wala pay admin account.",
+    "noInvites": "Wala pay invite link.",
+    "inviteMessage": "Gi-imbitar ka nga mahimong admin sa SAKA. Ablihi ang SAKA app, i-tap ang \"Naa koy admin invite\" sa Log In, ug i-paste kini nga link. Magamit kini kausa, sulod sa 7 ka adlaw.",
+    "declineTitle": "Dili dawaton si {{name}}?",
+    "declineBody": "Dili siya makagamit sa admin. Makapadala ka og bag-ong invite unya.",
+    "wasFarmer": "mag-uuma na sa SAKA",
+    "deactivateTitle": "I-deactivate si {{name}}?",
+    "cancelLinkTitle": "Kanselahon ba kini nga invite link?",
+    "cancelLinkBody": "Dili na magamit ang link. Makapadala ka og bag-o unya.",
+    "cancelLink": "Kanselahon ang link",
+    "shareAgain": "Ipadala pag-usab",
+    "expiresIn_one": "mo-expire sulod sa 1 ka adlaw",
+    "expiresIn_other": "mo-expire sulod sa {{count}} ka adlaw",
+    "sentOn": "gipadala {{date}}",
+    "inviteFor": "Invite link para kang {{name}}",
+    "inviteNewAdmin": "Invite link para sa bag-ong admin",
+    "undone": "Nabawi",
+    "action": {
+      "add": "Gidugang ni {{admin}} ang {{crop}}",
+      "edit": "Giusab ni {{admin}} ang {{crop}}",
+      "hide": "Gitago ni {{admin}} ang {{crop}}",
+      "unhide": "Gipakita pag-usab ni {{admin}} ang {{crop}}",
+      "delete": "Gipapas ni {{admin}} ang {{crop}}",
+      "undo": "Gibawi ni {{admin}} ang kausaban sa {{crop}}"
     }
   },
   "stats": {
@@ -714,7 +767,8 @@
   "tabs": {
     "crops": "Mga Tanom",
     "requests": "Mga Hangyo",
-    "stats": "Stats"
+    "stats": "Stats",
+    "adminControl": "Pagdumala sa Admin"
   },
   "placeholder": {
     "comingSoon": "Gihimo pa kini nga screen."
@@ -734,7 +788,17 @@
     "sms_failed": "Wala namo mapadala ang code. Palihug sulayi pag-usab.",
     "network": "Dili maabot ang SAKA. Susiha ang imong internet ug sulayi pag-usab.",
     "unknown": "Naay sayop. Palihug sulayi pag-usab.",
-    "already_subscribed": "Naka-subscribe na kini nga numero."
+    "already_subscribed": "Naka-subscribe na kini nga numero.",
+    "invite_invalid": "Kini nga invite link sayop, expired na, o nagamit na.",
+    "invite_expired": "Expired na kini nga invite link.",
+    "already_admin": "Kini nga numero naa nay admin account.",
+    "invalid_details": "Palihug susiha ang gimarkahan nga detalye.",
+    "crop_gone": "Wala na kini nga tanom sa database, busa dili na mabawi kini nga kausaban.",
+    "crop_exists": "Gigamit na sa laing tanom kini nga ngalan, busa dili mabawi kini nga kausaban.",
+    "already_undone": "Nabawi na kini nga kausaban.",
+    "cannot_undo_undo": "Ang pagbawi dili na mabawi.",
+    "wrong_admin_status": "Nausab na kini nga admin account. Na-update na ang lista.",
+    "invite_not_unused": "Ang wala pa magamit nga invite link lang ang makansela."
   },
   "crops": {
     "searchLabel": "Pangitaa ang tanom",

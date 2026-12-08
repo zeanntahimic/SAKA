@@ -5,9 +5,13 @@
  *   guest        -> src/app/guest/   (no account)
  *   farmer       -> src/app/farmer/  (farmers, and admins who are not Active)
  *   admin        -> src/app/admin/   (admins with admin_status = 'Active')
- *   master_admin -> src/app/master-admin/ (Statistics for now; the dashboard comes with UC14)
+ *   master_admin -> src/app/master-admin/ (Admin Control (UC14), Statistics, Settings)
+ *
+ * The account is read again whenever the app comes back to the screen, so an admin who was just verified
+ * or deactivated by the Master Admin (UC14) gets the right screens without logging out.
  */
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 
 import { clearCropLibrary } from '@/lib/cropLibrary';
 import { clearMyCropsCopy } from '@/lib/myCropsCopy';
@@ -22,13 +26,17 @@ export type AppRole = 'guest' | 'farmer' | 'admin' | 'master_admin';
 /** Users > offline_setting: what happens to a crop's offline copy when it is saved (UC3). */
 export type OfflineSetting = 'Ask me each time' | 'Always save offline' | 'Never save offline';
 
+/** users.admin_status (admins only). */
+export type AdminStatus = 'Pending' | 'Active' | 'Declined' | 'Deactivated';
+
 type Account = {
   role: AppRole;
   userId: string | null; // null for guests
   offlineSetting: OfflineSetting;
+  adminStatus: AdminStatus | null; // shown to a Pending / Declined / Deactivated admin on the farmer Home
 };
 
-const GUEST: Account = { role: 'guest', userId: null, offlineSetting: 'Ask me each time' };
+const GUEST: Account = { role: 'guest', userId: null, offlineSetting: 'Ask me each time', adminStatus: null };
 
 type Session = Account & {
   ready: boolean; // false while we are still checking the saved login
@@ -56,7 +64,12 @@ async function loadAccount(userId: string | undefined): Promise<Account> {
     .eq('user_id', userId)
     .maybeSingle();
   if (!data) return GUEST;
-  return { role: toAppRole(data), userId, offlineSetting: data.offline_setting as OfflineSetting };
+  return {
+    role: toAppRole(data),
+    userId,
+    offlineSetting: data.offline_setting as OfflineSetting,
+    adminStatus: data.role === 'admin' ? (data.admin_status as AdminStatus | null) : null,
+  };
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -72,7 +85,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       // Supabase asks not to call it again inside this callback, so load the account just after.
       setTimeout(() => loadAccount(session?.user.id).then(setAccount), 0);
     });
-    return () => listener.subscription.unsubscribe();
+    // Back to the app: read the account again (verified or deactivated by the Master Admin meanwhile?).
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      supabase.auth.getSession().then(({ data }) => loadAccount(data.session?.user.id).then(setAccount));
+    });
+    return () => {
+      listener.subscription.unsubscribe();
+      appState.remove();
+    };
   }, []);
 
   async function logOut() {
@@ -109,7 +130,7 @@ export function homeFor(role: AppRole) {
     case 'admin':
       return '/admin/crop-database' as const;
     case 'master_admin':
-      return '/master-admin/statistics' as const;
+      return '/master-admin/admin-control' as const;
     case 'guest':
       return '/guest/login' as const;
   }

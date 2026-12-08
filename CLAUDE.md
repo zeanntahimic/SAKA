@@ -502,7 +502,9 @@ MVP shortcuts: seed crops and the Master Admin (and MVP admin accounts) with SQL
 
 17. ~~Login codes for real numbers~~ (8 Dec 2026, `docs/changes-from-labs.md` C31): numbers on Supabase's test list keep their fixed code (no text); every other number gets SAKA's own code by SMSGate (`services/otp.py` `send_own_code`, `check_own_code`; text `loginCode` in `backend/i18n/sms.*.json`; tests `test_otp_own_codes.py`). No Twilio.
 
-**Last:** UC14 Master Admin Dashboard (incl. invite-link admin sign-up), UC15 Quick Tour. Then polish: Cebuano strings, Large text, offline banners, exact messages from section 5.
+18. ~~UC14 Master Admin Dashboard~~ (code done 9 Dec 2026: backend `business/admin_accounts.py` (invite links `POST/GET /master-admin/invites`, cancel; admin list, verify / decline / deactivate `/master-admin/admins/...`; public `GET /auth/invite/{code}` and `POST /auth/invite/sign-up`; `finish_invited_sign_up` in `/auth/verify-otp` makes the account Pending and the link Used only after the right code), `business/crop_changes.py` (change log `GET /master-admin/change-log`, `POST .../{id}/undo`: add / edit / delete / hide / unhide undone, harvest dates recalculated, admins notified), `data/invite_links.py`, tests `test_admin_accounts.py`; app `master-admin/admin-control.tsx` (wf_14, wf_14a; first Master Admin tab), `guest/invite.tsx` (paste the link; wf_21), `guest/admin-sign-up.tsx` (wf_20), `lib/masterAdmin.ts`, "I have an admin invite" on Log In, admin status note on the farmer Home, session re-read when the app comes back). Team decisions 9 Dec 2026 in `docs/changes-from-labs.md` C35 (share + paste links, location on the admin form). Test Master Admin `+639171234569` (must be a Supabase test number). Not done yet: the admin Quick Tour after the first approved login (UC15), opening `saka://invite/` links directly (needs a development build), not tested on a phone yet.
+
+**Last:** UC15 Quick Tour. Then polish: Cebuano strings, Large text, offline banners, exact messages from section 5.
 
 Write small tests for the rule engine, harvest date math, OTP limits, auto-clear dates and "fewer than 5".
 

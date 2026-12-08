@@ -104,3 +104,34 @@ def newest_accounts(limit: int = 50) -> list[dict]:
         .execute()
         .data
     )
+
+
+ADMIN_LIST_FIELDS = (
+    "user_id, phone_number, first_name, last_name, affiliation, office_or_organization, position, prc_number, "
+    "admin_status, created_at, upgraded_from_farmer, deactivation_reason"
+)
+
+
+def admins() -> list[dict]:
+    """Every admin account (any status), newest first, for the Master Admin dashboard (UC14)."""
+    return get_client().table("users").select(ADMIN_LIST_FIELDS).eq("role", "admin").order("created_at", desc=True).execute().data
+
+
+def names_for(user_ids: list[str]) -> dict[str, str]:
+    """{user_id: "First Last"} for the change log (accounts without a name show their role)."""
+    if not user_ids:
+        return {}
+    rows = get_client().table("users").select("user_id, first_name, last_name, role").in_("user_id", user_ids).execute().data
+    names = {}
+    for row in rows:
+        name = " ".join(part for part in (row.get("first_name"), row.get("last_name")) if part)
+        names[row["user_id"]] = name or ("Master Admin" if row["role"] == "master_admin" else "An admin")
+    return names
+
+
+def create_invited(user_id: str, phone_number: str, psgc_code: str, language: str) -> None:
+    """A new number signing up through an admin invite link. It stays a plain account until the code is
+    right; then business/admin_accounts.finish_invited_sign_up makes it a Pending admin."""
+    get_client().table("users").insert(
+        {"user_id": user_id, "phone_number": phone_number, "role": "farmer", "psgc_code": psgc_code, "language": language}
+    ).execute()

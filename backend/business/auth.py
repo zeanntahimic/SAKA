@@ -1,6 +1,7 @@
 """UC1 Authentication, MVP part: farmer sign-up and log in with a phone number and OTP.
 (User Account Management Subsystem: Authentication Function, Lab 12 Figure 20.)
-Admin sign-up through an invite link is left for later (MVP plan).
+Admin sign-up through an invite link: business/admin_accounts.py (UC14); after the right code,
+verify-otp finishes it here (finish_invited_sign_up).
 
 Flow:  app -> /auth/sign-up or /auth/request-otp  (code is texted)
        app -> /auth/verify-otp                     (returns login tokens for the app)
@@ -13,6 +14,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+from business import admin_accounts
 from data import locations, notification_settings, sms_subscriptions, users
 from services import otp, sms_texts
 
@@ -131,6 +133,7 @@ def verify_otp(body: VerifyOtpRequest):
         raise fail("wrong_code", 400, "Wrong or expired code.", tries_left=otp.MAX_WRONG_TRIES - tries)
 
     users.update(user["user_id"], {"wrong_otp_tries": 0, "locked_until": None})
+    admin_accounts.finish_invited_sign_up(user)  # came through an admin invite link: now a Pending admin
     try:
         sms_subscriptions.activate_pending(user["user_id"])  # "Send me SMS alerts" from sign-up
     except Exception:  # noqa: BLE001  (an SMS problem must never stop a log in)

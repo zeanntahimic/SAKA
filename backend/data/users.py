@@ -76,22 +76,19 @@ def delete_account(user_id: str) -> None:
     get_client().auth.admin.delete_user(user_id)
 
 
+
 def count_by_location() -> dict[str, int]:
     """How many farmers and admins have each location (psgc_code). Totals only, for statistics (UC16)."""
     counts: dict[str, int] = {}
-    for code in _column_in_pages("users", "psgc_code", roles=("farmer", "admin")):
-        if code:
-            counts[code] = counts.get(code, 0) + 1
-    return counts
-
-
-def _column_in_pages(table: str, column: str, roles: tuple[str, ...]) -> list:
-    values: list = []
-    while True:
+    done = 0
+    while True:  # Supabase returns at most 1000 rows per request
         page = (
-            get_client().table(table).select(column).in_("role", list(roles))
-            .order("user_id").range(len(values), len(values) + 999).execute().data
+            get_client().table("users").select("psgc_code").in_("role", ["farmer", "admin"])
+            .order("user_id").range(done, done + 999).execute().data
         )
-        values.extend(row[column] for row in page)
+        for row in page:
+            if row["psgc_code"]:
+                counts[row["psgc_code"]] = counts.get(row["psgc_code"], 0) + 1
+        done += len(page)
         if len(page) < 1000:
-            return values
+            return counts

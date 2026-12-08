@@ -2,7 +2,7 @@
  * The My Crops list kept on the phone, so planted crops and their dates show offline (UC4).
  * Logging out removes it (CLAUDE.md section 5, Settings > Account).
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import type { Crop } from './cropSearch';
 import type { MyCropDates } from './myCropStage';

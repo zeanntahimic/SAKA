@@ -14,7 +14,7 @@
  * The "changed since" time is the newest last_updated the server sent (database time, not the phone's
  * clock, so a wrong phone clock cannot make the app miss a change).
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import { useCallback, useEffect, useState } from 'react';
 

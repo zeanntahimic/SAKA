@@ -9,7 +9,7 @@
  *
  * expo-notifications is loaded only outside Expo Go, so Expo Go does not complain about it.
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { router, type Href } from 'expo-router';

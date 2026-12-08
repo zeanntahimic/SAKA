@@ -147,7 +147,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 |---|---|---|---|
 | F1 | Push notifications | Saved and shown in Alerts. The sender and phone registration are ready. | Development build + Expo/EAS project + Firebase (B5). |
 | F2 | SMS | Real texts through SMSGate (cloud or local) or mock (B8). Simple subscription (B10). | Another number with a verification code, choosing SMS types, the STOP reply (needs SMSGate's webhook, which needs a public HTTPS address for the backend). |
-| F3 | Offline library | The phone keeps a full copy of visible crops, refreshed when online. Saved Crops and My Crops lists are kept on the phone too. | D8 `offline_library` with delta sync, storage numbers and per-crop toggles (UC13). |
+| F3 | Offline library | The phone keeps its own copy of visible crops with delta sync (8 Dec 2026): it downloads only crops changed since the newest `last_updated` it received, or missing on the phone, and drops hidden and deleted crops. Saved Crops and My Crops lists are kept on the phone too; storage numbers and per-crop toggles are in Settings (UC13). | D8 `offline_library` table (not filled; the phone copy is used instead). |
 | F4 | "Not enough storage" check | Not done; offline access is always allowed. | Needs `expo-file-system` (ask the team). |
 | F5 | Languages | English screens and messages only. AI plans stay English as decided. | `ceb.json` and Cebuano messages. |
 | F6 | Locations | 10 demo Cebu locations (PSGC codes), province Cebu only. | Full PSGC list. |

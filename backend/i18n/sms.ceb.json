@@ -29,5 +29,6 @@
   "season.Storm": "Paghulat una sa dili pa magtanom",
   "advice.harvestEarly": "ania og sayo kon hinog na",
   "advice.protect": "panalipdi ang imong tanom",
-  "months": ["Ene", "Peb", "Mar", "Abr", "May", "Hun", "Hul", "Ago", "Sep", "Okt", "Nob", "Dis"]
+  "months": ["Ene", "Peb", "Mar", "Abr", "May", "Hun", "Hul", "Ago", "Sep", "Okt", "Nob", "Dis"],
+  "loginCode": "Ang imong SAKA code: {{code}}. Magamit kini sulod sa 5 ka minuto. Ayaw kini ihatag kang bisan kinsa."
 }

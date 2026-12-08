@@ -179,7 +179,8 @@
     "notAvailable": "No longer available",
     "notAvailableNow": "This crop is not available right now.",
     "notSavedOnPhone": "This crop is not saved on your phone.",
-    "photoSource": "Photo: {{source}}"
+    "photoSource": "Photo: {{source}}",
+    "photoOf": "Photo of {{crop}}"
   },
   "saved": {
     "title": "Saved Crops",
@@ -860,6 +861,14 @@
       "delivered": "Delivered",
       "failed": "Failed",
       "mocked": "Mock mode: not really sent"
+    },
+    "pickAccount": "Send to an account",
+    "typeNumber": "Type a number",
+    "me": "you",
+    "role": {
+      "farmer": "farmer",
+      "admin": "admin",
+      "master_admin": "master admin"
     }
   },
   "demo": {

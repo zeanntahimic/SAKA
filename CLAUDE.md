@@ -500,6 +500,8 @@ MVP shortcuts: seed crops and the Master Admin (and MVP admin accounts) with SQL
 
 16. ~~UC16 Crop Usage Statistics~~ (code done 8 Dec 2026, following the labs (Figures 16.2.1-16.2.3, 31, 83, 84, 100): backend `business/statistics.py` (daily totals in the 6:00 AM run -> `usage_statistics` per period and place; `GET /statistics`, `GET /statistics/crops/{id}`, `POST /statistics/report` -> one-time link `GET /statistics/report/{token}`), `services/reports.py` (Report Service, PDF with `reportlab` (installed, in requirements.txt) and CSV), `data/usage_statistics.py`, tests `test_statistics.py`; app `components/StatisticsView.tsx`, `CropStatisticsView.tsx`, `lib/statistics.ts`, admin Stats tab `admin/stats/`, Master Admin tabs `master-admin/` (Statistics, Settings; `session.homeFor`)). Details in `docs/changes-from-labs.md` C27-C29, D17. Not tested on a phone yet; a Master Admin test account is still needed.
 
+17. ~~Login codes for real numbers~~ (8 Dec 2026, `docs/changes-from-labs.md` C31): numbers on Supabase's test list keep their fixed code (no text); every other number gets SAKA's own code by SMSGate (`services/otp.py` `send_own_code`, `check_own_code`; text `loginCode` in `backend/i18n/sms.*.json`; tests `test_otp_own_codes.py`). No Twilio.
+
 **Last:** UC14 Master Admin Dashboard (incl. invite-link admin sign-up), UC15 Quick Tour. Then polish: Cebuano strings, Large text, offline banners, exact messages from section 5.
 
 Write small tests for the rule engine, harvest date math, OTP limits, auto-clear dates and "fewer than 5".

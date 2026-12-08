@@ -1,7 +1,9 @@
 /** One crop in the search results (wireframe wf_03): name, other names and type, season and harvest tags. */
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { cropPhotoUrl } from '@/lib/cropPhoto';
 import type { Crop } from '@/lib/cropSearch';
 import { cropName, otherNames } from '@/lib/cropText';
 import { useSettings } from '@/state/settings';
@@ -18,6 +20,7 @@ export function CropCard({ crop, onPress }: { crop: Crop; onPress: () => void })
   const subtitle = [...otherNames(crop, language), t(cropTypeKey[crop.crop_type])].join(' · ');
   const season = t(`crops.bestSeasonValue.${crop.best_season}`);
   const days = t('common.days', { count: crop.days_to_harvest });
+  const photo = cropPhotoUrl(crop.photo);
 
   return (
     <Pressable
@@ -25,12 +28,16 @@ export function CropCard({ crop, onPress }: { crop: Crop; onPress: () => void })
       accessibilityLabel={`${name}. ${subtitle}. ${season}. ${days}`}
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && { opacity: 0.7 }]}>
-      {/* No crop photos yet: a green square with the first letter stands in for the photo. */}
-      <View style={styles.picture}>
-        <AppText variant="heading" style={{ color: colors.onPrimary }}>
-          {name.charAt(0).toUpperCase()}
-        </AppText>
-      </View>
+      {/* The crop's photo; without one, a green square with the first letter stands in for it. */}
+      {photo ? (
+        <Image source={photo} style={styles.picture} contentFit="cover" cachePolicy="disk" accessible={false} />
+      ) : (
+        <View style={styles.picture}>
+          <AppText variant="heading" style={{ color: colors.onPrimary }}>
+            {name.charAt(0).toUpperCase()}
+          </AppText>
+        </View>
+      )}
       <View style={{ flex: 1, gap: 2 }}>
         <AppText variant="heading">{name}</AppText>
         <AppText variant="small" muted>

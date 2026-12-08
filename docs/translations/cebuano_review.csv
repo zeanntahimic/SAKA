@@ -697,3 +697,11 @@ stats.privacyNote,"Totals only, no names or phone numbers. Counts from 1 to 4 sh
 admin.deleteCrop,Delete crop,Papason ang tanom,,,yes
 admin.deleteTitle,Delete {{crop}}?,Papason ang {{crop}}?,,,yes
 admin.deleteBody,Farmers will no longer see this crop. It will be removed from Saved Crops and saved AI plans. The change is saved in the change log.,Dili na makita sa mga mag-uuma kini nga tanom. Matangtang kini sa Gi-save nga Tanom ug sa mga na-save nga AI plan. Ma-save ang kausaban sa change log.,,,yes
+crop.photoOf,Photo of {{crop}},Litrato sa {{crop}},,,"yes (crop photos, 8 Dec 2026)"
+backend sms loginCode,Your SAKA code is {{code}}. It works for 5 minutes. Do not share it with anyone.,Ang imong SAKA code: {{code}}. Magamit kini sulod sa 5 ka minuto. Ayaw kini ihatag kang bisan kinsa.,,,"yes (login code SMS, 8 Dec 2026)"
+smsTest.pickAccount,Send to an account,Ipadala sa usa ka account,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.typeNumber,Type a number,Mag-type og numero,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.me,you,ikaw,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.role.farmer,farmer,mag-uuma,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.role.admin,admin,admin,,,"yes (Test SMS account list, 8 Dec 2026)"
+smsTest.role.master_admin,master admin,master admin,,,"yes (Test SMS account list, 8 Dec 2026)"

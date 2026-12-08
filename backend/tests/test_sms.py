@@ -540,3 +540,23 @@ def test_brackets_are_kept_and_count_twice():
     assert sms.to_gsm7("[DEMO] SAKA") == "[DEMO] SAKA"
     assert sms.sms_length("[DEMO]") == 8
     assert sms.with_stop_line("[" + "x" * 135, "en").startswith("SAKA:")  # 136 characters, but "[" counts twice: 137
+
+
+def test_admin_picks_an_account_without_seeing_its_number(as_user, cloud, monkeypatch):
+    as_user(ADMIN)
+    friend = {"user_id": "friend", "phone_number": "+639951234571", "role": "farmer", "first_name": None, "last_name": None}
+    monkeypatch.setattr(users, "newest_accounts", lambda limit=50: [friend])
+    monkeypatch.setattr(users, "get", lambda user_id: friend if user_id == "friend" else None)
+    listed = client.get("/admin/sms/recipients").json()
+    assert listed == [{"user_id": "friend", "phone_number": "+63995****571", "role": "farmer", "name": None, "is_me": False}]
+
+    gateway = FakeGateway(monkeypatch)
+    answer = client.post("/admin/sms/test", json={"user_id": "friend"})
+    assert answer.status_code == 200 and answer.json()["phone_number"] == "+63995****571"
+    assert gateway.calls[0]["json"]["phoneNumbers"] == ["+639951234571"]
+    assert client.post("/admin/sms/test", json={"user_id": "nobody"}).status_code == 404
+
+
+def test_account_list_is_for_admins_only(as_user):
+    as_user(FARMER)
+    assert client.get("/admin/sms/recipients").status_code == 403

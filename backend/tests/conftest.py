@@ -39,7 +39,7 @@ class FakeSmsTable:
         return [r for r in self.rows if r["status"] in ("pending", "sent") and r.get("gateway_message_id")]
 
     def given_up(self, since_iso):
-        return [r for r in self.rows if r["status"] == "failed" and not r.get("next_try_at") and r.get("user_id") and r.get("purpose") != "test"]
+        return [r for r in self.rows if r["status"] == "failed" and not r.get("next_try_at") and r.get("user_id") and r.get("purpose") not in ("test", "login code")]
 
 
 @pytest.fixture(autouse=True)

@@ -14,7 +14,9 @@ export function backendUrl(): string {
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
   if (fromEnv) return fromEnv.replace(/\/$/, '');
   const expoHost = Constants.expoConfig?.hostUri?.split(':')[0];
-  return `http://${expoHost ?? 'localhost'}:8000`;
+  // In a browser (e.g. Safari on an iPhone), the backend is on the computer the page came from.
+  const webHost = typeof window !== 'undefined' ? window.location?.hostname : undefined;
+  return `http://${expoHost ?? webHost ?? 'localhost'}:8000`;
 }
 
 /** An error from the backend. `code` matches a key under "errors" in the translation files. */

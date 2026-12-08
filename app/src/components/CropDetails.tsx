@@ -7,12 +7,14 @@
  * Planting check (UC9) is under the facts. Added later: "Get a plan" (UC8).
  */
 import { router } from 'expo-router';
+import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { savedCrop } from '@/lib/cropLibrary';
+import { cropPhotoUrl } from '@/lib/cropPhoto';
 import type { Crop } from '@/lib/cropSearch';
 import { cropName } from '@/lib/cropText';
 import { supabase } from '@/lib/supabase';
@@ -73,6 +75,7 @@ export function CropDetails({ cropId }: { cropId: number }) {
       ? t('crops.otherNamesCeb', { english: crop.name_english, filipino: crop.name_filipino })
       : t('crops.otherNames', { filipino: crop.name_filipino, cebuano: crop.name_cebuano });
   const hasTemp = crop.ideal_temp_min !== null && crop.ideal_temp_max !== null;
+  const photo = cropPhotoUrl(crop.photo);
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.primaryDark }]} edges={['top']}>
@@ -96,6 +99,15 @@ export function CropDetails({ cropId }: { cropId: number }) {
         </View>
 
         <View style={styles.body}>
+          {photo ? (
+            <Image
+              source={photo}
+              style={styles.photo}
+              contentFit="cover"
+              cachePolicy="disk"
+              accessibilityLabel={t('crop.photoOf', { crop: name })}
+            />
+          ) : null}
           <View style={styles.facts}>
             <Fact value={t(`crops.bestSeasonValue.${crop.best_season}`)} label={t('crop.bestSeason')} />
             <Fact value={t('common.days', { count: crop.days_to_harvest })} label={t('crops.toHarvest')} />
@@ -161,6 +173,7 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   body: { flex: 1, padding: spacing.md, gap: spacing.md, backgroundColor: colors.background },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  photo: { width: '100%', aspectRatio: 4 / 3, borderRadius: radii.card, backgroundColor: colors.primarySoft },
   fact: {
     flexGrow: 1,
     flexBasis: '30%',

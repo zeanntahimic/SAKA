@@ -76,7 +76,6 @@ def delete_account(user_id: str) -> None:
     get_client().auth.admin.delete_user(user_id)
 
 
-
 def count_by_location() -> dict[str, int]:
     """How many farmers and admins have each location (psgc_code). Totals only, for statistics (UC16)."""
     counts: dict[str, int] = {}
@@ -92,3 +91,16 @@ def count_by_location() -> dict[str, int]:
         done += len(page)
         if len(page) < 1000:
             return counts
+
+
+def newest_accounts(limit: int = 50) -> list[dict]:
+    """The newest accounts (for the admin Test SMS screen's number list)."""
+    return (
+        get_client()
+        .table("users")
+        .select("user_id, phone_number, role, first_name, last_name, created_at")
+        .order("created_at", desc=True)
+        .limit(limit)
+        .execute()
+        .data
+    )

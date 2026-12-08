@@ -179,7 +179,8 @@
     "notAvailable": "Dili na available",
     "notAvailableNow": "Kini nga tanom dili available karon.",
     "notSavedOnPhone": "Kini nga tanom wala na-save sa imong cellphone.",
-    "photoSource": "Litrato: {{source}}"
+    "photoSource": "Litrato: {{source}}",
+    "photoOf": "Litrato sa {{crop}}"
   },
   "saved": {
     "title": "Gi-save nga Tanom",
@@ -860,6 +861,14 @@
       "delivered": "Naabot na",
       "failed": "Napakyas",
       "mocked": "Mock mode: wala gyud gipadala"
+    },
+    "pickAccount": "Ipadala sa usa ka account",
+    "typeNumber": "Mag-type og numero",
+    "me": "ikaw",
+    "role": {
+      "farmer": "mag-uuma",
+      "admin": "admin",
+      "master_admin": "master admin"
     }
   },
   "demo": {

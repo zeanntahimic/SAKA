@@ -186,3 +186,56 @@ def test_new_days_to_harvest_moves_my_crops_dates_and_tells_farmers(fakes):
 
 def test_unknown_crop_is_404(fakes):
     assert client.patch("/crops/99", json=edit()).status_code == 404
+
+
+# --- Delete (wf_11a) ---------------------------------------------------------------------------
+
+
+def fake_delete(fakes, monkeypatch, in_use_at_delete=False):
+    def delete(crop_id):
+        if in_use_at_delete:
+            raise crops.CropInUse()
+        fakes.crops.pop(crop_id)
+
+    monkeypatch.setattr(crops, "delete", delete)
+
+
+@pytest.mark.parametrize("user", [FARMER, PENDING])
+def test_only_active_admins_can_delete(fakes, monkeypatch, user):
+    fake_delete(fakes, monkeypatch)
+    main.app.dependency_overrides[get_current_user] = lambda: user
+    assert client.delete("/crops/4").status_code == 403
+    assert 4 in fakes.crops
+
+
+def test_delete_removes_logs_whole_crop_and_tells_other_admins(fakes, monkeypatch):
+    fake_delete(fakes, monkeypatch)
+    response = client.delete("/crops/4")
+    assert response.status_code == 200
+    assert 4 not in fakes.crops
+    entry = fakes.log[-1]
+    assert entry["action"] == "delete" and entry["crop_id"] == 4 and entry["new_details"] is None
+    assert entry["old_details"]["name_english"] == "Pechay" and entry["old_details"]["days_to_harvest"] == 35
+    assert [n[0] for n in fakes.notified] == ["admin-3"]  # not the admin who deleted it, no farmers
+    assert "deleted Pechay" in fakes.notified[0][2]
+
+
+def test_crop_in_my_crops_cannot_be_deleted(fakes, monkeypatch):
+    fake_delete(fakes, monkeypatch)
+    fakes.entries[1] = {"entry_id": 1, "crop_id": 4, "user_id": "farmer-1", "planting_date": "2026-11-01"}
+    response = client.delete("/crops/4")
+    assert response.status_code == 409
+    assert response.json()["detail"]["code"] == "in_my_crops"
+    assert 4 in fakes.crops and fakes.log == [] and fakes.notified == []
+
+
+def test_crop_planted_during_the_delete_is_kept(fakes, monkeypatch):
+    fake_delete(fakes, monkeypatch, in_use_at_delete=True)
+    response = client.delete("/crops/4")
+    assert response.status_code == 409
+    assert fakes.log == []
+
+
+def test_deleting_unknown_crop_is_404(fakes, monkeypatch):
+    fake_delete(fakes, monkeypatch)
+    assert client.delete("/crops/99").status_code == 404

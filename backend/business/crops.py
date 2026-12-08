@@ -1,13 +1,16 @@
 """Crop Information Management Subsystem: Crop Database Management Function (UC6, CLAUDE.md "Crops").
 
-MVP part: an Active admin adds and edits crops, and hides or unhides them ("Show to farmers").
-Deleting crops and photos come later. Rules:
+An Active admin adds, edits, hides or unhides ("Show to farmers") and deletes crops. Photos come later.
+Rules:
   * Required: name_english, name_filipino, name_cebuano, crop_type, best_season, planting_season_start
     (month 1-12), days_to_harvest (whole number > 0). Optional: local_names, description_cebuano,
     ideal_temp_min / ideal_temp_max (both or neither, min < max), max_rainfall (mm/day, >= 0).
     Missing or invalid fields come back by name so the app can highlight them.
   * A name used by another crop -> "Crop already exists."
-  * Every add / edit / hide / unhide goes to change_log (old and new details).
+  * Every add / edit / hide / unhide / delete goes to change_log (old and new details; a delete keeps
+    the whole crop as old details, so the Master Admin's Undo (UC14) can restore it).
+  * A crop in any farmer's My Crops cannot be deleted (409 "in_my_crops": hide it instead).
+    Deleting removes it from Saved Crops and saved AI plans (done by the database).
   * All other Active admins are notified (admin_crop_changes).
   * New visible crop -> "New Crop Alert!" to farmers (new_crop_alerts).
   * days_to_harvest changed -> every My Crops entry of the crop gets new dates and reminders,
@@ -47,6 +50,7 @@ EDITABLE = (
     "is_hidden",
 )
 ALREADY_EXISTS = "Crop already exists."
+IN_MY_CROPS = "This crop is in a farmer's My Crops. Hide it instead."
 CHECK_FIELDS = "Please check the highlighted details."
 
 
@@ -229,6 +233,25 @@ def edit_crop(crop_id: int, body: CropEdit, admin: CurrentUser = Depends(require
     if "days_to_harvest" in changed:
         recalculate_harvest_dates(saved)
     return {"crop": saved}
+
+
+@router.delete("/{crop_id}")
+def delete_crop(crop_id: int, admin: CurrentUser = Depends(require(ADMIN))):
+    """Admin deletes a crop (wf_11a). Refused while the crop is in anyone's My Crops."""
+    current = crops.get(crop_id)
+    if current is None:
+        raise HTTPException(status_code=404, detail={"code": "crop_not_found", "message": "This crop is not in the database."})
+    in_use = HTTPException(status_code=409, detail={"code": "in_my_crops", "message": IN_MY_CROPS})
+    if my_crops.for_crop(crop_id):
+        raise in_use
+    try:
+        crops.delete(crop_id)
+    except crops.CropInUse:  # a farmer added it to My Crops just now
+        raise in_use
+    log(admin, crop_id, "delete", dict(current), None)
+    who = users.display_name(admin.user_id)
+    tell_other_admins(admin, crop_id, f"{who} deleted {current['name_english']}.")
+    return {"deleted": crop_id}
 
 
 def normalized(value):

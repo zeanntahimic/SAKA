@@ -4,6 +4,7 @@
  * Fields follow the labs (CLAUDE.md "Crops"), not the wireframe's min/max days: one days_to_harvest.
  * The backend checks everything (backend/business/crops.py) and names the wrong fields; they are
  * highlighted here. If another admin saved the crop first, the latest version is loaded to review.
+ * "Delete crop" (edit only) asks first (wf_11a); a crop in a farmer's My Crops cannot be deleted.
  * Photo upload comes later.
  */
 import { router, useLocalSearchParams } from 'expo-router';
@@ -21,7 +22,7 @@ import { Screen } from '@/components/Screen';
 import { SelectField } from '@/components/SelectField';
 import { FieldLabel, TextField } from '@/components/TextField';
 import { colors, spacing } from '@/components/theme';
-import { ApiError, apiPatch, apiPost } from '@/lib/api';
+import { ApiError, apiDelete, apiPatch, apiPost } from '@/lib/api';
 import { CROP_TYPES, type Crop, type CropType, type Season } from '@/lib/cropSearch';
 import { supabase } from '@/lib/supabase';
 import { cropTypeKey } from '@/i18n/keys';
@@ -168,6 +169,28 @@ export default function EditCropScreen() {
     setBusy(false);
   }
 
+  function confirmDelete() {
+    Alert.alert(t('admin.deleteTitle', { crop: form.name_english }), t('admin.deleteBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.delete'), style: 'destructive', onPress: remove },
+    ]);
+  }
+
+  async function remove() {
+    setBusy(true);
+    setError(null);
+    try {
+      await apiDelete(`/crops/${cropId}`);
+      router.back();
+      return;
+    } catch (problem) {
+      if (problem instanceof ApiError && problem.code === 'in_my_crops') setError(t('admin.cantDelete'));
+      else if (problem instanceof ApiError && problem.code === 'network') setError(t('common.needsInternet'));
+      else setError(problem instanceof ApiError ? problem.message : t('errors.unknown'));
+    }
+    setBusy(false);
+  }
+
   const months = Array.from({ length: 12 }, (_, index) => ({ value: String(index + 1), label: t(`months.${index}`) }));
 
   if (loading) {
@@ -275,6 +298,9 @@ export default function EditCropScreen() {
         </View>
 
         {error ? <ErrorText text={error} /> : null}
+        {!isNew ? (
+          <BigButton label={t('admin.deleteCrop')} variant="secondary" onPress={confirmDelete} disabled={busy} />
+        ) : null}
       </Screen>
 
       <SafeAreaView edges={['bottom']} style={{ padding: spacing.md, backgroundColor: colors.surface }}>

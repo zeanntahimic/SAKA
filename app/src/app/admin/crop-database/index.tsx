@@ -2,7 +2,7 @@
  * Admin crop database (UC6, wireframe wf_11): every crop, hidden ones too, with search and
  * All / Visible / Hidden filters. Tapping a crop opens Edit; "+ Add crop" opens an empty form.
  * Read straight from Supabase (RLS lets Active admins see hidden crops); changes go through the backend.
- * Coming later: Delete (with the "in a farmer's My Crops" check) and how many My Crops each crop is in.
+ * Delete is on the Edit screen. Coming later: how many My Crops each crop is in.
  */
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';

@@ -71,6 +71,7 @@ def test_parse_plan_rejects_unusable_answers(answer):
 
 @pytest.fixture
 def both_keys(monkeypatch):
+    monkeypatch.setattr(config, "ALIBABA_API_KEY", "")
     monkeypatch.setattr(config, "OPENROUTER_API_KEY", "or-key")
     monkeypatch.setattr(config, "GOOGLE_AI_API_KEY", "google-key")
 
@@ -110,7 +111,16 @@ def test_both_failing_raises_ai_unavailable(both_keys, monkeypatch):
         connector.generate_plan(EGGPLANT, TODAY, [], "Clear")
 
 
+def test_alibaba_qwen_comes_first_when_it_has_a_key(monkeypatch):
+    monkeypatch.setattr(config, "ALIBABA_API_KEY", "ali-key")
+    monkeypatch.setattr(config, "OPENROUTER_API_KEY", "or-key")
+    monkeypatch.setattr(config, "GOOGLE_AI_API_KEY", "google-key")
+    assert [service.name for service in connector.services()] == [
+        "Qwen (Alibaba Cloud)", "Qwen (OpenRouter)", "Gemma (Google AI Studio)"]
+
+
 def test_service_without_a_key_is_skipped(monkeypatch):
+    monkeypatch.setattr(config, "ALIBABA_API_KEY", "")
     monkeypatch.setattr(config, "OPENROUTER_API_KEY", "")
     monkeypatch.setattr(config, "GOOGLE_AI_API_KEY", "google-key")
     assert [service.name for service in connector.services()] == ["Gemma (Google AI Studio)"]

@@ -59,6 +59,8 @@ export default function AdminCropDatabaseScreen() {
         <AppText variant="title" accessibilityRole="header">
           {t('admin.cropDatabase')}
         </AppText>
+        {/* Admins also use the farmer features (My Crops, Calendar, AI Planner, Suggest a Crop). */}
+        <BigButton variant="secondary" label={t('admin.farmerView')} onPress={() => router.navigate('/farmer/home')} />
         <TextField
           label={t('crops.searchLabel')}
           placeholder={t('admin.searchCrops')}

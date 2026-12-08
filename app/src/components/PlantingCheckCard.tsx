@@ -33,8 +33,8 @@ export function PlantingCheckCard({ crop }: { crop: Crop }) {
   const [error, setError] = useState<string | null>(null);
   const [promptOpen, setPromptOpen] = useState(false);
 
-  // Only farmers have this for now (admins get farmer features in a later step).
-  if (role !== 'guest' && role !== 'farmer') return null;
+  // Guests see a sign-up prompt; farmers and admins (Farmer view) use it. The Master Admin has no farmer features.
+  if (role === 'master_admin') return null;
 
   async function run() {
     if (role === 'guest') return setPromptOpen(true);

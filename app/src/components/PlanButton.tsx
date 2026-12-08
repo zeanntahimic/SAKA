@@ -16,8 +16,8 @@ export function PlanButton({ cropId }: { cropId: number }) {
   const { role } = useSession();
   const [promptOpen, setPromptOpen] = useState(false);
 
-  // Only farmers have the Planner tab for now (admins get farmer features in a later step).
-  if (role !== 'guest' && role !== 'farmer') return null;
+  // Guests see a sign-up prompt; farmers and admins (Farmer view) use it. The Master Admin has no farmer features.
+  if (role === 'master_admin') return null;
 
   function onPress() {
     if (role === 'guest') return setPromptOpen(true);

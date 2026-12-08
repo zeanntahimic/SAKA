@@ -649,7 +649,9 @@
     "approvingSuggestion": "Adding the suggested crop \"{{crop}}\". The suggestion is approved when you save.",
     "deleteCrop": "Delete crop",
     "deleteTitle": "Delete {{crop}}?",
-    "deleteBody": "Farmers will no longer see this crop. It will be removed from Saved Crops and saved AI plans. The change is saved in the change log."
+    "deleteBody": "Farmers will no longer see this crop. It will be removed from Saved Crops and saved AI plans. The change is saved in the change log.",
+    "farmerView": "Farmer view: My Crops, Calendar, AI Planner",
+    "backToAdmin": "Back to Admin Dashboard"
   },
   "master": {
     "dashboard": "Master Admin Dashboard",

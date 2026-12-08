@@ -33,7 +33,8 @@ function RoleRoutes() {
       <Stack.Protected guard={role === 'guest'}>
         <Stack.Screen name="guest" />
       </Stack.Protected>
-      <Stack.Protected guard={role === 'farmer'}>
+      {/* Active admins may use every farmer feature too (CLAUDE.md section 4): "Farmer view". */}
+      <Stack.Protected guard={role === 'farmer' || role === 'admin'}>
         <Stack.Screen name="farmer" />
       </Stack.Protected>
       <Stack.Protected guard={role === 'admin'}>

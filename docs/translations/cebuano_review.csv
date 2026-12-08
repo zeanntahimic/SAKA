@@ -768,3 +768,5 @@ errors.already_undone,This change was already undone.,Nabawi na kini nga kausaba
 errors.cannot_undo_undo,An undo cannot be undone.,Ang pagbawi dili na mabawi.,,,"yes (UC14 Master Admin, 9 Dec 2026)"
 errors.wrong_admin_status,This admin account was already changed. The list was updated.,Nausab na kini nga admin account. Na-update na ang lista.,,,"yes (UC14 Master Admin, 9 Dec 2026)"
 errors.invite_not_unused,Only unused invite links can be cancelled.,Ang wala pa magamit nga invite link lang ang makansela.,,,"yes (UC14 Master Admin, 9 Dec 2026)"
+admin.farmerView,"Farmer view: My Crops, Calendar, AI Planner","Para sa mag-uuma: Akong mga Tanom, Kalendaryo, AI Planner",,,"yes (admins using farmer features, 9 Dec 2026)"
+admin.backToAdmin,Back to Admin Dashboard,Balik sa Admin Dashboard,,,"yes (admins using farmer features, 9 Dec 2026)"

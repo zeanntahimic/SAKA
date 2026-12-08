@@ -72,7 +72,7 @@ export default function FarmerHomeScreen() {
   useFocusEffect(loadWeather);
 
   // The count on the bell, updated each time Home is shown (e.g. after coming back from Alerts).
-  const { userId, adminStatus } = useSession();
+  const { userId, adminStatus, role } = useSession();
   const [newAlerts, setNewAlerts] = useState(0);
   useFocusEffect(
     useCallback(() => {
@@ -109,6 +109,11 @@ export default function FarmerHomeScreen() {
           />
         </View>
       </View>
+
+      {/* An Active admin in "Farmer view" can go back to the admin screens. */}
+      {role === 'admin' ? (
+        <BigButton variant="secondary" label={t('admin.backToAdmin')} onPress={() => router.navigate('/admin/crop-database')} />
+      ) : null}
 
       {/* An admin who is not Active uses the farmer screens; tell them why (UC14). */}
       {adminStatus && adminStatus !== 'Active' ? (

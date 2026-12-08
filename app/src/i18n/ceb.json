@@ -649,7 +649,9 @@
     "approvingSuggestion": "Gidugang ang gisugyot nga tanom nga \"{{crop}}\". Ma-aprobahan ang sugyot inig save nimo.",
     "deleteCrop": "Papason ang tanom",
     "deleteTitle": "Papason ang {{crop}}?",
-    "deleteBody": "Dili na makita sa mga mag-uuma kini nga tanom. Matangtang kini sa Gi-save nga Tanom ug sa mga na-save nga AI plan. Ma-save ang kausaban sa change log."
+    "deleteBody": "Dili na makita sa mga mag-uuma kini nga tanom. Matangtang kini sa Gi-save nga Tanom ug sa mga na-save nga AI plan. Ma-save ang kausaban sa change log.",
+    "farmerView": "Para sa mag-uuma: Akong mga Tanom, Kalendaryo, AI Planner",
+    "backToAdmin": "Balik sa Admin Dashboard"
   },
   "master": {
     "dashboard": "Master Admin Dashboard",

@@ -2,7 +2,8 @@
  * Admin crop database (UC6, wireframe wf_11): every crop, hidden ones too, with search and
  * All / Visible / Hidden filters. Tapping a crop opens Edit; "+ Add crop" opens an empty form.
  * Read straight from Supabase (RLS lets Active admins see hidden crops); changes go through the backend.
- * Delete is on the Edit screen. Coming later: how many My Crops each crop is in.
+ * Each row has a Delete button (wf_11, asks first: wf_11a); Delete is also on the Edit screen.
+ * Coming later: how many My Crops each crop is in.
  */
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -17,6 +18,7 @@ import { Screen } from '@/components/Screen';
 import { Tag } from '@/components/Tag';
 import { TextField } from '@/components/TextField';
 import { cardShadow, colors, minTouchSize, radii, spacing } from '@/components/theme';
+import { askToDeleteCrop } from '@/lib/cropDelete';
 import { normalize, type Crop } from '@/lib/cropSearch';
 import { supabase } from '@/lib/supabase';
 
@@ -100,10 +102,21 @@ export default function AdminCropDatabaseScreen() {
                   {`${crop.name_filipino} · ${crop.name_cebuano}`}
                 </AppText>
               </View>
-              <Tag
-                label={crop.is_hidden ? t('admin.hidden') : t('admin.visible')}
-                tone={crop.is_hidden ? 'beige' : 'green'}
-              />
+              <View style={{ alignItems: 'flex-end', gap: spacing.xs }}>
+                <Tag
+                  label={crop.is_hidden ? t('admin.hidden') : t('admin.visible')}
+                  tone={crop.is_hidden ? 'beige' : 'green'}
+                />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t('common.delete')} ${crop.name_english}`}
+                  onPress={() => askToDeleteCrop(t, crop, load)}
+                  style={({ pressed }) => [styles.deleteButton, pressed && { opacity: 0.6 }]}>
+                  <AppText variant="small" style={{ color: colors.error, fontWeight: '700' }}>
+                    {t('common.delete')}
+                  </AppText>
+                </Pressable>
+              </View>
             </Pressable>
           ))
         )}
@@ -128,6 +141,16 @@ const styles = StyleSheet.create({
     borderRadius: radii.card,
     backgroundColor: colors.surface,
     boxShadow: cardShadow,
+  },
+  deleteButton: {
+    minHeight: minTouchSize,
+    minWidth: minTouchSize,
+    paddingHorizontal: spacing.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: radii.card,
+    borderWidth: 1,
+    borderColor: colors.error,
   },
   bottom: { padding: spacing.md, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border },
 });

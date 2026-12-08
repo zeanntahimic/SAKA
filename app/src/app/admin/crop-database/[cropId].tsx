@@ -22,7 +22,8 @@ import { Screen } from '@/components/Screen';
 import { SelectField } from '@/components/SelectField';
 import { FieldLabel, TextField } from '@/components/TextField';
 import { colors, spacing } from '@/components/theme';
-import { ApiError, apiDelete, apiPatch, apiPost } from '@/lib/api';
+import { ApiError, apiPatch, apiPost } from '@/lib/api';
+import { askToDeleteCrop } from '@/lib/cropDelete';
 import { CROP_TYPES, type Crop, type CropType, type Season } from '@/lib/cropSearch';
 import { supabase } from '@/lib/supabase';
 import { cropTypeKey } from '@/i18n/keys';
@@ -170,26 +171,7 @@ export default function EditCropScreen() {
   }
 
   function confirmDelete() {
-    Alert.alert(t('admin.deleteTitle', { crop: form.name_english }), t('admin.deleteBody'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      { text: t('common.delete'), style: 'destructive', onPress: remove },
-    ]);
-  }
-
-  async function remove() {
-    setBusy(true);
-    setError(null);
-    try {
-      await apiDelete(`/crops/${cropId}`);
-      router.back();
-      return;
-    } catch (problem) {
-      // A pop-up, not text under the form: the admin is at the bottom bar, far from the form's end.
-      if (problem instanceof ApiError && problem.code === 'in_my_crops') Alert.alert(t('admin.cantDelete'));
-      else if (problem instanceof ApiError && problem.code === 'network') Alert.alert(t('common.needsInternet'));
-      else Alert.alert(problem instanceof ApiError ? problem.message : t('errors.unknown'));
-    }
-    setBusy(false);
+    askToDeleteCrop(t, { crop_id: cropId!, name_english: form.name_english }, () => router.back());
   }
 
   const months = Array.from({ length: 12 }, (_, index) => ({ value: String(index + 1), label: t(`months.${index}`) }));

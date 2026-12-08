@@ -97,7 +97,7 @@ def export_pdf(stats: dict, report: dict) -> bytes:
                 continue
             wide = len(columns) > 4  # the crop table: smaller text so every column fits
             cell = (lambda value: Paragraph(str(value), small)) if wide else str
-            table = Table([[cell(c) for c in columns], *[[cell(v) for v in row] for row in rows]], repeatRows=1)
+            table = Table([[cell(c) for c in columns], *[[cell(v) for v in row] for row in rows]], repeatRows=1, hAlign="LEFT")
             table.setStyle(TableStyle([
                 ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#EEF4EA")),
                 ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),

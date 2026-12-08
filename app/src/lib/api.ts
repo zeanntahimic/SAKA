@@ -10,7 +10,7 @@ import Constants from 'expo-constants';
 
 import { supabase } from './supabase';
 
-function backendUrl(): string {
+export function backendUrl(): string {
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
   if (fromEnv) return fromEnv.replace(/\/$/, '');
   const expoHost = Constants.expoConfig?.hostUri?.split(':')[0];

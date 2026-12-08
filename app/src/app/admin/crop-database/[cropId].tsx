@@ -298,13 +298,20 @@ export default function EditCropScreen() {
         </View>
 
         {error ? <ErrorText text={error} /> : null}
-        {!isNew ? (
-          <BigButton label={t('admin.deleteCrop')} variant="secondary" onPress={confirmDelete} disabled={busy} />
-        ) : null}
       </Screen>
 
-      <SafeAreaView edges={['bottom']} style={{ padding: spacing.md, backgroundColor: colors.surface }}>
-        <BigButton label={busy ? t('auth.pleaseWait') : t('admin.saveCrop')} onPress={save} disabled={busy} />
+      {/* Always visible: Save, and Delete when editing a crop that already exists. */}
+      <SafeAreaView
+        edges={['bottom']}
+        style={{ flexDirection: 'row', gap: spacing.sm, padding: spacing.md, backgroundColor: colors.surface }}>
+        {!isNew ? (
+          <View style={{ flex: 1 }}>
+            <BigButton label={t('admin.deleteCrop')} variant="secondary" onPress={confirmDelete} disabled={busy} />
+          </View>
+        ) : null}
+        <View style={{ flex: 1 }}>
+          <BigButton label={busy ? t('auth.pleaseWait') : t('admin.saveCrop')} onPress={save} disabled={busy} />
+        </View>
       </SafeAreaView>
     </View>
   );

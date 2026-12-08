@@ -84,8 +84,8 @@ insert into public.crops
   (name_english, name_filipino, name_cebuano, crop_type, best_season, planting_season_start, days_to_harvest, ideal_temp_min, ideal_temp_max, max_rainfall)
 values
   ('White corn', 'Mais',    'Mais',    'Cereals',    'Both', 5,  105, 25, 33, 50),  -- matures at 105–108 days; rainfall placeholder
-  ('Eggplant',   'Talong',  'Talong',  'Vegetables', 'Both', 6,  70,  21, 29, 50),  -- 60–80 days after transplanting; rainfall placeholder
-  ('Okra',       'Okra',    'Okra',    'Vegetables', 'Both', 6,  55,  20, 30, 50),  -- flowers 40–75 days, pick 4–6 days later; rainfall placeholder
+  ('Eggplant',   'Talong',  'Talong',  'Vegetables', 'Both', 6,  70,  21, 30, 50),  -- 60–80 days after transplanting; max temp 30 (crop database PDF, 9 Dec 2026); rainfall placeholder
+  ('Okra',       'Okra',    'Okra',    'Vegetables', 'Both', 6,  60,  20, 30, 50),  -- 60 days (crop database PDF, 9 Dec 2026); rainfall placeholder
   ('Pechay',     'Pechay',  'Petsay',  'Vegetables', 'Dry',  12, 35,  18, 22, 30),  -- 30–45 days; rainfall placeholder
   -- Added 7 Dec 2026 (team list). Rainfall values are placeholders.
   ('Lettuce',      'Litsugas',       'Letsugas',  'Vegetables', 'Dry',   11, 30,  16,   21,   30),
@@ -94,14 +94,14 @@ values
   ('String beans', 'Sitaw',          'Batong',    'Vegetables', 'Both',  5,  60,  20,   35,   50),
   ('Mungbean',     'Monggo',         'Balatong',  'Cereals',    'Both',  5,  65,  20,   30,   50),
   ('Ampalaya',     'Ampalaya',       'Paliya',    'Vegetables', 'Both',  10, 70,  20,   35,   30),
-  ('Tomato',       'Kamatis',        'Kamatis',   'Vegetables', 'Dry',   11, 75,  21,   24,   30),
+  ('Tomato',       'Kamatis',        'Kamatis',   'Vegetables', 'Dry',   11, 85,  21,   24,   30),  -- 25–30 days seedling + 55–65 after transplanting
   ('Cabbage',      'Repolyo',        'Repolyo',   'Vegetables', 'Dry',   11, 75,  18,   20,   30),
   ('Squash',       'Kalabasa',       'Kalabasa',  'Vegetables', 'Both',  6,  85,  18,   30,   50),
   ('Carrot',       'Karot',          'Karot',     'Root crops', 'Dry',   10, 90,  15,   21,   30),
   ('Garlic',       'Bawang',         'Ahos',      'Root crops', 'Dry',   10, 110, null, null, 30),
   ('Potato',       'Patatas',        'Patatas',   'Root crops', 'Dry',   11, 110, 15,   20,   30),
   ('Rice',         'Palay',          'Humay',     'Cereals',    'Both',  6,  110, null, null, 50),  -- team: "up to 35 °C", no minimum
-  ('Sweet potato', 'Kamote',         'Kamote',    'Root crops', 'Both',  6,  120, 20,   30,   50),
+  ('Sweet potato', 'Kamote',         'Kamote',    'Root crops', 'Both',  6,  120, 25,   30,   50),
   ('Taro',         'Gabi',           'Gabi',      'Root crops', 'Rainy', 6,  150, 27,   29,   50),
   ('Cassava',      'Kamoteng kahoy', 'Balanghoy', 'Root crops', 'Both',  6,  270, null, null, 50)
 on conflict do nothing;
@@ -109,3 +109,32 @@ on conflict do nothing;
 -- Accounts (the Master Admin for each team member, and the demo farmer Jose Potracio)
 -- are created through Supabase Auth with a phone number, so they are added later,
 -- after the Supabase project is set up.
+
+-- ---------------------------------------------------------------------------
+-- Crop photos (9 Dec 2026, from the team's SAKA Crop Database, sheet Crop_photos).
+-- The files are in app/assets/crops/ and must also be uploaded to the public Storage bucket
+-- "crop-photos". All from Wikimedia Commons; CC BY / CC BY-SA photos name the author.
+-- Not added yet: Rice (the chosen photo is wheat), Cabbage (it shows a diseased head),
+-- Cowpea (its credit is for a different photo of dried beans).
+-- ---------------------------------------------------------------------------
+update public.crops as c set photo = p.photo, photo_source = p.photo_source
+from (values
+  ('Alugbati',     'alugbati.jpg',    'Judgefloro, CC0, Wikimedia Commons'),
+  ('Ampalaya',     'ampalaya.jpg',    'Jasper Greek Golangco, Copyrighted free use, Wikimedia Commons'),
+  ('Lettuce',      'lettuce.jpg',     'Geographer, CC BY 1.0, Wikimedia Commons'),
+  ('Pechay',       'pechay.jpg',      'Judgefloro, CC0, Wikimedia Commons'),
+  ('Taro',         'taro.jpg',        'David Monniaux, CC BY-SA 3.0, Wikimedia Commons'),
+  ('Carrot',       'carrot.jpg',      'Laisha np, CC BY-SA 4.0, Wikimedia Commons'),
+  ('Cassava',      'cassava.jpg',     'David Monniaux, CC BY-SA 3.0, Wikimedia Commons'),
+  ('Eggplant',     'eggplant.jpg',    'Azreey, CC BY-SA 4.0, Wikimedia Commons'),
+  ('Garlic',       'garlic.jpg',      'Thamizhpparithi Maari, CC BY-SA 4.0, Wikimedia Commons'),
+  ('Mungbean',     'mungbean.jpg',    'Ivar Leidus, CC BY-SA 4.0, Wikimedia Commons'),
+  ('Okra',         'okra.jpg',        'ArionStar, CC0, Wikimedia Commons'),
+  ('Potato',       'potato.jpg',      'Forest and Kim Starr, CC BY 3.0 US, Wikimedia Commons'),
+  ('String beans', 'sitaw.jpg',       'Vis M, CC BY-SA 4.0, Wikimedia Commons'),
+  ('Squash',       'squash.jpg',      'Obsidian Soul, CC0, Wikimedia Commons'),
+  ('White corn',   'whitecorn.jpg',   'wstoakLL, public domain, Wikimedia Commons'),
+  ('Sweet potato', 'sweetpotato.jpg', 'Shark2025, CC BY-SA 4.0, Wikimedia Commons'),
+  ('Tomato',       'tomato.jpg',      'Luigi Chiesa, CC BY-SA 3.0, Wikimedia Commons')
+) as p(name_english, photo, photo_source)
+where c.name_english = p.name_english and c.photo is null;

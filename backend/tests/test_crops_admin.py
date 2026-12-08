@@ -17,7 +17,7 @@ PENDING = CurrentUser(user_id="admin-2", role="admin", admin_status="Pending", p
 
 PECHAY = {
     "crop_id": 4, "name_english": "Pechay", "name_filipino": "Pechay", "name_cebuano": "Petsay", "local_names": [],
-    "description_cebuano": None, "crop_type": "Vegetables", "best_season": "Dry", "planting_season_start": 12,
+    "description_english": None, "description_cebuano": None, "crop_type": "Vegetables", "best_season": "Dry", "planting_season_start": 12,
     "days_to_harvest": 35, "ideal_temp_min": 18, "ideal_temp_max": 22, "max_rainfall": 30, "is_hidden": False,
     "last_updated": "2026-12-05T10:00:00+00:00",
 }
@@ -147,6 +147,11 @@ def test_edit_logs_only_what_changed(fakes):
 
 def test_a_crop_may_keep_its_own_names(fakes):
     assert client.patch("/crops/4", json=edit(description_cebuano="Itanom sa...")).status_code == 200
+
+
+def test_english_description_is_saved_and_logged(fakes):
+    assert client.patch("/crops/4", json=edit(description_english="  Pechay grows fast.  ")).status_code == 200
+    assert fakes.log[-1]["new_details"] == {"description_english": "Pechay grows fast."}
 
 
 def test_hiding_is_logged_as_hide(fakes):

@@ -35,7 +35,7 @@ Use as `t('myCrops.removeConfirm')`, `t('push.harvestToday', { crop })`.
 Plurals: keys with `_one` / `_other` plus a plain fallback key (some phones have no plural rules for `ceb`; Cebuano uses the same form for both).
 
 ## What is NOT in these files
-- Crop names and descriptions: from the database (`name_english`, `name_cebuano`, `description_cebuano`, `local_names`). Show `name_cebuano` when the language is `ceb`.
+- Crop names and descriptions: from the database (`name_english`, `name_cebuano`, `description_english`, `description_cebuano`, `local_names`). Show `name_cebuano` when the language is `ceb`.
 - AI planting plans: always English (`plan_language = 'English'`); show `ai.englishOnly` under the plan in Cebuano mode.
 - Terms of Service, Privacy Policy, FAQs: long texts, to be written by the team in both languages.
 

@@ -593,6 +593,7 @@
       "ideal_temp_min": "Saktong temperatura (min °C)",
       "ideal_temp_max": "Saktong temperatura (max °C)",
       "max_rainfall": "Pinakadaghang ulan (mm matag adlaw, opsyonal)",
+      "description_english": "Unsaon pagtanom (Iningles, opsyonal)",
       "description_cebuano": "Unsaon pagtanom (Binisaya, opsyonal)"
     },
     "badge": "ADMIN",

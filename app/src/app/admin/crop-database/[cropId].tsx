@@ -40,6 +40,7 @@ type Form = {
   ideal_temp_min: string;
   ideal_temp_max: string;
   max_rainfall: string;
+  description_english: string;
   description_cebuano: string;
   show_to_farmers: boolean;
 };
@@ -56,6 +57,7 @@ const EMPTY: Form = {
   ideal_temp_min: '',
   ideal_temp_max: '',
   max_rainfall: '',
+  description_english: '',
   description_cebuano: '',
   show_to_farmers: true,
 };
@@ -74,6 +76,7 @@ function toForm(crop: Crop): Form {
     ideal_temp_min: text(crop.ideal_temp_min),
     ideal_temp_max: text(crop.ideal_temp_max),
     max_rainfall: text(crop.max_rainfall),
+    description_english: crop.description_english ?? '',
     description_cebuano: crop.description_cebuano ?? '',
     show_to_farmers: !crop.is_hidden,
   };
@@ -91,6 +94,7 @@ function toBody(form: Form) {
     name_filipino: form.name_filipino,
     name_cebuano: form.name_cebuano,
     local_names: form.local_names.split(',').map((name) => name.trim()).filter(Boolean),
+    description_english: form.description_english,
     description_cebuano: form.description_cebuano,
     crop_type: form.crop_type || null,
     best_season: form.best_season || null,
@@ -256,6 +260,13 @@ export default function EditCropScreen() {
           value={form.max_rainfall}
           onChangeText={(v) => set('max_rainfall', v)}
           error={fieldError('max_rainfall')}
+        />
+        <TextField
+          label={t('admin.field.description_english')}
+          multiline
+          value={form.description_english}
+          onChangeText={(v) => set('description_english', v)}
+          style={{ minHeight: 96, textAlignVertical: 'top' }}
         />
         <TextField
           label={t('admin.field.description_cebuano')}

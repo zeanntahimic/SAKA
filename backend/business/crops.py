@@ -3,7 +3,7 @@
 An Active admin adds, edits, hides or unhides ("Show to farmers") and deletes crops. Photos come later.
 Rules:
   * Required: name_english, name_filipino, name_cebuano, crop_type, best_season, planting_season_start
-    (month 1-12), days_to_harvest (whole number > 0). Optional: local_names, description_cebuano,
+    (month 1-12), days_to_harvest (whole number > 0). Optional: local_names, description_english, description_cebuano,
     ideal_temp_min / ideal_temp_max (both or neither, min < max), max_rainfall (mm/day, >= 0).
     Missing or invalid fields come back by name so the app can highlight them.
   * A name used by another crop -> "Crop already exists."
@@ -39,6 +39,7 @@ NAME_FIELDS = ("name_english", "name_filipino", "name_cebuano")
 EDITABLE = (
     *NAME_FIELDS,
     "local_names",
+    "description_english",
     "description_cebuano",
     "crop_type",
     "best_season",
@@ -61,6 +62,7 @@ class CropInput(BaseModel):
     name_filipino: str | None = None
     name_cebuano: str | None = None
     local_names: list[str] = []
+    description_english: str | None = None
     description_cebuano: str | None = None
     crop_type: str | None = None
     best_season: str | None = None
@@ -95,6 +97,7 @@ def clean(body: CropInput) -> dict:
         "name_filipino": text(body.name_filipino),
         "name_cebuano": text(body.name_cebuano),
         "local_names": [name.strip() for name in body.local_names if name.strip()],
+        "description_english": text(body.description_english),
         "description_cebuano": text(body.description_cebuano),
         "crop_type": body.crop_type,
         "best_season": body.best_season,

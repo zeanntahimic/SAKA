@@ -593,6 +593,7 @@
       "ideal_temp_min": "Ideal temp (min °C)",
       "ideal_temp_max": "Ideal temp (max °C)",
       "max_rainfall": "Max rainfall (mm per day, optional)",
+      "description_english": "How to grow (English, optional)",
       "description_cebuano": "How to grow (Cebuano, optional)"
     },
     "badge": "ADMIN",

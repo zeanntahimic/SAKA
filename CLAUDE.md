@@ -119,7 +119,7 @@ Enforce roles in the backend (`access.py`) AND with Supabase RLS.
 
 **Crops**
 - Required: `name_english`, `name_filipino`, `name_cebuano`, `best_season` (Rainy, Dry, or Both), `planting_season_start` (month), `crop_type`, `days_to_harvest` (whole number > 0).
-  Optional: `local_names`, `description_cebuano`, `ideal_temp_min`, `ideal_temp_max` (°C, min < max), `max_rainfall` (mm/day), photo (JPG/PNG ≤ 2 MB) with `photo_source`.
+  Optional: `local_names`, `description_english`, `description_cebuano`, `ideal_temp_min`, `ideal_temp_max` (°C, min < max), `max_rainfall` (mm/day), photo (JPG/PNG ≤ 2 MB) with `photo_source`.
 - Name used by another crop → "Crop already exists." Missing/invalid fields are highlighted.
 - Crop types for filters: Cereals, Vegetables, Root crops, Fruits.
 - Harvest time buckets (from `days_to_harvest`): 1 week, 2 weeks, 3 weeks, 1 month, more than 1 month.
@@ -189,7 +189,7 @@ Use Supabase Auth for the phone login and link `users.user_id` to the auth user;
 |---|---|
 | D1 `users` | PK user_id; phone_number*; role* (guest not stored; 'farmer','admin','master_admin'); otp_code; otp_expires_at; wrong_otp_tries; locked_until; created_at*; FK psgc_code; language ('English'/'Cebu-Bisaya'); text_size ('Normal'/'Large'); offline_setting; tour_seen; terms_accepted; first_name; last_name; affiliation; office_or_organization; position; prc_number; admin_status ('Pending','Active','Declined','Deactivated'); FK invite_id; responsibility_accepted; upgraded_from_farmer; FK verified_by; FK deactivated_by; deactivation_reason |
 | D2 `invite_links` | PK invite_id; link_code*; invitee_name; invitee_office; invitee_position; FK created_by*; created_at*; expires_at*; status* ('Unused','Used','Cancelled','Expired'); FK cancelled_by |
-| D3 `crops` | PK crop_id; name_english*; name_filipino*; name_cebuano*; local_names (list); description_cebuano; crop_type*; best_season*; planting_season_start* (month number); days_to_harvest*; ideal_temp_min; ideal_temp_max; max_rainfall; photo; photo_source; is_hidden; last_updated |
+| D3 `crops` | PK crop_id; name_english*; name_filipino*; name_cebuano*; local_names (list); description_english (added 9 Dec 2026, C33); description_cebuano; crop_type*; best_season*; planting_season_start* (month number); days_to_harvest*; ideal_temp_min; ideal_temp_max; max_rainfall; photo; photo_source; is_hidden; last_updated |
 | D4 `crop_suggestions` | PK suggestion_id; FK farmer_id*; crop_name*; notes; status* ('Pending','Approved','Rejected'); rejection_reason; FK reviewed_by; submitted_at*; FK crop_id (set when approved) |
 | D5 `change_log` | PK log_id; FK admin_id*; FK crop_id*; action* ('add','edit','hide','unhide','delete','undo'); old_details; new_details; changed_at*; FK undone_by; undo_reason |
 | D6 `saved_crops` | PK saved_id; FK user_id*; FK crop_id*; saved_at*; available_offline |

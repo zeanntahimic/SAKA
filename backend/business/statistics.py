@@ -4,7 +4,8 @@ Figures 16.2.1-16.2.3, 31, 83, 84, 100).
   * updateDailyTotals(): once a day (6:00 AM run) the usage_events are added up per crop and per
     location for each period (this week, this month, this year, all time), together with how many
     crops are in Saved Crops and My Crops now and how many farmers and SMS subscribers each
-    city/municipality has. Saved in usage_statistics.
+    city/municipality has. Saved in usage_statistics. Since 9 Dec 2026 (C34) the same totals are also
+    made again whenever the Statistics page or a report is opened, so the numbers are always current.
   * viewStatistics(period) / filterByLocation(psgcCode): GET /statistics (Active admins, Master Admin).
     Most-viewed and most-planted crops, searches with no results, farmers and SMS subscribers per
     city/municipality, and a table of crops. No data -> "No data for this period yet."
@@ -191,15 +192,14 @@ def update_daily_totals(today: date) -> int:
     return saved
 
 
-def saved_or_new(period: str, place: str | None) -> dict:
-    """The saved totals; if the daily run has not made them yet (new database), make them now."""
-    row = usage_statistics.get(period, place)
-    if row is None:
-        events = in_period(usage_events.since(period_start(period, clock.today())), None, place)
-        row = compute_daily_totals(events, **_shared_counts(), location=place)
-        usage_statistics.replace(period, place, row)
-        row = {**row, "period": period, "location_filter": place}
-    return row
+def current_totals(period: str, place: str | None) -> dict:
+    """Up-to-date totals (team decision 9 Dec 2026, docs/changes-from-labs.md C34): added up again each
+    time the Statistics page or a report is opened, so a crop planted or harvested a minute ago is
+    counted. The result is also saved in usage_statistics, like the daily run does."""
+    events = in_period(usage_events.since(period_start(period, clock.today())), None, place)
+    row = compute_daily_totals(events, **_shared_counts(), location=place)
+    usage_statistics.replace(period, place, row)
+    return {**row, "period": period, "location_filter": place}
 
 
 # ---------------------------------------------------------------------------
@@ -212,7 +212,7 @@ def statistics_for(period: PeriodKey, psgc_code: str | None) -> dict:
         raise HTTPException(status_code=404, detail={"code": "location_not_found", "message": "This place is not in SAKA."})
     crop_names = {crop["crop_id"]: crop for crop in crops.names()}
     place_names = {place["psgc_code"]: place["city_municipality"] for place in locations.all_locations()}
-    return for_display(saved_or_new(PERIODS[period], psgc_code), crop_names, place_names)
+    return for_display(current_totals(PERIODS[period], psgc_code), crop_names, place_names)
 
 
 @router.get("")

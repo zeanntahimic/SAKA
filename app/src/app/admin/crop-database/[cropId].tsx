@@ -184,9 +184,10 @@ export default function EditCropScreen() {
       router.back();
       return;
     } catch (problem) {
-      if (problem instanceof ApiError && problem.code === 'in_my_crops') setError(t('admin.cantDelete'));
-      else if (problem instanceof ApiError && problem.code === 'network') setError(t('common.needsInternet'));
-      else setError(problem instanceof ApiError ? problem.message : t('errors.unknown'));
+      // A pop-up, not text under the form: the admin is at the bottom bar, far from the form's end.
+      if (problem instanceof ApiError && problem.code === 'in_my_crops') Alert.alert(t('admin.cantDelete'));
+      else if (problem instanceof ApiError && problem.code === 'network') Alert.alert(t('common.needsInternet'));
+      else Alert.alert(problem instanceof ApiError ? problem.message : t('errors.unknown'));
     }
     setBusy(false);
   }

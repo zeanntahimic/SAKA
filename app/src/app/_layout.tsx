@@ -39,6 +39,9 @@ function RoleRoutes() {
       <Stack.Protected guard={role === 'admin'}>
         <Stack.Screen name="admin" />
       </Stack.Protected>
+      <Stack.Protected guard={role === 'master_admin'}>
+        <Stack.Screen name="master-admin" />
+      </Stack.Protected>
     </Stack>
   );
 }

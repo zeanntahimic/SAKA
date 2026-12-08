@@ -1,6 +1,6 @@
 /**
  * Admin tabs (wireframes: Crops, Requests, Stats, Settings).
- * Requests = crop suggestions from farmers (UC7). Stats (UC16) comes later.
+ * Requests = crop suggestions from farmers (UC7). Stats = crop usage statistics (UC16).
  */
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,10 @@ export default function AdminTabs() {
           title: t('tabs.requests'),
           tabBarIcon: tabIcon({ ios: 'tray.full.fill', android: 'inbox', web: 'inbox' }),
         }}
+      />
+      <Tabs.Screen
+        name="stats"
+        options={{ title: t('tabs.stats'), tabBarIcon: tabIcon({ ios: 'chart.bar.fill', android: 'bar_chart', web: 'bar_chart' }) }}
       />
       <Tabs.Screen
         name="settings"

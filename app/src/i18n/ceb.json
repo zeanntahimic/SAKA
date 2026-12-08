@@ -664,7 +664,36 @@
     "downloadReport": "I-download ang report",
     "mostViewed": "Labing gitan-aw nga tanom",
     "mostPlanted": "Labing gitanom nga tanom",
-    "noResultSearches": "Pangita nga walay resulta"
+    "noResultSearches": "Pangita nga walay resulta",
+    "period": "Panahon",
+    "place": "Siyudad o lungsod",
+    "allCebu": "Tibuok Sugbo",
+    "updated": "Gi-update ang mga total {{date}}",
+    "cropViews": "Pagtan-aw sa tanom",
+    "inMyCrops": "Sa My Crops",
+    "plansMade": "Mga plano nga nahimo",
+    "weatherChecks": "Pagsusi sa panahon",
+    "none": "Wala alang niini nga panahon.",
+    "considerAdding": "Hunahunaa ang pagdugang niini nga mga tanom",
+    "farmersPerPlace": "Mga mag-uuma ug SMS subscriber",
+    "farmers": "Mga mag-uuma",
+    "smsSubscribers": "SMS subscriber",
+    "cropTable": "Mga Tanom",
+    "cropTableHint": "Pindota ang tanom aron makita ang detalye.",
+    "cropDetailsHint": "Ablihan ang statistics niini nga tanom",
+    "cropDetails": "Statistics sa tanom",
+    "views": "Pagtan-aw",
+    "savedNow": "Sa Saved Crops",
+    "myCropsNow": "Sa My Crops karon",
+    "planted": "Kapila gitanom",
+    "harvested": "Naani",
+    "removed": "Gitangtang",
+    "autoCleared": "Awtomatikong natangtang",
+    "plans": "Mga plano sa pagtanom",
+    "chooseFormat": "Ang PDF para basahon ug ipaambit sa mga partner. Ang CSV para sa spreadsheet.",
+    "pdf": "PDF",
+    "csv": "CSV",
+    "privacyNote": "Mga total lang, walay ngalan o numero sa telepono. Ang ihap nga 1 hangtod 4 makita nga \"ubos sa 5\"."
   },
   "app": {
     "subtitle": "Kauban sa imong umahan sa pagtanom",
@@ -679,13 +708,15 @@
   },
   "tabs": {
     "crops": "Mga Tanom",
-    "requests": "Mga Hangyo"
+    "requests": "Mga Hangyo",
+    "stats": "Stats"
   },
   "placeholder": {
     "comingSoon": "Gihimo pa kini nga screen."
   },
   "masterAdmin": {
-    "notInMvp": "Ang Master Admin dashboard wala pa sa MVP."
+    "notInMvp": "Ang Master Admin dashboard wala pa sa MVP.",
+    "badge": "MASTER ADMIN · SAKA TEAM"
   },
   "errors": {
     "invalid_phone": "Palihug i-type ang sakto ug rehistrado nga numero sa cellphone",

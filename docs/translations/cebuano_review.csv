@@ -663,3 +663,34 @@ admin.rejectTitle,"Reject ""{{crop}}"": reason for the farmer","Dili aprobahan a
 admin.sendRejection,Send rejection,Ipadala ang pagdumili,,,yes
 admin.alreadyReviewed,This suggestion was already reviewed by another admin.,Nasusi na kini nga sugyot sa laing admin.,,,yes
 admin.approvingSuggestion,"Adding the suggested crop ""{{crop}}"". The suggestion is approved when you save.","Gidugang ang gisugyot nga tanom nga ""{{crop}}"". Ma-aprobahan ang sugyot inig save nimo.",,,yes
+tabs.stats,Stats,Stats,,,yes
+masterAdmin.badge,MASTER ADMIN · SAKA TEAM,MASTER ADMIN · SAKA TEAM,,,yes
+stats.period,Period,Panahon,,,yes
+stats.place,City or municipality,Siyudad o lungsod,,,yes
+stats.allCebu,All Cebu,Tibuok Sugbo,,,yes
+stats.updated,Totals updated {{date}},Gi-update ang mga total {{date}},,,yes
+stats.cropViews,Crop views,Pagtan-aw sa tanom,,,yes
+stats.inMyCrops,In My Crops,Sa My Crops,,,yes
+stats.plansMade,Plans made,Mga plano nga nahimo,,,yes
+stats.weatherChecks,Weather checks,Pagsusi sa panahon,,,yes
+stats.none,None for this period.,Wala alang niini nga panahon.,,,yes
+stats.considerAdding,Consider adding these crops,Hunahunaa ang pagdugang niini nga mga tanom,,,yes
+stats.farmersPerPlace,Farmers and SMS subscribers,Mga mag-uuma ug SMS subscriber,,,yes
+stats.farmers,Farmers,Mga mag-uuma,,,yes
+stats.smsSubscribers,SMS subscribers,SMS subscriber,,,yes
+stats.cropTable,Crops,Mga Tanom,,,yes
+stats.cropTableHint,Tap a crop to see its details.,Pindota ang tanom aron makita ang detalye.,,,yes
+stats.cropDetailsHint,Opens this crop's statistics,Ablihan ang statistics niini nga tanom,,,yes
+stats.cropDetails,Crop statistics,Statistics sa tanom,,,yes
+stats.views,Views,Pagtan-aw,,,yes
+stats.savedNow,In Saved Crops,Sa Saved Crops,,,yes
+stats.myCropsNow,In My Crops now,Sa My Crops karon,,,yes
+stats.planted,Times planted,Kapila gitanom,,,yes
+stats.harvested,Harvested,Naani,,,yes
+stats.removed,Removed,Gitangtang,,,yes
+stats.autoCleared,Auto-cleared,Awtomatikong natangtang,,,yes
+stats.plans,Planting plans,Mga plano sa pagtanom,,,yes
+stats.chooseFormat,PDF is for reading and sharing with partners. CSV is for spreadsheets.,Ang PDF para basahon ug ipaambit sa mga partner. Ang CSV para sa spreadsheet.,,,yes
+stats.pdf,PDF,PDF,,,yes
+stats.csv,CSV,CSV,,,yes
+stats.privacyNote,"Totals only, no names or phone numbers. Counts from 1 to 4 show as ""fewer than 5"".","Mga total lang, walay ngalan o numero sa telepono. Ang ihap nga 1 hangtod 4 makita nga ""ubos sa 5"".",,,yes

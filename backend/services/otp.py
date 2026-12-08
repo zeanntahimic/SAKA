@@ -1,6 +1,6 @@
 """OTP and Verification Service (Lab 12 Infrastructure Services, Figure 38).
 
-Who makes and texts the 6-digit code (team decision 8 Dec 2026, docs/changes-from-labs.md C27):
+Who makes and texts the 6-digit code (team decision 8 Dec 2026, docs/changes-from-labs.md C31):
   * Numbers on Supabase's test list (Authentication > Phone > Test phone numbers): Supabase accepts
     their fixed code and texts nothing, so no load is used.
   * Every other number: Supabase has no SMS company set up (its Twilio setting is only a filler), so

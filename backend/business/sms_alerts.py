@@ -344,7 +344,7 @@ def send_test_sms(body: TestSmsRequest, admin: CurrentUser = Depends(require(ADM
 
 @admin_router.get("/recipients")
 def test_sms_recipients(admin: CurrentUser = Depends(require(ADMIN, MASTER_ADMIN))):
-    """Accounts the Test SMS screen can pick from (team decision 8 Dec 2026, docs/changes-from-labs.md C28).
+    """Accounts the Test SMS screen can pick from (team decision 8 Dec 2026, docs/changes-from-labs.md C32).
     Numbers are partly hidden; the full number never leaves the backend."""
     return [
         {

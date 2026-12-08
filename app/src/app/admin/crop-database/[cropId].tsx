@@ -4,6 +4,7 @@
  * Fields follow the labs (CLAUDE.md "Crops"), not the wireframe's min/max days: one days_to_harvest.
  * The backend checks everything (backend/business/crops.py) and names the wrong fields; they are
  * highlighted here. If another admin saved the crop first, the latest version is loaded to review.
+ * "Delete crop" (edit only) asks first (wf_11a); a crop in a farmer's My Crops cannot be deleted.
  * Photo upload comes later.
  */
 import { router, useLocalSearchParams } from 'expo-router';
@@ -22,6 +23,7 @@ import { SelectField } from '@/components/SelectField';
 import { FieldLabel, TextField } from '@/components/TextField';
 import { colors, spacing } from '@/components/theme';
 import { ApiError, apiPatch, apiPost } from '@/lib/api';
+import { askToDeleteCrop } from '@/lib/cropDelete';
 import { CROP_TYPES, type Crop, type CropType, type Season } from '@/lib/cropSearch';
 import { supabase } from '@/lib/supabase';
 import { cropTypeKey } from '@/i18n/keys';
@@ -168,6 +170,10 @@ export default function EditCropScreen() {
     setBusy(false);
   }
 
+  function confirmDelete() {
+    askToDeleteCrop(t, { crop_id: cropId!, name_english: form.name_english }, () => router.back());
+  }
+
   const months = Array.from({ length: 12 }, (_, index) => ({ value: String(index + 1), label: t(`months.${index}`) }));
 
   if (loading) {
@@ -277,8 +283,18 @@ export default function EditCropScreen() {
         {error ? <ErrorText text={error} /> : null}
       </Screen>
 
-      <SafeAreaView edges={['bottom']} style={{ padding: spacing.md, backgroundColor: colors.surface }}>
-        <BigButton label={busy ? t('auth.pleaseWait') : t('admin.saveCrop')} onPress={save} disabled={busy} />
+      {/* Always visible: Save, and Delete when editing a crop that already exists. */}
+      <SafeAreaView
+        edges={['bottom']}
+        style={{ flexDirection: 'row', gap: spacing.sm, padding: spacing.md, backgroundColor: colors.surface }}>
+        {!isNew ? (
+          <View style={{ flex: 1 }}>
+            <BigButton label={t('admin.deleteCrop')} variant="secondary" onPress={confirmDelete} disabled={busy} />
+          </View>
+        ) : null}
+        <View style={{ flex: 1 }}>
+          <BigButton label={busy ? t('auth.pleaseWait') : t('admin.saveCrop')} onPress={save} disabled={busy} />
+        </View>
       </SafeAreaView>
     </View>
   );

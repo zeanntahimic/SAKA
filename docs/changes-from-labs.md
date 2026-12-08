@@ -83,8 +83,9 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | C28 | Download report (UC16) | The app asks PDF or CSV, the backend makes a **one-time link (5 minutes)** and the phone's browser downloads the file (no new app library; works in Expo Go). The report states the period, place, when the totals were updated, who made it ("Name (Admin)" / "(Master Admin)") and when. PDF made with `reportlab` (CLAUDE.md tech stack). | 8 Dec. |
 | C29 | Master Admin screens (before UC14) | A Master Admin now opens `master-admin/` with two tabs: **Statistics** (same page as the admins', Figure 16.2.3) and **Settings** (language, text size, Terms/Privacy/Help, log out). The Admin Control tab comes with UC14. | 8 Dec. |
 | C26 | Suggest a Crop: "Approve and add" | Approving opens the Add Crop form with the suggested name filled in. The request becomes Approved only when the crop is saved (`POST /crops` with `suggestion_ids`); if the admin leaves the form, it stays Pending. The farmers who suggested it get "Your suggested crop ... was added. Tap to see it." instead of the general "New Crop Alert!". | Team decision (cielo), 8 Dec. |
-| C27 | Login codes for real numbers | Supabase Auth still logs people in, but Supabase has no SMS company set up (its Twilio setting is only a filler). For a number that is not on Supabase's test list, the backend makes the 6-digit code itself, keeps only its hash in `users.otp_code` / `otp_expires_at` (ERD D1 fields, 5 minutes), and texts it through SMSGate like the alerts (`sms_messages.purpose = 'login code'`, code hidden in the saved copy, never retried). A right code marks the number verified in Supabase Auth and logs the person in. Supabase test numbers still get no text (no load used). Same 60 s / 5 tries / 15 min rules. Needs `SMS_MODE` cloud or local. | Team decision (Zeann), 8 Dec. |
-| C28 | Test SMS: pick an account | The admin Test SMS screen lists the 50 newest accounts (number partly hidden, e.g. +63995****571, name for admins, role) to send the test text to, besides typing a number. Admins can therefore text any account a fixed test message; the full number never reaches the app (`GET /admin/sms/recipients`, `POST /admin/sms/test` with `user_id`). | Team decision (Zeann), 8 Dec. |
+| C30 | wf_11 / wf_11a Delete crop | Follows wf_11: **each row of the Crop Database list has a red "Delete" button** (also in the bottom bar of the Edit Crop screen, next to Save). It asks first with the wf_11a pop-up ("Delete [crop]? Farmers will no longer see this crop..."). A crop in any farmer's My Crops is refused with "This crop is in a farmer's My Crops. Hide it instead." The change log keeps the whole crop as old details, for Undo (UC14). Other Active admins are notified; farmers are not. Hide/Show stays the "Show to farmers" switch on the Edit screen. | Easy to find (first test: the button inside Edit was missed). |
+| C31 | Login codes for real numbers | Supabase Auth still logs people in, but Supabase has no SMS company set up (its Twilio setting is only a filler). For a number that is not on Supabase's test list, the backend makes the 6-digit code itself, keeps only its hash in `users.otp_code` / `otp_expires_at` (ERD D1 fields, 5 minutes), and texts it through SMSGate like the alerts (`sms_messages.purpose = 'login code'`, code hidden in the saved copy, never retried). A right code marks the number verified in Supabase Auth and logs the person in. Supabase test numbers still get no text (no load used). Same 60 s / 5 tries / 15 min rules. Needs `SMS_MODE` cloud or local. | Team decision (Zeann), 8 Dec. |
+| C32 | Test SMS: pick an account | The admin Test SMS screen lists the 50 newest accounts (number partly hidden, e.g. +63995****571, name for admins, role) to send the test text to, besides typing a number. Admins can therefore text any account a fixed test message; the full number never reaches the app (`GET /admin/sms/recipients`, `POST /admin/sms/test` with `user_id`). | Team decision (Zeann), 8 Dec. |
 
 ---
 
@@ -149,7 +150,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 |---|---|---|---|
 | F1 | Push notifications | Saved and shown in Alerts. The sender and phone registration are ready. | Development build + Expo/EAS project + Firebase (B5). |
 | F2 | SMS | Real texts through SMSGate (cloud or local) or mock (B8). Simple subscription (B10). | Another number with a verification code, choosing SMS types, the STOP reply (needs SMSGate's webhook, which needs a public HTTPS address for the backend). |
-| F3 | Offline library | The phone keeps a full copy of visible crops, refreshed when online. Saved Crops and My Crops lists are kept on the phone too. | D8 `offline_library` with delta sync, storage numbers and per-crop toggles (UC13). |
+| F3 | Offline library | The phone keeps its own copy of visible crops with delta sync (8 Dec 2026): it downloads only crops changed since the newest `last_updated` it received, or missing on the phone, and drops hidden and deleted crops. Saved Crops and My Crops lists are kept on the phone too; storage numbers and per-crop toggles are in Settings (UC13). | D8 `offline_library` table (not filled; the phone copy is used instead). |
 | F4 | "Not enough storage" check | Not done; offline access is always allowed. | Needs `expo-file-system` (ask the team). |
 | F5 | Languages | English screens and messages only. AI plans stay English as decided. | `ceb.json` and Cebuano messages. |
 | F6 | Locations | 10 demo Cebu locations (PSGC codes), province Cebu only. | Full PSGC list. |
@@ -168,7 +169,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 - UC15 Quick Tour
 
 **Parts of built use cases:**
-- UC6: delete and photo upload.
+- UC6: photo upload, "In N My Crops" counts.
 - UC1: farmer Quick Tour after sign-up.
 
 **Data the team still owes:**

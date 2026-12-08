@@ -625,7 +625,10 @@
     "rejectTitle": "Dili aprobahan ang \"{{crop}}\": rason para sa mag-uuma",
     "sendRejection": "Ipadala ang pagdumili",
     "alreadyReviewed": "Nasusi na kini nga sugyot sa laing admin.",
-    "approvingSuggestion": "Gidugang ang gisugyot nga tanom nga \"{{crop}}\". Ma-aprobahan ang sugyot inig save nimo."
+    "approvingSuggestion": "Gidugang ang gisugyot nga tanom nga \"{{crop}}\". Ma-aprobahan ang sugyot inig save nimo.",
+    "deleteCrop": "Papason ang tanom",
+    "deleteTitle": "Papason ang {{crop}}?",
+    "deleteBody": "Dili na makita sa mga mag-uuma kini nga tanom. Matangtang kini sa Gi-save nga Tanom ug sa mga na-save nga AI plan. Ma-save ang kausaban sa change log."
   },
   "master": {
     "dashboard": "Master Admin Dashboard",

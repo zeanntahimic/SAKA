@@ -702,3 +702,6 @@ stats.chooseFormat,PDF is for reading and sharing with partners. CSV is for spre
 stats.pdf,PDF,PDF,,,yes
 stats.csv,CSV,CSV,,,yes
 stats.privacyNote,"Totals only, no names or phone numbers. Counts from 1 to 4 show as ""fewer than 5"".","Mga total lang, walay ngalan o numero sa telepono. Ang ihap nga 1 hangtod 4 makita nga ""ubos sa 5"".",,,yes
+admin.deleteCrop,Delete crop,Papason ang tanom,,,yes
+admin.deleteTitle,Delete {{crop}}?,Papason ang {{crop}}?,,,yes
+admin.deleteBody,Farmers will no longer see this crop. It will be removed from Saved Crops and saved AI plans. The change is saved in the change log.,Dili na makita sa mga mag-uuma kini nga tanom. Matangtang kini sa Gi-save nga Tanom ug sa mga na-save nga AI plan. Ma-save ang kausaban sa change log.,,,yes

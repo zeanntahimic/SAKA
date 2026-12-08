@@ -625,7 +625,10 @@
     "rejectTitle": "Reject \"{{crop}}\": reason for the farmer",
     "sendRejection": "Send rejection",
     "alreadyReviewed": "This suggestion was already reviewed by another admin.",
-    "approvingSuggestion": "Adding the suggested crop \"{{crop}}\". The suggestion is approved when you save."
+    "approvingSuggestion": "Adding the suggested crop \"{{crop}}\". The suggestion is approved when you save.",
+    "deleteCrop": "Delete crop",
+    "deleteTitle": "Delete {{crop}}?",
+    "deleteBody": "Farmers will no longer see this crop. It will be removed from Saved Crops and saved AI plans. The change is saved in the change log."
   },
   "master": {
     "dashboard": "Master Admin Dashboard",

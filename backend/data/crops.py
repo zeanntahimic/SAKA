@@ -1,6 +1,12 @@
 """Data Access Layer for table D3 crops."""
 
+from postgrest.exceptions import APIError
+
 from data.supabase_client import get_client
+
+
+class CropInUse(Exception):
+    """The database refused to delete a crop because it is in someone's My Crops (on delete restrict)."""
 
 
 def get(crop_id: int) -> dict | None:
@@ -27,6 +33,17 @@ def add(crop: dict) -> dict:
 def update(crop_id: int, fields: dict) -> dict:
     """last_updated is set by a database trigger on every update."""
     return get_client().table("crops").update(fields).eq("crop_id", crop_id).execute().data[0]
+
+
+def delete(crop_id: int) -> None:
+    """Deletes the crop. The database also removes its Saved Crops, planting plans, weather checks and
+    calendar events (on delete cascade), and refuses if it is in any My Crops (on delete restrict)."""
+    try:
+        get_client().table("crops").delete().eq("crop_id", crop_id).execute()
+    except APIError as error:
+        if error.code == "23503":  # foreign key violation: a my_crops row still points to this crop
+            raise CropInUse() from error
+        raise
 
 
 def season_starts_in(month: int) -> list[dict]:

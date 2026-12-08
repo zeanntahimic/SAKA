@@ -74,3 +74,24 @@ def delete_account(user_id: str) -> None:
     """Delete the login (Supabase Auth). The users row and every row that belongs to it go with it
     (on delete cascade); usage_events have no user id, so the anonymous totals stay."""
     get_client().auth.admin.delete_user(user_id)
+
+
+def count_by_location() -> dict[str, int]:
+    """How many farmers and admins have each location (psgc_code). Totals only, for statistics (UC16)."""
+    counts: dict[str, int] = {}
+    for code in _column_in_pages("users", "psgc_code", roles=("farmer", "admin")):
+        if code:
+            counts[code] = counts.get(code, 0) + 1
+    return counts
+
+
+def _column_in_pages(table: str, column: str, roles: tuple[str, ...]) -> list:
+    values: list = []
+    while True:
+        page = (
+            get_client().table(table).select(column).in_("role", list(roles))
+            .order("user_id").range(len(values), len(values) + 999).execute().data
+        )
+        values.extend(row[column] for row in page)
+        if len(page) < 1000:
+            return values

@@ -22,3 +22,7 @@ def get_many(psgc_codes: list[str]) -> list[dict]:
 def set_storm_alert_level(psgc_code: str, level: str) -> None:
     """'Clear' or 'Storm' (Lucid "Location" states: Clear <-> Storm Alert Active)."""
     get_client().table("locations").update({"storm_alert_level": level}).eq("psgc_code", psgc_code).execute()
+
+
+def all_locations() -> list[dict]:
+    return get_client().table("locations").select("psgc_code, province, city_municipality").order("city_municipality").execute().data

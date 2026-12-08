@@ -1,6 +1,6 @@
 """Crop Information Management Subsystem: Crop Database Management Function (UC6, CLAUDE.md "Crops").
 
-An Active admin adds, edits, hides or unhides ("Show to farmers") and deletes crops. Photos come later.
+An Active admin adds, edits, hides or unhides ("Show to farmers") and deletes crops, and sets the photo.
 Rules:
   * Required: name_english, name_filipino, name_cebuano, crop_type, best_season, planting_season_start
     (month 1-12), days_to_harvest (whole number > 0). Optional: local_names, description_english, description_cebuano,
@@ -17,8 +17,14 @@ Rules:
     and its owner is told (harvest_reminders).
   * Two admins editing: the app sends the last_updated it saw; if the crop changed since, the
     later admin gets the latest version to review (409 "changed_by_other").
+  * Photo (PUT /crops/{id}/photo): JPG or PNG, at most 2 MB, with photo_source (who took it / the
+    license). Stored in Supabase Storage under a new name each time (old files stay for Undo); logged as
+    an edit of photo / photo_source. DELETE /crops/{id}/photo removes it from the crop.
 """
 
+import base64
+import binascii
+import time
 from datetime import date, datetime
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -28,7 +34,7 @@ from access import ADMIN, CurrentUser, require
 from business import harvest_notifications, sms_alerts, suggestions
 from business.my_crops import early_share, harvest_dates
 from business.notifications import notify
-from data import change_log, crops, my_crops, users
+from data import change_log, crop_photos, crops, my_crops, users
 from services import clock
 
 router = APIRouter(prefix="/crops", tags=["crop database"])
@@ -53,6 +59,8 @@ EDITABLE = (
 ALREADY_EXISTS = "Crop already exists."
 IN_MY_CROPS = "This crop is in a farmer's My Crops. Hide it instead."
 CHECK_FIELDS = "Please check the highlighted details."
+PHOTO_MAX_BYTES = 2 * 1024 * 1024
+PHOTO_TYPES = {bytes([0xFF, 0xD8, 0xFF]): ("jpg", "image/jpeg"), bytes([0x89]) + b"PNG": ("png", "image/png")}  # first bytes of the file
 
 
 class CropInput(BaseModel):
@@ -290,3 +298,78 @@ def recalculate_harvest_dates(crop: dict) -> int:
     if harvest_by_user:
         sms_alerts.in_background(sms_alerts.harvest_date_changed_copies, crop, harvest_by_user)
     return len(entries)
+
+
+# --- Photo -------------------------------------------------------------------------------------
+
+
+class PhotoInput(BaseModel):
+    # The picture as base64 text (the app reads it with expo-image-picker). Empty = keep the photo and
+    # change only photo_source.
+    image_base64: str | None = None
+    photo_source: str = ""
+
+
+def photo_problems(data: bytes | None, source: str, has_photo: bool) -> dict[str, str]:
+    """{field: problem} for the photo form."""
+    found = {}
+    if data is not None:
+        if not any(data.startswith(start) for start in PHOTO_TYPES):
+            found["photo"] = "invalid_type"
+        elif len(data) > PHOTO_MAX_BYTES:
+            found["photo"] = "too_big"
+    elif not has_photo:
+        found["photo"] = "required"
+    if not source.strip():
+        found["photo_source"] = "required"
+    return found
+
+
+def photo_type(data: bytes) -> tuple[str, str]:
+    return next(kind for start, kind in PHOTO_TYPES.items() if data.startswith(start))
+
+
+@router.put("/{crop_id}/photo")
+def set_crop_photo(crop_id: int, body: PhotoInput, admin: CurrentUser = Depends(require(ADMIN))):
+    """Add or replace the crop's photo (JPG or PNG, at most 2 MB) and its source."""
+    current = crops.get(crop_id)
+    if current is None:
+        raise HTTPException(status_code=404, detail={"code": "crop_not_found", "message": "This crop is not in the database."})
+    data = None
+    if body.image_base64:
+        try:
+            data = base64.b64decode(body.image_base64.split(",")[-1], validate=True)
+        except (binascii.Error, ValueError):
+            data = b""
+    found = photo_problems(data, body.photo_source, bool(current.get("photo")))
+    if found:
+        raise HTTPException(status_code=400, detail={"code": "invalid_photo", "message": CHECK_FIELDS, "fields": found})
+
+    changes = {"photo_source": body.photo_source.strip()}
+    if data is not None:
+        extension, content_type = photo_type(data)
+        name = f"crop-{crop_id}-{int(time.time())}.{extension}"  # a new name: phones do not show an old copy
+        crop_photos.upload(name, data, content_type)
+        changes["photo"] = name
+    changes = {field: value for field, value in changes.items() if value != current.get(field)}
+    if not changes:
+        return {"crop": current}
+    saved = crops.update(crop_id, changes)
+    log(admin, crop_id, "edit", {field: current.get(field) for field in changes}, changes)
+    tell_other_admins(admin, crop_id, f"{users.display_name(admin.user_id)} changed the photo of {saved['name_english']}.")
+    return {"crop": saved}
+
+
+@router.delete("/{crop_id}/photo")
+def remove_crop_photo(crop_id: int, admin: CurrentUser = Depends(require(ADMIN))):
+    """Take the photo off the crop (the file stays in Storage, so Undo can bring it back)."""
+    current = crops.get(crop_id)
+    if current is None:
+        raise HTTPException(status_code=404, detail={"code": "crop_not_found", "message": "This crop is not in the database."})
+    if not current.get("photo"):
+        return {"crop": current}
+    old = {"photo": current.get("photo"), "photo_source": current.get("photo_source")}
+    saved = crops.update(crop_id, {"photo": None, "photo_source": None})
+    log(admin, crop_id, "edit", old, {"photo": None, "photo_source": None})
+    tell_other_admins(admin, crop_id, f"{users.display_name(admin.user_id)} removed the photo of {saved['name_english']}.")
+    return {"crop": saved}

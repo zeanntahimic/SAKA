@@ -394,6 +394,7 @@ const FIELD_LABEL: Record<string, string> = {
   planting_season_start: 'crop.plantingStarts',
   days_to_harvest: 'admin.field.daysToHarvest',
   is_hidden: 'admin.hidden',
+  photo_source: 'admin.field.photoSource',
 };
 
 function shownValue(value: unknown, t: TFunction): string {

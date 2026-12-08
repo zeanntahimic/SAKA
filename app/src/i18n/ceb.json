@@ -651,7 +651,18 @@
     "deleteTitle": "Papason ang {{crop}}?",
     "deleteBody": "Dili na makita sa mga mag-uuma kini nga tanom. Matangtang kini sa Gi-save nga Tanom ug sa mga na-save nga AI plan. Ma-save ang kausaban sa change log.",
     "farmerView": "Para sa mag-uuma: Akong mga Tanom, Kalendaryo, AI Planner",
-    "backToAdmin": "Balik sa Admin Dashboard"
+    "backToAdmin": "Balik sa Admin Dashboard",
+    "choosePhoto": "Pagpili og litrato",
+    "changePhoto": "Usba ang litrato",
+    "removePhoto": "Tangtanga ang litrato",
+    "noPhoto": "Wala pay litrato.",
+    "photoSourceHint": "Kinsa ang mikuha, ug ang lisensya (pananglitan: Jose Potracio, CC BY)",
+    "photoNotSaved": "Na-save ang tanom, apan wala ang litrato. Palihug sulayi pag-usab ang litrato.",
+    "photoError": {
+      "invalid_type": "Palihug pagpili og JPG o PNG nga litrato.",
+      "too_big": "Ang litrato kinahanglan 2 MB o mas gamay.",
+      "required": "Palihug pagpili og litrato."
+    }
   },
   "master": {
     "dashboard": "Master Admin Dashboard",

@@ -244,3 +244,61 @@ def test_crop_planted_during_the_delete_is_kept(fakes, monkeypatch):
 def test_deleting_unknown_crop_is_404(fakes, monkeypatch):
     fake_delete(fakes, monkeypatch)
     assert client.delete("/crops/99").status_code == 404
+
+
+# --- photo (UC6) ---------------------------------------------------------------------------
+
+import base64  # noqa: E402
+
+from data import crop_photos  # noqa: E402
+
+JPEG = b"\xff\xd8\xff\xe0" + b"0" * 100
+PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 100
+
+
+def b64(data: bytes) -> str:
+    return base64.b64encode(data).decode()
+
+
+@pytest.fixture
+def uploads(monkeypatch):
+    stored = []
+    monkeypatch.setattr(crop_photos, "upload", lambda name, data, kind: stored.append((name, len(data), kind)))
+    return stored
+
+
+def test_photo_is_uploaded_and_logged(fakes, uploads):
+    response = client.put("/crops/4/photo", json={"image_base64": b64(JPEG), "photo_source": " Jose Potracio, CC BY "})
+    assert response.status_code == 200
+    name, size, kind = uploads[0]
+    assert name.startswith("crop-4-") and name.endswith(".jpg") and kind == "image/jpeg"
+    assert fakes.crops[4]["photo"] == name and fakes.crops[4]["photo_source"] == "Jose Potracio, CC BY"
+    assert fakes.log[-1]["action"] == "edit" and fakes.log[-1]["new_details"]["photo"] == name
+    assert client.put("/crops/4/photo", json={"image_base64": b64(PNG), "photo_source": "x"}).status_code == 200
+    assert uploads[1][0].endswith(".png")
+
+
+def test_photo_must_be_jpg_or_png_up_to_2_mb_with_a_source(fakes, uploads):
+    def fields(body):
+        return client.put("/crops/4/photo", json=body).json()["detail"]["fields"]
+
+    assert fields({"image_base64": b64(b"GIF89a" + b"0" * 10), "photo_source": "x"}) == {"photo": "invalid_type"}
+    assert fields({"image_base64": b64(JPEG + b"0" * (2 * 1024 * 1024)), "photo_source": "x"}) == {"photo": "too_big"}
+    assert fields({"image_base64": "not base64!", "photo_source": "x"}) == {"photo": "invalid_type"}
+    assert fields({"image_base64": b64(JPEG), "photo_source": " "}) == {"photo_source": "required"}
+    assert fields({"photo_source": "x"}) == {"photo": "required"}  # no photo yet, none sent
+    assert uploads == []
+
+
+def test_photo_source_alone_and_remove(fakes, uploads):
+    fakes.crops[4].update(photo="pechay.jpg", photo_source="Old")
+    client.put("/crops/4/photo", json={"photo_source": "New credit"})
+    assert fakes.crops[4]["photo"] == "pechay.jpg" and fakes.crops[4]["photo_source"] == "New credit" and uploads == []
+    assert client.delete("/crops/4/photo").status_code == 200
+    assert fakes.crops[4]["photo"] is None
+    assert fakes.log[-1]["old_details"] == {"photo": "pechay.jpg", "photo_source": "New credit"}
+
+
+def test_only_admins_set_photos(fakes, uploads):
+    main.app.dependency_overrides[get_current_user] = lambda: FARMER
+    assert client.put("/crops/4/photo", json={"image_base64": b64(JPEG), "photo_source": "x"}).status_code == 403

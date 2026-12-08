@@ -5,7 +5,7 @@
     crop, when; edits show old and new values. Only the Master Admin sees it.
   * Undo (optional reason, the app asks to confirm first):
       add    -> the added crop is removed (refused while it is in a farmer's My Crops)
-      edit   -> the crop gets the old details back (harvest dates recalculated if days_to_harvest changes)
+      edit   -> the crop gets the old details back, photo too (harvest dates recalculated if days_to_harvest changes)
       delete -> the crop comes back with its old id and details (its Saved Crops and plans do not)
       hide / unhide -> reversed
     An undo is itself recorded (action 'undo') and cannot be undone; each change can be undone once.
@@ -94,7 +94,7 @@ def undo_add(entry: dict) -> tuple[dict, None]:
 
 def undo_edit(entry: dict) -> tuple[dict, dict]:
     crop = existing_crop(entry["crop_id"])
-    old = {field: value for field, value in (entry.get("old_details") or {}).items() if field in crop_rules.EDITABLE}
+    old = {field: value for field, value in (entry.get("old_details") or {}).items() if field in RESTORED_FIELDS}
     if crop_rules.duplicate_names({**{f: None for f in crop_rules.NAME_FIELDS}, **{f: old.get(f) for f in crop_rules.NAME_FIELDS if old.get(f)}},
                                   own_id=entry["crop_id"]):
         raise fail("crop_exists", 409, "Another crop now uses this crop's old name, so this edit cannot be undone.")

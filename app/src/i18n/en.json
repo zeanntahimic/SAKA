@@ -651,7 +651,18 @@
     "deleteTitle": "Delete {{crop}}?",
     "deleteBody": "Farmers will no longer see this crop. It will be removed from Saved Crops and saved AI plans. The change is saved in the change log.",
     "farmerView": "Farmer view: My Crops, Calendar, AI Planner",
-    "backToAdmin": "Back to Admin Dashboard"
+    "backToAdmin": "Back to Admin Dashboard",
+    "choosePhoto": "Choose photo",
+    "changePhoto": "Change photo",
+    "removePhoto": "Remove photo",
+    "noPhoto": "No photo yet.",
+    "photoSourceHint": "Who took it, and the license (e.g. Jose Potracio, CC BY)",
+    "photoNotSaved": "The crop was saved, but the photo was not. Please try the photo again.",
+    "photoError": {
+      "invalid_type": "Please choose a JPG or PNG picture.",
+      "too_big": "The photo must be 2 MB or smaller.",
+      "required": "Please choose a photo."
+    }
   },
   "master": {
     "dashboard": "Master Admin Dashboard",

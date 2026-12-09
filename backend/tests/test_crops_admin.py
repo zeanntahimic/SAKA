@@ -302,3 +302,28 @@ def test_photo_source_alone_and_remove(fakes, uploads):
 def test_only_admins_set_photos(fakes, uploads):
     main.app.dependency_overrides[get_current_user] = lambda: FARMER
     assert client.put("/crops/4/photo", json={"image_base64": b64(JPEG), "photo_source": "x"}).status_code == 403
+
+
+# --- Crop Database list: "In N My Crops" and quick Hide / Unhide (wf_11) -------------------------------
+
+
+def test_my_crops_counts_per_crop(fakes, monkeypatch):
+    monkeypatch.setattr(my_crops, "crop_places", lambda: [
+        {"crop_id": 4, "psgc_code": "a"}, {"crop_id": 4, "psgc_code": "b"}, {"crop_id": 7, "psgc_code": "a"}])
+    assert client.get("/crops/in-my-crops").json() == {"4": 2, "7": 1}
+
+
+def test_hide_and_unhide_from_the_list(fakes):
+    assert client.post("/crops/4/visibility", json={"is_hidden": True}).json()["crop"]["is_hidden"] is True
+    assert client.post("/crops/4/visibility", json={"is_hidden": True}).status_code == 200  # already hidden: nothing new
+    client.post("/crops/4/visibility", json={"is_hidden": False})
+    assert [row["action"] for row in fakes.log] == ["hide", "unhide"]
+    assert [user for user, kind, _ in fakes.notified] == ["admin-3", "admin-3"]  # the other admin, each time
+    assert client.post("/crops/99/visibility", json={"is_hidden": True}).status_code == 404
+
+
+def test_farmers_cannot_use_the_list_tools(fakes):
+    main.app.dependency_overrides[get_current_user] = lambda: CurrentUser(
+        user_id="farmer-1", role="farmer", admin_status=None, psgc_code=None, language="English")
+    assert client.get("/crops/in-my-crops").status_code == 403
+    assert client.post("/crops/4/visibility", json={"is_hidden": True}).status_code == 403

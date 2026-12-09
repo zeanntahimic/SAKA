@@ -3,12 +3,13 @@
  * All / Visible / Hidden filters. Tapping a crop opens Edit; "+ Add crop" opens an empty form.
  * Read straight from Supabase (RLS lets Active admins see hidden crops); changes go through the backend.
  * Each row has a Delete button (wf_11, asks first: wf_11a); Delete is also on the Edit screen.
- * Coming later: how many My Crops each crop is in.
+ * Each row also shows how many My Crops it is in ("In 3 My Crops": such a crop cannot be deleted,
+ * only hidden) and a Hide / Unhide button (wf_11). Backend: GET /crops/in-my-crops, POST /crops/{id}/visibility.
  */
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { BigButton } from '@/components/BigButton';
@@ -18,6 +19,7 @@ import { Screen } from '@/components/Screen';
 import { Tag } from '@/components/Tag';
 import { TextField } from '@/components/TextField';
 import { cardShadow, colors, minTouchSize, radii, spacing } from '@/components/theme';
+import { apiGet, apiPost } from '@/lib/api';
 import { askToDeleteCrop } from '@/lib/cropDelete';
 import { normalize, type Crop } from '@/lib/cropSearch';
 import { supabase } from '@/lib/supabase';
@@ -30,13 +32,28 @@ export default function AdminCropDatabaseScreen() {
   const [offline, setOffline] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
   const [text, setText] = useState('');
+  const [inMyCrops, setInMyCrops] = useState<Record<string, number>>({});
+  const [busyId, setBusyId] = useState<number | null>(null);
 
   const load = useCallback(() => {
     Promise.resolve(supabase.from('crops').select('*').order('name_english')).then(({ data, error }) => {
       setOffline(!!error);
       if (!error) setCrops((data ?? []) as Crop[]);
     });
+    apiGet<Record<string, number>>('/crops/in-my-crops').then(setInMyCrops, () => undefined);
   }, []);
+
+  async function setHidden(crop: Crop, isHidden: boolean) {
+    setBusyId(crop.crop_id);
+    try {
+      await apiPost(`/crops/${crop.crop_id}/visibility`, { is_hidden: isHidden });
+      load();
+    } catch {
+      Alert.alert(t('common.needsInternet'));
+    } finally {
+      setBusyId(null);
+    }
+  }
   useFocusEffect(load);
 
   const all = crops ?? [];
@@ -103,12 +120,28 @@ export default function AdminCropDatabaseScreen() {
                 <AppText variant="small" muted>
                   {`${crop.name_filipino} · ${crop.name_cebuano}`}
                 </AppText>
+                {inMyCrops[crop.crop_id] ? (
+                  <AppText variant="small" style={{ color: colors.primaryDark, fontWeight: '600' }}>
+                    {t('admin.inMyCropsCount', { count: inMyCrops[crop.crop_id] })}
+                  </AppText>
+                ) : null}
               </View>
               <View style={{ alignItems: 'flex-end', gap: spacing.xs }}>
                 <Tag
                   label={crop.is_hidden ? t('admin.hidden') : t('admin.visible')}
                   tone={crop.is_hidden ? 'beige' : 'green'}
                 />
+                <View style={{ flexDirection: 'row', gap: spacing.xs }}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${crop.is_hidden ? t('admin.unhide') : t('admin.hide')} ${crop.name_english}`}
+                  disabled={busyId === crop.crop_id}
+                  onPress={() => void setHidden(crop, !crop.is_hidden)}
+                  style={({ pressed }) => [styles.smallButton, pressed && { opacity: 0.6 }]}>
+                  <AppText variant="small" style={{ color: colors.primaryDark, fontWeight: '700' }}>
+                    {crop.is_hidden ? t('admin.unhide') : t('admin.hide')}
+                  </AppText>
+                </Pressable>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={`${t('common.delete')} ${crop.name_english}`}
@@ -118,6 +151,7 @@ export default function AdminCropDatabaseScreen() {
                     {t('common.delete')}
                   </AppText>
                 </Pressable>
+                </View>
               </View>
             </Pressable>
           ))
@@ -153,6 +187,16 @@ const styles = StyleSheet.create({
     borderRadius: radii.card,
     borderWidth: 1,
     borderColor: colors.error,
+  },
+  smallButton: {
+    minHeight: minTouchSize,
+    minWidth: minTouchSize,
+    paddingHorizontal: spacing.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: radii.card,
+    borderWidth: 1,
+    borderColor: colors.primary,
   },
   bottom: { padding: spacing.md, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border },
 });

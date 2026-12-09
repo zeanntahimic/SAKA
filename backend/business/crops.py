@@ -20,6 +20,9 @@ Rules:
   * Photo (PUT /crops/{id}/photo): JPG or PNG, at most 2 MB, with photo_source (who took it / the
     license). Stored in Supabase Storage under a new name each time (old files stay for Undo); logged as
     an edit of photo / photo_source. DELETE /crops/{id}/photo removes it from the crop.
+  * Crop Database list (wf_11, added 9 Dec 2026): GET /crops/in-my-crops gives how many My Crops
+    entries each crop has ("In 3 My Crops", so admins see why Delete is refused), and
+    POST /crops/{id}/visibility hides or unhides a crop straight from the list (same log and alerts).
 """
 
 import base64
@@ -205,6 +208,36 @@ def add_crop(body: CropAdd, admin: CurrentUser = Depends(require(ADMIN))):
             notify(user_id, "new crop", "new_crop_alerts", "New Crop Alert!",
                    f"New Crop Alert! {saved['name_english']} is now in SAKA.",
                    open_target=f"/farmer/crops/{saved['crop_id']}", source_type="crops", source_id=saved["crop_id"])
+    return {"crop": saved}
+
+
+@router.get("/in-my-crops")
+def in_my_crops_counts(admin: CurrentUser = Depends(require(ADMIN))):
+    """How many My Crops entries each crop has: {crop_id: count}. Totals only, no farmers."""
+    counts: dict[int, int] = {}
+    for row in my_crops.crop_places():
+        counts[row["crop_id"]] = counts.get(row["crop_id"], 0) + 1
+    return counts
+
+
+class VisibilityRequest(BaseModel):
+    is_hidden: bool
+
+
+@router.post("/{crop_id}/visibility")
+def set_visibility(crop_id: int, body: VisibilityRequest, admin: CurrentUser = Depends(require(ADMIN))):
+    """Hide or Unhide on the Crop Database list. Hidden crops leave search and the library; they stay
+    in My Crops, and Saved Crops shows "No longer available"."""
+    current = crops.get(crop_id)
+    if current is None:
+        raise HTTPException(status_code=404, detail={"code": "crop_not_found", "message": "This crop is not in the database."})
+    if bool(current["is_hidden"]) == body.is_hidden:
+        return {"crop": current}
+    saved = crops.update(crop_id, {"is_hidden": body.is_hidden})
+    action = "hide" if body.is_hidden else "unhide"
+    log(admin, crop_id, action, {"is_hidden": current["is_hidden"]}, {"is_hidden": body.is_hidden})
+    who = users.display_name(admin.user_id)
+    tell_other_admins(admin, crop_id, f"{who} {'hid' if body.is_hidden else 'unhid'} {saved['name_english']}.")
     return {"crop": saved}
 
 

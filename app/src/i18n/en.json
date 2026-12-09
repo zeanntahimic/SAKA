@@ -678,7 +678,9 @@
       "invalid_type": "Please choose a JPG or PNG picture.",
       "too_big": "The photo must be 2 MB or smaller.",
       "required": "Please choose a photo."
-    }
+    },
+    "inMyCropsCount_one": "In 1 farmer's My Crops",
+    "inMyCropsCount_other": "In {{count}} My Crops"
   },
   "master": {
     "dashboard": "Master Admin Dashboard",

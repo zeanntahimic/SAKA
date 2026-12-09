@@ -34,7 +34,7 @@ export default function PlantCropScreen() {
       crop={crop}
       submitLabel={t('myCrops.addToMyCrops')}
       onSubmit={async (plantingDate) => {
-        const keepOffline = await chooseOfflineAccess(offlineSetting, t);
+        const keepOffline = await chooseOfflineAccess(offlineSetting, t, 'plant');
         if (keepOffline === null) return null; // cancelled
         const result = await myCrops.add(crop.crop_id, plantingDate, keepOffline);
         const problem = problemText(result, t);

@@ -267,7 +267,8 @@
     "emptyWithHint": "No crops in My Crops yet. Find a crop you planted and tap \"I planted this\".",
     "findCrops": "Find crops",
     "unknownCrop": "Crop",
-    "offline": "You're offline. My Crops last updated on {{date}}."
+    "offline": "You're offline. My Crops last updated on {{date}}.",
+    "addedNoOffline": "Added to My Crops, but not enough storage to keep it offline."
   },
   "weather": {
     "level": {

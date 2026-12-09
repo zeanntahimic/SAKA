@@ -14,6 +14,7 @@ import { apiPatch, apiPost } from '@/lib/api';
 import { applyOfflineChoices } from '@/lib/cropLibrary';
 import type { Crop } from '@/lib/cropSearch';
 import { cropName } from '@/lib/cropText';
+import { hasRoomOffline } from '@/lib/offlineChoice';
 import { formatBytes, freeBytes, sakaBytesUsed, textBytes } from '@/lib/phoneStorage';
 import { useMyCrops } from '@/state/myCrops';
 import { useSavedCrops } from '@/state/savedCrops';
@@ -64,6 +65,12 @@ export function OfflineLibrarySettings() {
     setBusy(false);
   }
 
+  /** One crop's "Available offline" switch. Turning it on needs room on the phone (UC13 exception). */
+  function setOffline(path: string, value: boolean) {
+    if (value && !hasRoomOffline(free)) return Alert.alert(t('settings.offline.notEnoughStorage'));
+    run(() => apiPatch(path, { available_offline: value }));
+  }
+
   function chooseSetting(value: OfflineSetting) {
     run(() => apiPatch('/settings/preferences', { offline_setting: value }).then(reload));
   }
@@ -108,7 +115,7 @@ export function OfflineLibrarySettings() {
                 detail={`${t('settings.offline.availableOffline')} · ${cropSize(item.crop)}`}
                 value={item.available_offline}
                 disabled={busy || !item.crop}
-                onChange={(value) => run(() => apiPatch(`/settings/offline/saved/${item.saved_id}`, { available_offline: value }))}
+                onChange={(value) => setOffline(`/settings/offline/saved/${item.saved_id}`, value)}
               />
             ))}
           </RowGroup>
@@ -126,7 +133,7 @@ export function OfflineLibrarySettings() {
                 detail={`${t('settings.offline.availableOffline')} · ${cropSize(entry.crop)}`}
                 value={entry.available_offline}
                 disabled={busy}
-                onChange={(value) => run(() => apiPatch(`/settings/offline/my-crops/${entry.entry_id}`, { available_offline: value }))}
+                onChange={(value) => setOffline(`/settings/offline/my-crops/${entry.entry_id}`, value)}
               />
             ))}
           </RowGroup>

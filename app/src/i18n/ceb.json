@@ -267,7 +267,8 @@
     "emptyWithHint": "Wala pay tanom sa Akong mga Tanom. Pangitaa ang imong gitanom ug pindota ang \"Gitanom nako kini\".",
     "findCrops": "Pangitag tanom",
     "unknownCrop": "Tanom",
-    "offline": "Wala kay internet. Katapusang na-update ang Akong mga Tanom niadtong {{date}}."
+    "offline": "Wala kay internet. Katapusang na-update ang Akong mga Tanom niadtong {{date}}.",
+    "addedNoOffline": "Nadugang sa My Crops, apan kulang ang storage aron i-offline kini."
   },
   "weather": {
     "level": {

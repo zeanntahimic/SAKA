@@ -971,17 +971,19 @@
     "resetConfirm": "Mobalik sa tinuod nga forecast sa panahon sa tanang lugar?"
   },
   "weatherDesc": {
-    "clear": "Hayag ang langit",
-    "mostly_clear": "Kasagaran hayag",
-    "partly_cloudy": "Medyo panganuron",
-    "cloudy": "Dag-om",
-    "fog": "Gabonon",
-    "windy": "Hanginon",
-    "drizzle": "Taligsik",
+    "clear": "Init",
+    "mostly_clear": "Kasagaran init",
+    "partly_cloudy": "Init ug panganod",
+    "cloudy": "Panganuron",
+    "fog": "Gabon",
+    "windy": "Kusog nga hangin",
+    "drizzle": "Hinay nga ulan",
     "light_rain": "Hinay nga ulan",
-    "showers": "Pabalik-balik nga ulan",
+    "showers": "Usahay mag-ulan",
     "rain": "Ulan",
     "heavy_rain": "Kusog nga ulan",
-    "thunderstorm": "Dalugdog ug kilat"
+    "thunderstorm": "Ulan nga may dalugdog",
+    "clear_night": "Hayag nga gabii",
+    "cloudy_night": "Pipila ka panganod"
   }
 }

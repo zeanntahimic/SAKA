@@ -3,6 +3,8 @@
  * the temperature now, rain and wind this hour, and the next four days.
  * Each has a word and a picture like the draft ("Partly cloudy", C37), from Open-Meteo's weather code.
  * Pictures are symbols, not emoji (CLAUDE.md section 12); the word is always shown next to them.
+ * Words are kept to everyday ones farmers use ("Light rain", not "Drizzle"). After dark (6 PM to 6 AM)
+ * "now" says "Clear night" or "Some clouds" with a moon instead of "Sunny".
  */
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
@@ -14,8 +16,12 @@ import { AppText } from './AppText';
 import { ForecastNote } from './ForecastNote';
 import { colors, headerGradient, radii, spacing } from './theme';
 
+type ShownWeather = WeatherDescription | 'clear_night' | 'cloudy_night';
+
 /** Picture for each description: SF Symbol on iPhone, Material Symbol on Android and web. */
-const WEATHER_SYMBOLS: Record<WeatherDescription, { ios: SymbolViewProps['name']; android: string }> = {
+const WEATHER_SYMBOLS: Record<ShownWeather, { ios: SymbolViewProps['name']; android: string }> = {
+  clear_night: { ios: 'moon.stars.fill', android: 'bedtime' },
+  cloudy_night: { ios: 'cloud.moon.fill', android: 'nights_stay' },
   clear: { ios: 'sun.max.fill', android: 'sunny' },
   mostly_clear: { ios: 'sun.max.fill', android: 'sunny' },
   partly_cloudy: { ios: 'cloud.sun.fill', android: 'partly_cloudy_day' },
@@ -30,7 +36,16 @@ const WEATHER_SYMBOLS: Record<WeatherDescription, { ios: SymbolViewProps['name']
   thunderstorm: { ios: 'cloud.bolt.rain.fill', android: 'thunderstorm' },
 };
 
-function WeatherSymbol({ description, size }: { description: WeatherDescription | null; size: number }) {
+/** The words for "now": night versions of the sunny ones after dark. */
+function nowWeather(description: WeatherDescription | null, hour: number): ShownWeather | null {
+  const night = hour < 6 || hour >= 18;
+  if (!night || !description) return description;
+  if (description === 'clear' || description === 'mostly_clear') return 'clear_night';
+  if (description === 'partly_cloudy') return 'cloudy_night';
+  return description;
+}
+
+function WeatherSymbol({ description, size }: { description: ShownWeather | null; size: number }) {
   if (!description) return null;
   const symbol = WEATHER_SYMBOLS[description];
   return (
@@ -47,7 +62,8 @@ export function HomeWeatherCard({ weather }: { weather: HomeWeather }) {
   const { t } = useTranslation();
   const { location, now } = weather;
   const place = [location.city_municipality, location.province].filter(Boolean).join(', ');
-  const nowWords = now.description ? t(`weatherDesc.${now.description}`) : null;
+  const nowShown = nowWeather(now.description, new Date().getHours());
+  const nowWords = nowShown ? t(`weatherDesc.${nowShown}`) : null;
 
   return (
     <View style={{ gap: spacing.xs }}>
@@ -65,7 +81,7 @@ export function HomeWeatherCard({ weather }: { weather: HomeWeather }) {
           <View style={{ flexShrink: 1, gap: 2 }}>
             {nowWords ? (
               <View style={styles.wordsRow}>
-                <WeatherSymbol description={now.description} size={26} />
+                <WeatherSymbol description={nowShown} size={26} />
                 <AppText style={[styles.light, { fontWeight: '700' }]}>{nowWords}</AppText>
               </View>
             ) : null}

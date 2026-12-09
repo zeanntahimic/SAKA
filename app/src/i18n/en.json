@@ -971,17 +971,19 @@
     "resetConfirm": "Go back to the real weather forecast for every location?"
   },
   "weatherDesc": {
-    "clear": "Clear sky",
-    "mostly_clear": "Mostly clear",
-    "partly_cloudy": "Partly cloudy",
+    "clear": "Sunny",
+    "mostly_clear": "Mostly sunny",
+    "partly_cloudy": "Sun and clouds",
     "cloudy": "Cloudy",
     "fog": "Foggy",
-    "windy": "Windy",
-    "drizzle": "Drizzle",
+    "windy": "Strong wind",
+    "drizzle": "Light rain",
     "light_rain": "Light rain",
-    "showers": "Rain showers",
+    "showers": "Rain on and off",
     "rain": "Rain",
     "heavy_rain": "Heavy rain",
-    "thunderstorm": "Thunderstorm"
+    "thunderstorm": "Thunderstorm",
+    "clear_night": "Clear night",
+    "cloudy_night": "Some clouds"
   }
 }

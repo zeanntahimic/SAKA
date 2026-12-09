@@ -2,7 +2,7 @@
  * How many alerts arrived since the user last opened the Alerts screen (the red count on the bell).
  * The time of the last visit is kept on this phone, per account; the database has no "opened" field yet.
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import { supabase } from './supabase';
 

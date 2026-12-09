@@ -1,4 +1,4 @@
-# SAKA prototype: changes from the labs (after the MVP, 6 Dec 2026; updated 8 Dec 2026)
+# SAKA prototype: changes from the labs (after the MVP, 6 Dec 2026; updated 9 Dec 2026)
 
 What the working prototype does differently from, or adds to, the lab documents (Lucid diagrams, Lab 12 ERD) and the wireframes. Use it to update the labs, or to decide that the prototype should change instead.
 
@@ -27,7 +27,7 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | A16 | **`sms_messages` (D21) has more columns** (migration `20261208000000_sms_gateway.sql`): user_id, phone_number, purpose (storm alert, season alert, harvest reminder, test, ...), mode (mock / local / cloud), gateway_message_id, error, next_try_at, created_at, updated_at. `subscription_id` may be empty (admin test texts). `status` values are now the gateway states: queued, pending, sent, delivered, failed, mocked (the ERD had Sent / Failed). `tries` counts the 30-minute tries (at most 3). | The SMS gateway gives each text an id and a state that changes later; retries need a due time. Team decision (Zeann), 8 Dec: add columns, keep the ERD names. | ERD: add the columns and the status values to D21. |
 | A17 | **`sms_subscriptions` (D20) has more columns:** language ('en' / 'ceb'), psgc_code (→ locations), created_at, updated_at. `user_id` may be empty (for a later number that is not an account). Language and location follow the account when the user changes them in Settings. | Each text goes out in the subscriber's language, to the right place. Same decision, 8 Dec. | ERD: add the columns to D20; make user_id optional. |
 | A18 | **`sms_subscriptions.is_test`** (boolean, default false; migration `20261208010000_demo_test_subscribers.sql`). Marks the test users who get demo-mode alerts. Set in the SQL Editor. | Demo mode must never reach real farmers (B12). | Not needed in the labs (showcase tool), or note it on D20. |
-| A15 | **Not used yet:** D8 `offline_library` (the phone keeps its own copy, see F3), D9 `calendar_events` (UC17 not built), D22 `quick_tours`, D24 `usage_statistics`. | Later use cases. | None yet. |
+| A15 | **Not used yet:** D8 `offline_library` (the phone keeps its own copy, see F3), D9 `calendar_events` (UC17 is built, but the calendar is made from the copies on the phone, see C13–C15), D22 `quick_tours` (UC15 not built). D24 `usage_statistics` is used since UC16 (8 Dec 2026). | Later use cases. | None yet. |
 
 ---
 
@@ -86,6 +86,11 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | C30 | wf_11 / wf_11a Delete crop | Follows wf_11: **each row of the Crop Database list has a red "Delete" button** (also in the bottom bar of the Edit Crop screen, next to Save). It asks first with the wf_11a pop-up ("Delete [crop]? Farmers will no longer see this crop..."). A crop in any farmer's My Crops is refused with "This crop is in a farmer's My Crops. Hide it instead." The change log keeps the whole crop as old details, for Undo (UC14). Other Active admins are notified; farmers are not. Hide/Show stays the "Show to farmers" switch on the Edit screen. | Easy to find (first test: the button inside Edit was missed). |
 | C31 | Login codes for real numbers | Supabase Auth still logs people in, but Supabase has no SMS company set up (its Twilio setting is only a filler). For a number that is not on Supabase's test list, the backend makes the 6-digit code itself, keeps only its hash in `users.otp_code` / `otp_expires_at` (ERD D1 fields, 5 minutes), and texts it through SMSGate like the alerts (`sms_messages.purpose = 'login code'`, code hidden in the saved copy, never retried). A right code marks the number verified in Supabase Auth and logs the person in. Supabase test numbers still get no text (no load used). Same 60 s / 5 tries / 15 min rules. Needs `SMS_MODE` cloud or local. | Team decision (Zeann), 8 Dec. |
 | C32 | Test SMS: pick an account | The admin Test SMS screen lists the 50 newest accounts (number partly hidden, e.g. +63995****571, name for admins, role) to send the test text to, besides typing a number. Admins can therefore text any account a fixed test message; the full number never reaches the app (`GET /admin/sms/recipients`, `POST /admin/sms/test` with `user_id`). | Team decision (Zeann), 8 Dec. |
+| C33 | Crop details "How to grow" | New optional column `crops.description_english` (not in the Lab 12 ERD D3, which has only `description_cebuano`; migration `20261209000000_crop_description_english.sql`). English users see `description_english`, Cebuano users see `description_cebuano`; a crop with no text in the user's language shows no card (no English shown to Cebuano users). Admins fill both on Add / Edit Crop. The 20 English texts come from the team's SAKA Crop Database (sheet Descriptions). | Team decision (Cielo), 9 Dec. |
+| C34 | Statistics are current (UC16) | The labs say totals are updated **once a day**. Now the totals are added up again **every time the Statistics page or a report (PDF/CSV) is opened**, so a crop added, harvested or removed a minute ago is counted right away; the 6:00 AM run still saves them too. Privacy rules unchanged ("fewer than 5", no names). | Team decision (Cielo), 9 Dec: statistics should work in real time, for testing and the demo. |
+| C35 | UC14 invite links and admin sign-up | The Master Admin shares the invite link (`saka://invite/<code>`) with the phone's **Share** menu. Expo Go cannot open such links, so the invitee taps **"I have an admin invite"** on the Log In screen and **pastes** the link (or only the code); once there is a development build the link can open the app directly. The admin sign-up form (wf_20) also asks for the admin's **location** (province, city/municipality), because admins use farmer features (Calendar, weather) that need one. The account becomes a Pending admin and the link Used **only after the right code**, so leaving earlier keeps the link Unused and a farmer stays a farmer. Deactivation stops admin access at once (every request checks the status); the app shows the farmer screens. Test Master Admin: +639171234569 (Supabase test number). | Team decision (Cielo), 9 Dec. |
+| C36 | Admins use farmer features ("Farmer view") | CLAUDE.md section 4 says Active admins get all farmer features, but no wireframe shows how. The admin app keeps its own tabs (Crops, Requests, Stats, Settings); a **"Farmer view"** button on the Crop Database screen and in admin Settings opens the farmer screens (Home, Crops, My Crops, AI Planner, Calendar, Suggest a Crop, Saved Crops, checks). There, the farmer Home shows **"Back to Admin Dashboard"**. Not more tabs: seven would be too small for the large-button design. The backend already allowed it (Active admins have farmer access). | Team decision (Cielo), 9 Dec. |
+| C37 | Weather descriptions on Home ("Partly cloudy", "Rain", "Thunderstorm") | Requested by the team 9 Dec 2026 so farmers can read the forecast, like the old Figma draft (words + pictures). Open-Meteo's hourly `weather_code` (WMO code) is now saved in a new list `weather_forecasts.hourly_weather_code` (migration `20261209010000_weather_codes.sql`, not in the Lab 12 ERD). `services/weather_data.describe()` turns it into one of 12 words; a day gets the worst weather of its hours (like Open-Meteo's daily summary). Forecasts without codes (older rows, demo mode) are described from the rain and wind numbers only. Shown with a symbol (no emoji) on the Home weather card for now and the next 4 days. Only for showing: the rule engine (Clear / Caution / Storm, Recommended...) does not use it. Cebuano words written by Claude, in the review sheet. |
 
 ---
 
@@ -152,10 +157,10 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 | F2 | SMS | Real texts through SMSGate (cloud or local) or mock (B8). Simple subscription (B10). | Another number with a verification code, choosing SMS types, the STOP reply (needs SMSGate's webhook, which needs a public HTTPS address for the backend). |
 | F3 | Offline library | The phone keeps its own copy of visible crops with delta sync (8 Dec 2026): it downloads only crops changed since the newest `last_updated` it received, or missing on the phone, and drops hidden and deleted crops. Saved Crops and My Crops lists are kept on the phone too; storage numbers and per-crop toggles are in Settings (UC13). | D8 `offline_library` table (not filled; the phone copy is used instead). |
 | F4 | "Not enough storage" check | Not done; offline access is always allowed. | Needs `expo-file-system` (ask the team). |
-| F5 | Languages | English screens and messages only. AI plans stay English as decided. | `ceb.json` and Cebuano messages. |
+| F5 | Languages | Screens in English and Cebuano (`en.json`, `ceb.json`, since 6 Dec 2026; Claude-written keys still need a native speaker's check). SMS texts in both languages (`backend/i18n/sms.*.json`). Alerts and error messages made by the backend are still English. AI plans stay English as decided. | Cebuano for the backend's alert and error texts. |
 | F6 | Locations | 10 demo Cebu locations (PSGC codes), province Cebu only. | Full PSGC list. |
-| F7 | Admin accounts | Made directly in the database (test admin `+639171234568`). | Invite links + Master Admin approval (UC1, UC14). |
-| F8 | Admins using farmer features | Admin app has Crops and Settings only. | Admins also get all farmer screens. |
+| F7 | Admin accounts | ~~Made directly in the database.~~ Done 9 Dec 2026: invite links + Master Admin approval (UC14, C35). The test admin `+639171234568` and test Master Admin `+639171234569` were still made with SQL. | Opening `saka://invite/` links directly (needs a development build); one Master Admin account per team member. |
+| F8 | Admins using farmer features | ~~Admin app has Crops and Settings only.~~ Done 9 Dec 2026: "Farmer view" (C36). | — |
 | F9 | Auto-clear warning buttons | "Harvested" and "Keep Tracking" are on the My Crops screen. | Also as buttons inside the push. |
 | F10 | Development helpers | "Test log in" and "Test log in (admin)" buttons (development builds only). | Remove before release. |
 
@@ -165,12 +170,13 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 
 **Use cases still to build:**
 - UC10 SMS Alerts: the rest (see F2)
-- UC14 Master Admin Dashboard, including invite-link admin sign-up
+- ~~UC14 Master Admin Dashboard, including invite-link admin sign-up~~ Done 9 Dec 2026 (C35); not tested on a phone yet.
 - UC15 Quick Tour
 
 **Parts of built use cases:**
-- UC6: photo upload, "In N My Crops" counts.
-- UC1: farmer Quick Tour after sign-up.
+- UC6: "In N My Crops" counts. (Photo upload done 9 Dec 2026.)
+- UC1: farmer Quick Tour after sign-up (comes with UC15).
+- UC14: admin Quick Tour after the first approved login (comes with UC15).
 
 **Data the team still owes:**
 - Real `max_rainfall` for every crop (all placeholders).
@@ -178,5 +184,5 @@ Each item says where it applies. Sections A–C are decided. Sections D–E are 
 - Cool-weather crops (Pechay 18–22 °C, Lettuce, Cabbage, Carrot, Potato, Tomato) need checking: every forecast day in Cebu is 25–31 °C, so their planting check is never "Recommended".
 - A native speaker's check of the Filipino/Cebuano names of the 16 crops added 7 Dec 2026 (list in `supabase/seed.sql`).
 - One Master Admin account per team member.
-- ~~The AI provider (Gemini assumed).~~ Decided 7 Dec: Qwen (OpenRouter) with Gemma (Google AI Studio) as backup, see C20.
-- An English "How to grow" text, if wanted (the ERD has only `description_cebuano`).
+- ~~The AI provider (Gemini assumed).~~ Decided 7 Dec: Qwen (OpenRouter) with Gemma (Google AI Studio) as backup, see C20. The free Qwen on OpenRouter was then withdrawn; the models now in `.env` are in D15 (team to confirm).
+- ~~An English "How to grow" text~~ Added 9 Dec, see C33. Still needed: the Cebuano translations (`description_cebuano`) of the 20 descriptions.

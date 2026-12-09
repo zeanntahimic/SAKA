@@ -1,6 +1,5 @@
 /**
- * Master Admin tabs. For now: Statistics (UC16) and Settings.
- * The Admin Control tab (verify admins, invite links, change log) comes with UC14.
+ * Master Admin tabs: Admin Control (UC14: verify admins, invite links, change log), Statistics (UC16), Settings.
  * A plain folder (not a group), like farmer/ and admin/, so its routes never clash with theirs.
  */
 import { Tabs } from 'expo-router/js-tabs';
@@ -12,6 +11,13 @@ export default function MasterAdminTabs() {
   const { t } = useTranslation();
   return (
     <Tabs screenOptions={tabScreenOptions}>
+      <Tabs.Screen
+        name="admin-control"
+        options={{
+          title: t('tabs.adminControl'),
+          tabBarIcon: tabIcon({ ios: 'person.badge.shield.checkmark.fill', android: 'admin_panel_settings', web: 'admin_panel_settings' }),
+        }}
+      />
       <Tabs.Screen
         name="statistics"
         options={{ title: t('tabs.stats'), tabBarIcon: tabIcon({ ios: 'chart.bar.fill', android: 'bar_chart', web: 'bar_chart' }) }}

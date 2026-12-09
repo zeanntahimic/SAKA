@@ -20,8 +20,8 @@ export function PlantedButton({ cropId }: { cropId: number }) {
   const insets = useSafeAreaInsets();
   const [promptOpen, setPromptOpen] = useState(false);
 
-  // Only farmers have the My Crops screens for now (admins get them in a later step).
-  if (role !== 'guest' && role !== 'farmer') return null;
+  // Guests see a sign-up prompt; farmers and admins (Farmer view) use it. The Master Admin has no farmer features.
+  if (role === 'master_admin') return null;
 
   function onPress() {
     if (role === 'guest') return setPromptOpen(true);

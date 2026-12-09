@@ -98,6 +98,7 @@ export function SettingsMenu({ base }: { base: '/farmer/settings' | '/admin/sett
   const name = [account?.first_name, account?.last_name].filter(Boolean).join(' ');
   const place = account?.locations ? `${account.locations.city_municipality}, ${account.locations.province}` : undefined;
   const go = (page: string) => router.push(`${base}/${page}` as Href);
+  const isAdminFolder = base === '/admin/settings';
 
   return (
     <View style={{ gap: spacing.sm }}>
@@ -123,14 +124,15 @@ export function SettingsMenu({ base }: { base: '/farmer/settings' | '/admin/sett
           detail={sms ? (sms.subscribed ? t('settings.sms.on', { phone: sms.phone_number ?? '' }) : t('settings.sms.off')) : undefined}
           onPress={() => go('sms')}
         />
-        {role === 'admin' ? <NavRow label={t('settings.smsTest')} onPress={() => go('sms-test')} /> : null}
-        {role === 'admin' && demoMode ? <NavRow label={t('settings.demo')} onPress={() => go('demo')} /> : null}
+        {/* By folder, not role: an admin in Farmer view opens the farmer settings, which have no admin pages. */}
+        {isAdminFolder ? <NavRow label={t('settings.smsTest')} onPress={() => go('sms-test')} /> : null}
+        {isAdminFolder && demoMode ? <NavRow label={t('settings.demo')} onPress={() => go('demo')} /> : null}
       </RowGroup>
 
       <SectionLabel text={t('settings.sectionApp')} />
       <RowGroup>
         <NavRow label={t('settings.myLocation')} detail={place} onPress={() => go('location')} />
-        {role === 'farmer' ? <NavRow label={t('settings.offlineLibrary')} onPress={() => go('offline')} /> : null}
+        {!isAdminFolder ? <NavRow label={t('settings.offlineLibrary')} onPress={() => go('offline')} /> : null}
       </RowGroup>
 
       <BasicSettings />

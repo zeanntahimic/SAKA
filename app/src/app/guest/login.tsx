@@ -250,6 +250,8 @@ export default function LoginScreen() {
         </Card>
 
         <BigButton variant="link" label={t('welcome.continueAsGuest')} onPress={() => router.push('/guest/browse')} />
+        {/* Admin sign-up only through a Master Admin's invite link, pasted here (UC1, C35). */}
+        <BigButton variant="link" label={t('adminSignup.haveInvite')} onPress={() => router.push('/guest/invite')} />
 
         {/* TEMPORARY, development only: see src/components/DevTestLogin.tsx. */}
         <DevTestLogin />

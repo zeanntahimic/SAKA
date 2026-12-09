@@ -5,8 +5,11 @@
  * The backend checks everything (backend/business/crops.py) and names the wrong fields; they are
  * highlighted here. If another admin saved the crop first, the latest version is loaded to review.
  * "Delete crop" (edit only) asks first (wf_11a); a crop in a farmer's My Crops cannot be deleted.
- * Photo upload comes later.
+ * Photo (JPG or PNG, up to 2 MB, with its source): chosen with expo-image-picker and sent after the crop is
+ * saved (PUT /crops/{id}/photo); "Remove photo" takes it off (DELETE). Old files stay in Storage for Undo.
  */
+import { Image } from 'expo-image';
+import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,12 +24,15 @@ import { ErrorText } from '@/components/ErrorText';
 import { Screen } from '@/components/Screen';
 import { SelectField } from '@/components/SelectField';
 import { FieldLabel, TextField } from '@/components/TextField';
-import { colors, spacing } from '@/components/theme';
-import { ApiError, apiPatch, apiPost } from '@/lib/api';
+import { colors, radii, spacing } from '@/components/theme';
+import { ApiError, apiDelete, apiPatch, apiPost, apiPut } from '@/lib/api';
 import { askToDeleteCrop } from '@/lib/cropDelete';
+import { cropPhotoUrl } from '@/lib/cropPhoto';
 import { CROP_TYPES, type Crop, type CropType, type Season } from '@/lib/cropSearch';
 import { supabase } from '@/lib/supabase';
 import { cropTypeKey } from '@/i18n/keys';
+
+const PHOTO_MAX_BYTES = 2 * 1024 * 1024; // CLAUDE.md: JPG/PNG up to 2 MB
 
 type Form = {
   name_english: string;
@@ -40,6 +46,7 @@ type Form = {
   ideal_temp_min: string;
   ideal_temp_max: string;
   max_rainfall: string;
+  description_english: string;
   description_cebuano: string;
   show_to_farmers: boolean;
 };
@@ -56,6 +63,7 @@ const EMPTY: Form = {
   ideal_temp_min: '',
   ideal_temp_max: '',
   max_rainfall: '',
+  description_english: '',
   description_cebuano: '',
   show_to_farmers: true,
 };
@@ -74,6 +82,7 @@ function toForm(crop: Crop): Form {
     ideal_temp_min: text(crop.ideal_temp_min),
     ideal_temp_max: text(crop.ideal_temp_max),
     max_rainfall: text(crop.max_rainfall),
+    description_english: crop.description_english ?? '',
     description_cebuano: crop.description_cebuano ?? '',
     show_to_farmers: !crop.is_hidden,
   };
@@ -91,6 +100,7 @@ function toBody(form: Form) {
     name_filipino: form.name_filipino,
     name_cebuano: form.name_cebuano,
     local_names: form.local_names.split(',').map((name) => name.trim()).filter(Boolean),
+    description_english: form.description_english,
     description_cebuano: form.description_cebuano,
     crop_type: form.crop_type || null,
     best_season: form.best_season || null,
@@ -117,6 +127,13 @@ export default function EditCropScreen() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
 
+  // Photo: the saved file name and source, a newly chosen picture, or "Remove photo".
+  const [photo, setPhoto] = useState<string | null>(null);
+  const [savedSource, setSavedSource] = useState('');
+  const [photoSource, setPhotoSource] = useState('');
+  const [picked, setPicked] = useState<{ uri: string; base64: string } | null>(null);
+  const [removePhoto, setRemovePhoto] = useState(false);
+
   useEffect(() => {
     if (isNew) return;
     Promise.resolve(supabase.from('crops').select('*').eq('crop_id', Number(cropId)).maybeSingle()).then(
@@ -124,6 +141,9 @@ export default function EditCropScreen() {
         if (data) {
           setForm(toForm(data as Crop));
           setLastUpdated((data as Crop).last_updated);
+          setPhoto((data as Crop).photo);
+          setSavedSource((data as Crop).photo_source ?? '');
+          setPhotoSource((data as Crop).photo_source ?? '');
         }
         setLoading(false);
       },
@@ -140,13 +160,60 @@ export default function EditCropScreen() {
     return problem ? t(`admin.fieldError.${problem}`, { defaultValue: t('admin.fieldError.invalid') }) : null;
   }
 
+  /** Choose a picture from the phone (cropped to 4:3, made smaller as JPG). */
+  async function choosePhoto() {
+    setFieldErrors((current) => ({ ...current, photo: '' }));
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      aspect: [4, 3],
+      quality: 0.7,
+      base64: true,
+    });
+    if (result.canceled) return;
+    const asset = result.assets[0];
+    if (!asset?.base64) return setFieldErrors((current) => ({ ...current, photo: 'invalid_type' }));
+    if ((asset.base64.length * 3) / 4 > PHOTO_MAX_BYTES) return setFieldErrors((current) => ({ ...current, photo: 'too_big' }));
+    setPicked({ uri: asset.uri, base64: asset.base64 });
+    setRemovePhoto(false);
+  }
+
+  /** After the crop is saved: send the new photo / source, or remove the photo. */
+  async function savePhoto(id: number | string) {
+    if (removePhoto) {
+      if (photo) await apiDelete(`/crops/${id}/photo`);
+      return;
+    }
+    const sourceChanged = photoSource.trim() !== savedSource.trim();
+    if (!picked && !(photo && sourceChanged)) return;
+    await apiPut(`/crops/${id}/photo`, { image_base64: picked?.base64 ?? null, photo_source: photoSource });
+  }
+
   async function save() {
     setBusy(true);
     setError(null);
     setFieldErrors({});
     try {
-      if (isNew) await apiPost('/crops', { ...toBody(form), suggestion_ids: fromSuggestion });
-      else await apiPatch(`/crops/${cropId}`, { ...toBody(form), last_updated: lastUpdated });
+      // A picture needs its source (who took it / the license): check before saving anything.
+      if (picked && !photoSource.trim()) {
+        setFieldErrors({ photo_source: 'required' });
+        setError(t('admin.fieldsToFix'));
+        setBusy(false);
+        return;
+      }
+      let id: number | string = cropId!;
+      if (isNew) {
+        const added = await apiPost<{ crop: Crop }>('/crops', { ...toBody(form), suggestion_ids: fromSuggestion });
+        id = added.crop.crop_id;
+      } else {
+        await apiPatch(`/crops/${cropId}`, { ...toBody(form), last_updated: lastUpdated });
+      }
+      try {
+        await savePhoto(id);
+      } catch (problem) {
+        // The crop itself is saved; only the photo failed.
+        Alert.alert(t('admin.photoNotSaved'), problem instanceof ApiError && problem.code === 'network' ? t('common.needsInternet') : undefined);
+      }
       router.back();
       return;
     } catch (problem) {
@@ -174,6 +241,7 @@ export default function EditCropScreen() {
     askToDeleteCrop(t, { crop_id: cropId!, name_english: form.name_english }, () => router.back());
   }
 
+  const photoPreview = removePhoto ? null : (picked?.uri ?? cropPhotoUrl(photo));
   const months = Array.from({ length: 12 }, (_, index) => ({ value: String(index + 1), label: t(`months.${index}`) }));
 
   if (loading) {
@@ -258,12 +326,57 @@ export default function EditCropScreen() {
           error={fieldError('max_rainfall')}
         />
         <TextField
+          label={t('admin.field.description_english')}
+          multiline
+          value={form.description_english}
+          onChangeText={(v) => set('description_english', v)}
+          style={{ minHeight: 96, textAlignVertical: 'top' }}
+        />
+        <TextField
           label={t('admin.field.description_cebuano')}
           multiline
           value={form.description_cebuano}
           onChangeText={(v) => set('description_cebuano', v)}
           style={{ minHeight: 96, textAlignVertical: 'top' }}
         />
+
+        <View style={{ gap: spacing.xs }}>
+          <FieldLabel text={t('admin.field.photo')} />
+          {photoPreview ? (
+            <Image
+              source={{ uri: photoPreview }}
+              style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radii.input, backgroundColor: colors.border }}
+              contentFit="cover"
+              accessibilityLabel={t('crop.photoOf', { crop: form.name_english })}
+            />
+          ) : (
+            <AppText variant="small" muted>
+              {t('admin.noPhoto')}
+            </AppText>
+          )}
+          {fieldErrors.photo ? <ErrorText text={t(`admin.photoError.${fieldErrors.photo}`, { defaultValue: t('admin.fieldError.invalid') })} /> : null}
+          <BigButton variant="secondary" label={photoPreview ? t('admin.changePhoto') : t('admin.choosePhoto')} onPress={choosePhoto} disabled={busy} />
+          {photoPreview ? (
+            <BigButton
+              variant="link"
+              label={t('admin.removePhoto')}
+              onPress={() => {
+                setPicked(null);
+                setRemovePhoto(true);
+              }}
+              disabled={busy}
+            />
+          ) : null}
+          {photoPreview ? (
+            <TextField
+              label={t('admin.field.photoSource')}
+              placeholder={t('admin.photoSourceHint')}
+              value={photoSource}
+              onChangeText={setPhotoSource}
+              error={fieldError('photo_source')}
+            />
+          ) : null}
+        </View>
 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <View style={{ flex: 1 }}>

@@ -200,3 +200,18 @@ def test_empty_period_report_says_no_data(monkeypatch):
     assert "No data for this period yet." in content.decode("utf-8-sig")
     pdf, media_type, name = statistics.build_report("week", None, "PDF", "Test Admin (Admin)")
     assert pdf.startswith(b"%PDF") and name.endswith(".pdf")
+
+
+def test_page_counts_new_events_without_waiting_for_the_daily_run(monkeypatch):
+    """C34: an old saved total (from this morning) is not shown; the page adds up the events again."""
+    events = [event("harvested", 1)] * 5
+    saved = fake_database(monkeypatch, events)
+    saved[("all time", None)] = {"period": "all time", "location_filter": None, "updated_at": "2026-12-08T22:00:00+00:00",
+                                 "crop_totals": {"summary": {"harvested": 0}, "crops": {}, "period_events": 0}}
+    as_user("admin", "Active")
+    try:
+        assert client.get("/statistics?period=all").json()["summary"]["harvested"] == 5
+        events.append(event("harvested", 1))  # one more harvest a minute later
+        assert client.get("/statistics?period=all").json()["summary"]["harvested"] == 6
+    finally:
+        main.app.dependency_overrides.clear()

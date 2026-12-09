@@ -3,7 +3,7 @@
  * Service from the usual season months. A copy is kept on the phone so the Crop Calendar can show
  * "the last saved seasons" offline, with their last-updated date (Lucid page 92). Cleared on log out.
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import { useCallback, useEffect, useState } from 'react';
 

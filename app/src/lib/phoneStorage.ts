@@ -3,7 +3,7 @@
  * "Used" adds up everything SAKA saved (crop library, Saved Crops, My Crops, seasons, settings).
  * Free space comes from expo-file-system.
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import { Paths } from 'expo-file-system';
 

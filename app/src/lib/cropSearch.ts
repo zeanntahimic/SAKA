@@ -19,6 +19,7 @@ export type Crop = {
   name_filipino: string;
   name_cebuano: string;
   local_names: string[];
+  description_english: string | null; // added 9 Dec 2026 (not in the ERD)
   description_cebuano: string | null;
   crop_type: CropType;
   best_season: Season;

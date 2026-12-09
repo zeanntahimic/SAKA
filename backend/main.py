@@ -20,8 +20,10 @@ from fastapi.middleware.cors import CORSMiddleware
 import config
 
 from business import (
+    admin_accounts,
     ai_planning,
     auth,
+    crop_changes,
     crops,
     daily_jobs,
     demo,
@@ -59,6 +61,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth.router)
+app.include_router(admin_accounts.invite_router)
+app.include_router(admin_accounts.router)
+app.include_router(crop_changes.router)
 app.include_router(usage.router)
 app.include_router(my_crops.router)
 app.include_router(weather_recommendation.router)

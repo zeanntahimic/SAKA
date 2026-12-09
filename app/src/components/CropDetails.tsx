@@ -76,6 +76,8 @@ export function CropDetails({ cropId }: { cropId: number }) {
       : t('crops.otherNames', { filipino: crop.name_filipino, cebuano: crop.name_cebuano });
   const hasTemp = crop.ideal_temp_min !== null && crop.ideal_temp_max !== null;
   const photo = cropPhotoUrl(crop.photo);
+  // Each language shows only its own description; a Cebuano user sees no card until it is translated.
+  const description = language === 'Cebu-Bisaya' ? crop.description_cebuano : crop.description_english;
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.primaryDark }]} edges={['top']}>
@@ -131,10 +133,10 @@ export function CropDetails({ cropId }: { cropId: number }) {
             </AppText>
           </View>
 
-          {crop.description_cebuano ? (
+          {description ? (
             <View style={styles.card}>
               <AppText variant="heading">{t('crops.howToGrow')}</AppText>
-              <AppText>{crop.description_cebuano}</AppText>
+              <AppText>{description}</AppText>
             </View>
           ) : null}
 

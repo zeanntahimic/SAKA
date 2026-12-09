@@ -71,15 +71,16 @@ def test_parse_plan_rejects_unusable_answers(answer):
 
 @pytest.fixture
 def both_keys(monkeypatch):
+    monkeypatch.setattr(config, "ALIBABA_API_KEY", "")
     monkeypatch.setattr(config, "OPENROUTER_API_KEY", "or-key")
     monkeypatch.setattr(config, "GOOGLE_AI_API_KEY", "google-key")
 
 
-def test_qwen_is_tried_first(both_keys, monkeypatch):
+def test_openrouter_is_tried_first_without_alibaba(both_keys, monkeypatch):
     asked = []
     monkeypatch.setattr(connector, "ask", lambda service, prompt: asked.append(service.name) or GOOD_ANSWER)
     connector.generate_plan(EGGPLANT, TODAY, [], "Clear")
-    assert asked == ["Qwen (OpenRouter)"]
+    assert asked == ["OpenRouter"]
 
 
 def test_gemma_is_the_backup_when_qwen_hits_its_limit(both_keys, monkeypatch):
@@ -87,19 +88,19 @@ def test_gemma_is_the_backup_when_qwen_hits_its_limit(both_keys, monkeypatch):
 
     def ask(service, prompt):
         asked.append(service.name)
-        if service.name.startswith("Qwen"):
+        if service.name == "OpenRouter":
             request = httpx.Request("POST", service.url)
             raise httpx.HTTPStatusError("429", request=request, response=httpx.Response(429, request=request))
         return GOOD_ANSWER
 
     monkeypatch.setattr(connector, "ask", ask)
     plan = connector.generate_plan(EGGPLANT, TODAY, [], "Clear")
-    assert asked == ["Qwen (OpenRouter)", "Gemma (Google AI Studio)"]
+    assert asked == ["OpenRouter", "Gemma (Google AI Studio)"]
     assert plan["planting_date"] == "2026-12-09"
 
 
 def test_gemma_is_the_backup_when_qwen_answers_badly(both_keys, monkeypatch):
-    answers = {"Qwen (OpenRouter)": "not a plan", "Gemma (Google AI Studio)": GOOD_ANSWER}
+    answers = {"OpenRouter": "not a plan", "Gemma (Google AI Studio)": GOOD_ANSWER}
     monkeypatch.setattr(connector, "ask", lambda service, prompt: answers[service.name])
     assert connector.generate_plan(EGGPLANT, TODAY, [], "Clear")["summary"]
 
@@ -110,7 +111,16 @@ def test_both_failing_raises_ai_unavailable(both_keys, monkeypatch):
         connector.generate_plan(EGGPLANT, TODAY, [], "Clear")
 
 
+def test_alibaba_qwen_comes_first_when_it_has_a_key(monkeypatch):
+    monkeypatch.setattr(config, "ALIBABA_API_KEY", "ali-key")
+    monkeypatch.setattr(config, "OPENROUTER_API_KEY", "or-key")
+    monkeypatch.setattr(config, "GOOGLE_AI_API_KEY", "google-key")
+    assert [service.name for service in connector.services()] == [
+        "Qwen (Alibaba Cloud)", "OpenRouter", "Gemma (Google AI Studio)"]
+
+
 def test_service_without_a_key_is_skipped(monkeypatch):
+    monkeypatch.setattr(config, "ALIBABA_API_KEY", "")
     monkeypatch.setattr(config, "OPENROUTER_API_KEY", "")
     monkeypatch.setattr(config, "GOOGLE_AI_API_KEY", "google-key")
     assert [service.name for service in connector.services()] == ["Gemma (Google AI Studio)"]

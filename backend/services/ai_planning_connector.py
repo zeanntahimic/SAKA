@@ -3,13 +3,16 @@
 The only code in SAKA that talks to an AI service. It asks for a planting plan and checks the answer.
 
 Which AI (team decision 7 Dec 2026, both free):
-  1. Qwen on OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL in backend/.env) is tried first.
-  2. Gemma on Google AI Studio (GOOGLE_AI_API_KEY, GOOGLE_AI_MODEL) is the backup, used when Qwen
-     fails: no internet, the daily free limit is used up, or the answer is not a usable plan.
+  1. Qwen on Alibaba Cloud Model Studio (ALIBABA_API_KEY, ALIBABA_MODEL, ALIBABA_URL in backend/.env)
+     is tried first. Added 8 Dec 2026, when OpenRouter stopped offering Qwen for free.
+  2. A free model on OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL): NVIDIA Nemotron 3 Ultra since
+     8 Dec 2026 (the free Qwen there was withdrawn). Slow: about 40-75 s per plan in the 8 Dec test.
+  3. Gemma on Google AI Studio (GOOGLE_AI_API_KEY, GOOGLE_AI_MODEL) is the last backup, used when both
+     fail: no internet, the free limit is used up, or the answer is not a usable plan.
 A service without a key in .env is skipped. If every service fails, AiUnavailable is raised and the
 farmer sees "Plan could not be generated. Please try again."
 
-Both services understand the same "chat completions" request (the OpenAI format), so no extra
+All services understand the same "chat completions" request (the OpenAI format), so no extra
 library is needed: httpx (already used for Open-Meteo) sends it.
 
 The AI must answer with JSON only:
@@ -33,7 +36,7 @@ log = logging.getLogger(__name__)
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 GOOGLE_AI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-TIMEOUT_SECONDS = 60  # free models can be slow
+TIMEOUT_SECONDS = 90  # free models can be slow (one took 61 s in the 8 Dec test)
 LATEST_PLANTING_DAYS = 30  # the plan may say "wait", but planting must start within 30 days
 MIN_STEPS, MAX_STEPS = 3, 8
 
@@ -53,7 +56,8 @@ class AiService:
 def services() -> list[AiService]:
     """The AI services to try, in order. Read each time so a changed .env needs only a restart."""
     candidates = [
-        AiService("Qwen (OpenRouter)", OPENROUTER_URL, config.OPENROUTER_API_KEY, config.OPENROUTER_MODEL),
+        AiService("Qwen (Alibaba Cloud)", config.ALIBABA_URL, config.ALIBABA_API_KEY, config.ALIBABA_MODEL),
+        AiService("OpenRouter", OPENROUTER_URL, config.OPENROUTER_API_KEY, config.OPENROUTER_MODEL),
         AiService("Gemma (Google AI Studio)", GOOGLE_AI_URL, config.GOOGLE_AI_API_KEY, config.GOOGLE_AI_MODEL),
     ]
     return [service for service in candidates if service.api_key]

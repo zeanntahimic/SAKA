@@ -2,7 +2,7 @@
  * The Saved Crops list kept on the phone, so it can be shown offline (UC3).
  * Logging out removes it (CLAUDE.md section 5, Settings > Account).
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import type { Crop } from './cropSearch';
 

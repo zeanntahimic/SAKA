@@ -3,7 +3,7 @@
  * It uses the PUBLISHABLE key, so it can only do what the grants and Row Level Security allow.
  * Anything else goes through the FastAPI backend.
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';

@@ -3,7 +3,7 @@
  * (CLAUDE.md: guests can change Language and Text Size).
  * After log in (UC1) these will also be saved to the user's account (users.language, users.text_size).
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 import { createContext, useContext, useState, type ReactNode } from 'react';
 

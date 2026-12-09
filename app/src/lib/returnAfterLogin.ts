@@ -2,7 +2,7 @@
  * "After signing in, a user who tapped Save returns to that crop" (CLAUDE.md section 4).
  * The guest's crop is remembered here and opened once, right after log in or sign up.
  */
-import 'expo-sqlite/localStorage/install';
+import '@/lib/localStorageSetup';
 
 const STORAGE_KEY = 'saka.returnToCrop';
 

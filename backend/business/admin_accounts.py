@@ -39,7 +39,7 @@ from pydantic import BaseModel
 from access import MASTER_ADMIN, CurrentUser, require
 from business.notifications import notify
 from data import invite_links, locations, notification_settings, sms_subscriptions, users
-from services import clock, otp, sms, sms_texts
+from services import clock, otp, push_texts, sms, sms_texts
 
 router = APIRouter(prefix="/master-admin", tags=["UC14 Master Admin Dashboard"])
 invite_router = APIRouter(prefix="/auth/invite", tags=["UC1 Admin sign-up"])
@@ -205,7 +205,8 @@ def verify_admin(user_id: str, master: CurrentUser = Depends(require(MASTER_ADMI
     row = checked_admin(user_id, "Pending")
     users.update(user_id, {"admin_status": "Active", "verified_by": master.user_id})
     notify(user_id, "admin account", None, "Admin account verified",
-           "Your SAKA admin account was verified. You can now manage crops.", open_target="/admin/crop-database")
+           "Your SAKA admin account was verified. You can now manage crops.", open_target="/admin/crop-database",
+           ceb=push_texts.pair("adminVerified"))
     return admin_view({**row, "admin_status": "Active"})
 
 
@@ -214,7 +215,8 @@ def decline_admin(user_id: str, master: CurrentUser = Depends(require(MASTER_ADM
     row = checked_admin(user_id, "Pending")
     users.update(user_id, {"admin_status": "Declined", "verified_by": master.user_id})
     notify(user_id, "admin account", None, "Admin request declined",
-           "Your SAKA admin request was declined. You can still use SAKA as a farmer.", open_target="/farmer/home")
+           "Your SAKA admin request was declined. You can still use SAKA as a farmer.", open_target="/farmer/home",
+           ceb=push_texts.pair("adminDeclined"))
     return admin_view({**row, "admin_status": "Declined"})
 
 
@@ -228,9 +230,12 @@ def deactivate_admin(user_id: str, body: DeactivateRequest, master: CurrentUser 
     reason = (body.reason or "").strip() or None
     users.update(user_id, {"admin_status": "Deactivated", "deactivated_by": master.user_id, "deactivation_reason": reason})
     message = "Your SAKA admin access was removed. You can still use SAKA as a farmer."
+    title_ceb, message_ceb = push_texts.pair("adminRemoved")
     if reason:
         message += f" Reason: {reason}"
-    notify(user_id, "admin account", None, "Admin access removed", message, open_target="/farmer/home")
+        message_ceb += " " + push_texts.text("suggestion.reason", reason=reason)
+    notify(user_id, "admin account", None, "Admin access removed", message, open_target="/farmer/home",
+           ceb=(title_ceb, message_ceb))
     return admin_view({**row, "admin_status": "Deactivated", "deactivation_reason": reason})
 
 

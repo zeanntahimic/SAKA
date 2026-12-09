@@ -38,7 +38,7 @@ from business import harvest_notifications, sms_alerts, suggestions
 from business.my_crops import early_share, harvest_dates
 from business.notifications import notify
 from data import change_log, crop_photos, crops, my_crops, users
-from services import clock
+from services import clock, push_texts
 
 router = APIRouter(prefix="/crops", tags=["crop database"])
 
@@ -176,11 +176,17 @@ def log(admin: CurrentUser, crop_id: int, action: str, old: dict | None, new: di
     change_log.add({"admin_id": admin.user_id, "crop_id": crop_id, "action": action, "old_details": old, "new_details": new})
 
 
-def tell_other_admins(admin: CurrentUser, crop_id: int, message: str) -> None:
+def tell_other_admins(admin: CurrentUser, crop_id: int, message: str, ceb_key: str | None = None,
+                      crop: dict | None = None) -> None:
+    """message: English. ceb_key ("add", "edit", ...): the Cebuano text cropChanged.<key> for Cebuano users."""
+    ceb = None
+    if ceb_key:
+        ceb = (push_texts.text("cropChanged.title"),
+               push_texts.text(f"cropChanged.{ceb_key}", admin=users.display_name(admin.user_id), crop=push_texts.name(crop)))
     for admin_id in users.active_admin_ids():
         if admin_id != admin.user_id:
             notify(admin_id, "admin crop change", "admin_crop_changes", "Crop database changed", message,
-                   open_target="/admin/crop-database", source_type="crops", source_id=crop_id)
+                   open_target="/admin/crop-database", source_type="crops", source_id=crop_id, ceb=ceb)
 
 
 def details(row: dict) -> dict:
@@ -197,7 +203,7 @@ def add_crop(body: CropAdd, admin: CurrentUser = Depends(require(ADMIN))):
     saved = crops.add(crop)
     log(admin, saved["crop_id"], "add", None, details(saved))
     who = users.display_name(admin.user_id)
-    tell_other_admins(admin, saved["crop_id"], f"{who} added {saved['name_english']}.")
+    tell_other_admins(admin, saved["crop_id"], f"{who} added {saved['name_english']}.", "add", saved)
     if approved:
         suggestions.approve(approved, saved, admin)
     suggested_by = {row["farmer_id"] for row in approved}  # already told "Your suggested crop ... was added."
@@ -207,7 +213,8 @@ def add_crop(body: CropAdd, admin: CurrentUser = Depends(require(ADMIN))):
                 continue
             notify(user_id, "new crop", "new_crop_alerts", "New Crop Alert!",
                    f"New Crop Alert! {saved['name_english']} is now in SAKA.",
-                   open_target=f"/farmer/crops/{saved['crop_id']}", source_type="crops", source_id=saved["crop_id"])
+                   open_target=f"/farmer/crops/{saved['crop_id']}", source_type="crops", source_id=saved["crop_id"],
+                   ceb=push_texts.pair("newCrop", crop=push_texts.name(saved)))
     return {"crop": saved}
 
 
@@ -237,7 +244,8 @@ def set_visibility(crop_id: int, body: VisibilityRequest, admin: CurrentUser = D
     action = "hide" if body.is_hidden else "unhide"
     log(admin, crop_id, action, {"is_hidden": current["is_hidden"]}, {"is_hidden": body.is_hidden})
     who = users.display_name(admin.user_id)
-    tell_other_admins(admin, crop_id, f"{who} {'hid' if body.is_hidden else 'unhid'} {saved['name_english']}.")
+    tell_other_admins(admin, crop_id, f"{who} {'hid' if body.is_hidden else 'unhid'} {saved['name_english']}.",
+                      "hide" if body.is_hidden else "unhide", saved)
     return {"crop": saved}
 
 
@@ -269,11 +277,12 @@ def edit_crop(crop_id: int, body: CropEdit, admin: CurrentUser = Depends(require
     hide_change = changed.pop("is_hidden", None)
     if changed:
         log(admin, crop_id, "edit", {field: current.get(field) for field in changed}, changed)
-        tell_other_admins(admin, crop_id, f"{who} edited {saved['name_english']}.")
+        tell_other_admins(admin, crop_id, f"{who} edited {saved['name_english']}.", "edit", saved)
     if hide_change is not None:
         action = "hide" if hide_change else "unhide"
         log(admin, crop_id, action, {"is_hidden": current["is_hidden"]}, {"is_hidden": hide_change})
-        tell_other_admins(admin, crop_id, f"{who} {'hid' if hide_change else 'unhid'} {saved['name_english']}.")
+        tell_other_admins(admin, crop_id, f"{who} {'hid' if hide_change else 'unhid'} {saved['name_english']}.",
+                          "hide" if hide_change else "unhide", saved)
     if "days_to_harvest" in changed:
         recalculate_harvest_dates(saved)
     return {"crop": saved}
@@ -294,7 +303,7 @@ def delete_crop(crop_id: int, admin: CurrentUser = Depends(require(ADMIN))):
         raise in_use
     log(admin, crop_id, "delete", dict(current), None)
     who = users.display_name(admin.user_id)
-    tell_other_admins(admin, crop_id, f"{who} deleted {current['name_english']}.")
+    tell_other_admins(admin, crop_id, f"{who} deleted {current['name_english']}.", "delete", current)
     return {"deleted": crop_id}
 
 
@@ -326,7 +335,8 @@ def recalculate_harvest_dates(crop: dict) -> int:
         harvest = date.fromisoformat(dates["estimated_harvest_date"])
         notify(entry["user_id"], "harvest date changed", "harvest_reminders", "Harvest date changed",
                f"The harvest time of {crop['name_english']} was updated. New estimated harvest date: {harvest_notifications.short_date(harvest)}.",
-               open_target="/farmer/my-crops", source_type="my_crops", source_id=entry["entry_id"])
+               open_target="/farmer/my-crops", source_type="my_crops", source_id=entry["entry_id"],
+               ceb=push_texts.pair("harvestChanged", crop=push_texts.name(crop), date=push_texts.short_date(harvest)))
         harvest_by_user[entry["user_id"]] = max(harvest, harvest_by_user.get(entry["user_id"], harvest))
     if harvest_by_user:
         sms_alerts.in_background(sms_alerts.harvest_date_changed_copies, crop, harvest_by_user)
@@ -389,7 +399,7 @@ def set_crop_photo(crop_id: int, body: PhotoInput, admin: CurrentUser = Depends(
         return {"crop": current}
     saved = crops.update(crop_id, changes)
     log(admin, crop_id, "edit", {field: current.get(field) for field in changes}, changes)
-    tell_other_admins(admin, crop_id, f"{users.display_name(admin.user_id)} changed the photo of {saved['name_english']}.")
+    tell_other_admins(admin, crop_id, f"{users.display_name(admin.user_id)} changed the photo of {saved['name_english']}.", "photo", saved)
     return {"crop": saved}
 
 
@@ -404,5 +414,5 @@ def remove_crop_photo(crop_id: int, admin: CurrentUser = Depends(require(ADMIN))
     old = {"photo": current.get("photo"), "photo_source": current.get("photo_source")}
     saved = crops.update(crop_id, {"photo": None, "photo_source": None})
     log(admin, crop_id, "edit", old, {"photo": None, "photo_source": None})
-    tell_other_admins(admin, crop_id, f"{users.display_name(admin.user_id)} removed the photo of {saved['name_english']}.")
+    tell_other_admins(admin, crop_id, f"{users.display_name(admin.user_id)} removed the photo of {saved['name_english']}.", "photoRemoved", saved)
     return {"crop": saved}

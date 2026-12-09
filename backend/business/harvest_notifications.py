@@ -17,7 +17,7 @@ from datetime import date, timedelta
 from business import sms_alerts
 from business.notifications import notify
 from data import harvest_reminders, notifications
-from services import clock
+from services import clock, push_texts
 
 THREE_DAYS_BEFORE = "3 days before"
 ON_THE_DATE = "on the date"
@@ -66,6 +66,23 @@ def reminder_message(crops_by_days: dict[int, list[str]], today: date) -> str:
     return " ".join(parts)
 
 
+def reminder_message_ceb(crops_by_days: dict[int, list[dict]], today: date) -> str:
+    """reminder_message() in Cebu-Bisaya, with the crops' Cebuano names."""
+    groups = sorted(crops_by_days.items())
+    if len(groups) == 1 and len(groups[0][1]) == 1:
+        days, (crop,) = groups[0]
+        if days == 0:
+            return push_texts.text("harvest.today", crop=push_texts.name(crop))
+        return push_texts.text("harvest.inDays", crop=push_texts.name(crop), days=days,
+                               date=push_texts.short_date(today + timedelta(days=days)))
+    parts = []
+    for days, crops in groups:
+        label = (push_texts.text("harvest.groupToday") if days == 0 else
+                 push_texts.text("harvest.groupInDays", days=days, date=push_texts.short_date(today + timedelta(days=days))))
+        parts.append(f"{label}: {', '.join(push_texts.name(crop) for crop in crops)}.")
+    return " ".join(parts)
+
+
 def short_date(day: date) -> str:
     return f"{day.strftime('%b')} {day.day}"
 
@@ -101,6 +118,7 @@ def send_harvest_reminders(today: date) -> int:
             open_target=MY_CROPS_SCREEN,
             source_type="harvest_reminders",
             source_id=user["reminder_ids"][0],
+            ceb=(push_texts.text("harvest.title"), reminder_message_ceb(user["crops"], today)),
         )
         harvest_reminders.set_status(user["reminder_ids"], SENT if saved else DROPPED)
         sent += 1 if saved else 0
@@ -127,6 +145,7 @@ def send_auto_clear_warnings(entries: list[dict]) -> int:
             open_target=MY_CROPS_SCREEN,
             source_type="my_crops",
             source_id=entry["entry_id"],
+            ceb=push_texts.pair("autoClear", crop=push_texts.name(entry.get("crops")), days=AUTO_CLEAR_NOTICE_DAYS),
         )
         sent += 1 if saved else 0
     sms_alerts.auto_clear_warning_copies(warned)
@@ -146,6 +165,7 @@ def send_auto_cleared(entries: list[dict]) -> int:
             open_target=MY_CROPS_SCREEN,
             source_type="my_crops",
             source_id=entry["entry_id"],
+            ceb=push_texts.pair("autoCleared", crop=push_texts.name(entry.get("crops"))),
         )
         sent += 1 if saved else 0
     return sent

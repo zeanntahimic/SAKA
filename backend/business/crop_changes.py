@@ -18,6 +18,7 @@ from pydantic import BaseModel
 from access import MASTER_ADMIN, CurrentUser, require
 from business import crops as crop_rules
 from business.notifications import notify
+from services import push_texts
 from data import change_log, crops, my_crops, users
 
 router = APIRouter(prefix="/master-admin/change-log", tags=["UC14 Master Admin Dashboard"])
@@ -152,9 +153,13 @@ def undo_change(log_id: int, body: UndoRequest, master: CurrentUser = Depends(re
         }
     )
     message = f"The Master Admin undid a change: {name} ({PAST_TENSE[entry['action']]})."
+    logged = next((d for d in (entry.get("new_details"), entry.get("old_details")) if isinstance(d, dict) and d.get("name_english")), {})
+    message_ceb = push_texts.text("undone.message", crop=logged.get("name_cebuano") or name)
     if reason:
         message += f" Reason: {reason}"
+        message_ceb += " " + push_texts.text("suggestion.reason", reason=reason)
     for admin_id in users.active_admin_ids():
         notify(admin_id, "admin undone change", "admin_undone_changes", "A crop change was undone", message,
-               open_target="/admin/crop-database", source_type="crops", source_id=entry["crop_id"])
+               open_target="/admin/crop-database", source_type="crops", source_id=entry["crop_id"],
+               ceb=(push_texts.text("undone.title"), message_ceb))
     return {"undone": log_id, "crop_id": entry["crop_id"]}

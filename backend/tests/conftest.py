@@ -39,7 +39,7 @@ class FakeSmsTable:
         return [r for r in self.rows if r["status"] in ("pending", "sent") and r.get("gateway_message_id")]
 
     def given_up(self, since_iso):
-        return [r for r in self.rows if r["status"] == "failed" and not r.get("next_try_at") and r.get("user_id") and r.get("purpose") not in ("test", "login code")]
+        return [r for r in self.rows if r["status"] == "failed" and not r.get("next_try_at") and r.get("user_id") and r.get("purpose") not in ("test", "login code", "stop reply")]
 
 
 @pytest.fixture(autouse=True)
@@ -53,3 +53,11 @@ def no_real_sms(monkeypatch):
     monkeypatch.setattr(sms_subscriptions, "active_for_users", lambda user_ids, sms_type: {})
     monkeypatch.setattr(sms_subscriptions, "follow_account", lambda user_id, fields: None)
     return table
+
+
+@pytest.fixture(autouse=True)
+def english_users(monkeypatch):
+    """notify() reads the user's language for Cebuano alerts: English unless a test says otherwise."""
+    from business import notifications
+
+    monkeypatch.setattr(notifications, "user_language", lambda user_id: "English")

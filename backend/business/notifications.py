@@ -1,8 +1,9 @@
 """Alerts and Notifications Subsystem: shared notification steps (Lucid "Notification" states).
 
 Creating -> Dropped (the user turned that type off) / Sent (saved in `notifications`, pushed to the phones).
-Every feature that notifies a user (harvest reminders now; storm, season and suggestion alerts later)
-goes through `notify()`.
+Every feature that notifies a user goes through `notify()`.
+Language (added 9 Dec 2026): a sender may also pass the Cebuano title and message (`ceb=`,
+services/push_texts.py); users whose language is Cebu-Bisaya get those, everyone else the English.
 
 Routes: the app registers or removes this phone's Expo push token.
 """
@@ -11,8 +12,8 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from access import CurrentUser, get_current_user
-from data import notification_settings, notifications, push_tokens
-from services import clock, push
+from data import notification_settings, notifications, push_tokens, users
+from services import clock, push, sms_texts
 
 router = APIRouter(prefix="/notifications", tags=["notifications"])
 
@@ -28,11 +29,15 @@ def notify(
     open_target: str | None = None,
     source_type: str | None = None,
     source_id: int | None = None,
+    ceb: tuple[str, str] | None = None,
 ) -> dict | None:
     """Save and push one notification. Returns None when the user turned this type off (Dropped).
-    setting=None: always sent (Master Admin notifications cannot be turned off)."""
+    setting=None: always sent (Master Admin notifications cannot be turned off).
+    ceb: (title, message) in Cebu-Bisaya, used when that is the user's language."""
     if setting is not None and not notification_settings.is_on(user_id, setting):
         return None
+    if ceb is not None and sms_texts.language_code(user_language(user_id)) == sms_texts.CEB:
+        title, message = ceb
     saved = notifications.add(
         {
             "user_id": user_id,
@@ -47,6 +52,14 @@ def notify(
     )
     push.send(user_id, title, message, open_target)
     return saved
+
+
+def user_language(user_id: str) -> str | None:
+    """The account's language ('English' / 'Cebu-Bisaya'); English if it cannot be read."""
+    try:
+        return (users.get(user_id) or {}).get("language")
+    except Exception:  # noqa: BLE001  (a notification must still go out)
+        return None
 
 
 class PushTokenRequest(BaseModel):

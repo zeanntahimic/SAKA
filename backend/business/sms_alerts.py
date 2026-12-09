@@ -37,7 +37,7 @@ import config
 from access import ADMIN, FARMER, MASTER_ADMIN, CurrentUser, require
 from business.notifications import notify
 from data import notifications, sms_messages, sms_subscriptions, users
-from services import clock, otp, sms, sms_texts, weather_rules
+from services import clock, otp, push_texts, sms, sms_texts, weather_rules
 
 log = logging.getLogger("saka.sms_alerts")
 
@@ -256,6 +256,7 @@ def run_sms_job() -> dict:
                 open_target=ALERTS_SCREEN,
                 source_type="sms_messages",
                 source_id=row["sms_id"],
+                ceb=push_texts.pair("smsFailed"),
             )
             summary["users_told"] += 1
     except Exception:  # noqa: BLE001  (try again at the next run)
@@ -448,7 +449,8 @@ def stop_reply(phone: str, message: str) -> bool:
                  user_id=subscription.get("user_id"), subscription_id=subscription["subscription_id"], language=language)
     if subscription.get("user_id"):
         notify(subscription["user_id"], notification_type="sms stopped", setting=None, title="SMS alerts stopped",
-               message=STOPPED_PUSH.format(phone=number), open_target="/farmer/settings/sms")
+               message=STOPPED_PUSH.format(phone=number), open_target="/farmer/settings/sms",
+               ceb=push_texts.pair("smsStopped", phone=number))
     log.info("SMS alerts to %s stopped by a STOP reply", sms.mask(number))
     return True
 

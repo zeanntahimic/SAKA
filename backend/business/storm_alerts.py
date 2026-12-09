@@ -16,7 +16,7 @@ For each location (Lucid "Location" states: Clear <-> Storm Alert Active):
     so a location already alerted is not alerted again until it has been cleared).
 Sent right away at any hour, only to users with weather_alerts on (notify() checks the setting).
 If Open-Meteo fails, the last saved forecast is used (Weather Data Service).
-Push messages are English for now. SMS copies (UC10) go to subscribers who chose weather alerts,
+Push messages follow the user's language (Cebuano texts in i18n/push.ceb.json). SMS copies (UC10) go to subscribers who chose weather alerts,
 in their language (business/sms_alerts.py).
 """
 
@@ -27,7 +27,7 @@ from business import sms_alerts
 from business.notifications import notify
 from business.weather_recommendation import crop_storm_advice, thresholds
 from data import app_config, locations, my_crops, storm_alerts, users
-from services import clock, weather_data, weather_rules
+from services import clock, push_texts, weather_data, weather_rules
 
 log = logging.getLogger("saka.storm")
 
@@ -83,6 +83,31 @@ def crop_advice_lines(entries: list[dict], today: date) -> str:
     return " ".join(lines)
 
 
+# --- Cebu-Bisaya versions (services/push_texts.py) ---
+
+CAUSE_KEYS = {"Strong winds and heavy rain": "cause.both", "Strong winds": "cause.wind", "Heavy rain": "cause.rain"}
+ADVICE_KEYS = {weather_rules.HARVEST_EARLY: "advice.harvestEarly", weather_rules.PROTECT_CROP: "advice.protect"}
+
+
+def when_text_ceb(storm_time: datetime, now: datetime) -> str:
+    days = (storm_time.date() - now.date()).days
+    if days <= 0:
+        return push_texts.text("when.today")
+    if days == 1:
+        return push_texts.text("when.tomorrow")
+    return push_texts.text("when.on", date=push_texts.short_date(storm_time.date()))
+
+
+def crop_advice_lines_ceb(entries: list[dict], today: date) -> str:
+    lines: list[str] = []
+    for entry in entries:
+        advice = push_texts.text(ADVICE_KEYS[crop_storm_advice(entry, today)])
+        line = f"{push_texts.name(entry.get('crops'))}: {advice}."
+        if line not in lines:
+            lines.append(line)
+    return " ".join(lines)
+
+
 def storm_alert_message(place: str, cause: str, when: str, entries: list[dict], today: date) -> str:
     return f"Storm alert in {place}. {cause} expected {when}. {crop_advice_lines(entries, today)}"
 
@@ -117,8 +142,10 @@ def send_storm_alerts(
     demo = demo_user_ids is not None
     tag = DEMO_TAG if demo else ""
     psgc_code, place = location["psgc_code"], location["city_municipality"]
-    when = when_text(now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=storm_hour), now)
+    storm_time = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=storm_hour)
+    when, when_ceb = when_text(storm_time, now), when_text_ceb(storm_time, now)
     cause = cause_text(hours["wind"], hours["rain"], limits)
+    cause_ceb = push_texts.text(CAUSE_KEYS[cause])
     user_ids = demo_user_ids if demo else users.ids_in_location(psgc_code)
     entries_by_user: dict[str, list[dict]] = {}
     for entry in my_crops.for_users(user_ids):
@@ -139,6 +166,9 @@ def send_storm_alerts(
                 open_target=MY_CROPS_SCREEN,
                 source_type="storm_alerts",
                 source_id=alert["alert_id"],
+                ceb=(tag + push_texts.text("storm.title"),
+                     tag + push_texts.text("storm.message", place=place, cause=cause_ceb, when=when_ceb,
+                                           advice=crop_advice_lines_ceb(entries, now.date()))),
             )
             sent["storm_alerts"] += 1 if saved else 0
         else:
@@ -153,6 +183,8 @@ def send_storm_alerts(
                 open_target=HOME_SCREEN,
                 source_type="storm_alerts",
                 source_id=advisory["alert_id"],
+                ceb=(tag + push_texts.text("advisory.title"),
+                     tag + push_texts.text("advisory.message", place=place, cause=cause_ceb, when=when_ceb)),
             )
             sent["advisories"] += 1 if saved else 0
     # SMS copies: per-crop advice to users with planted crops, the advisory to everyone else.
@@ -191,6 +223,8 @@ def send_all_clear(location: dict, now: datetime, demo_user_ids: list[str] | Non
             open_target=HOME_SCREEN,
             source_type="storm_alerts",
             source_id=alert["alert_id"],
+            ceb=(tag + push_texts.text("allClear.title"),
+                 tag + push_texts.text("allClear.message", place=location["city_municipality"])),
         )
         sent += 1 if saved else 0
     sms_alerts.all_clear_copies(location["city_municipality"], user_ids, prefix=tag, test_only=demo)

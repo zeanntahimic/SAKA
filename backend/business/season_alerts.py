@@ -9,7 +9,7 @@ farmer or admin lives, with advice from that location's 7-day forecast (Weather 
 Several crops make one alert per user. Only users with planting_season_updates on (notify() checks).
 Each location's alert is recorded in season_alerts, so a second run on the same day sends nothing.
 If Open-Meteo fails, the last saved forecast is used (Weather Data Service).
-Push messages are English for now. SMS copies (UC10, up to three crops, in the subscriber's language)
+Push messages follow the user's language (Cebuano texts in i18n/push.ceb.json). SMS copies (UC10, up to three crops, in the subscriber's language)
 go to subscribers who chose planting season updates (business/sms_alerts.py).
 """
 
@@ -20,7 +20,7 @@ from business import sms_alerts
 from business.notifications import notify
 from business.weather_recommendation import DEFAULT_PLANTING_DAYS, thresholds, window_days
 from data import crops, locations, season_alerts, users
-from services import weather_data, weather_rules
+from services import push_texts, weather_data, weather_rules
 
 log = logging.getLogger("saka.season")
 
@@ -105,6 +105,8 @@ def send_for_location(psgc_code: str, starting: list[dict], today: date, demo_us
             open_target=open_target(starting),
             source_type="season_alerts",
             source_id=alert["alert_id"],
+            ceb=(tag + push_texts.text("season.title"),
+                 tag + push_texts.text("season.message", crops=push_texts.names(starting), advice=push_texts.text(f"season.{level}"))),
         )
         sent += 1 if saved else 0
     sms_alerts.season_copies(starting, level, user_ids, prefix=tag, test_only=demo)

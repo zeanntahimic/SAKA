@@ -20,7 +20,7 @@ from pydantic import BaseModel
 from access import ADMIN, FARMER, CurrentUser, require
 from business.notifications import notify
 from data import crop_suggestions, crops, users
-from services import clock
+from services import clock, push_texts
 
 router = APIRouter(prefix="/suggestions", tags=["crop suggestions"])
 
@@ -94,7 +94,8 @@ def suggest_crop(body: SuggestionInput, farmer: CurrentUser = Depends(require(FA
             if admin_id != farmer.user_id:
                 notify(admin_id, "new suggestion", "admin_new_suggestions", "New crop suggestion",
                        f"A farmer suggested a new crop: {name}.",
-                       open_target="/admin/requests", source_type="crop_suggestions", source_id=saved["suggestion_id"])
+                       open_target="/admin/requests", source_type="crop_suggestions", source_id=saved["suggestion_id"],
+                       ceb=push_texts.pair("newSuggestion", crop=name))
     return {"suggestion": saved}
 
 
@@ -175,10 +176,13 @@ def reject(body: RejectInput, admin: CurrentUser = Depends(require(ADMIN))):
     )
     for row in rows:
         message = f"Your suggested crop {row['crop_name']} was not approved."
+        message_ceb = push_texts.text("suggestion.rejected", crop=row["crop_name"])
         if reason:
             message += f" Reason: {reason}"
+            message_ceb += " " + push_texts.text("suggestion.reason", reason=reason)
         notify(row["farmer_id"], "suggestion result", "suggestion_results", "Crop suggestion", message,
-               open_target="/farmer/home/suggest", source_type="crop_suggestions", source_id=row["suggestion_id"])
+               open_target="/farmer/home/suggest", source_type="crop_suggestions", source_id=row["suggestion_id"],
+               ceb=(push_texts.text("suggestion.title"), message_ceb))
     return {"rejected": len(rows)}
 
 
@@ -196,4 +200,5 @@ def approve(rows: list[dict], crop: dict, admin: CurrentUser) -> None:
     for row in rows:
         notify(row["farmer_id"], "suggestion result", "suggestion_results", "Crop suggestion",
                f"Your suggested crop {crop['name_english']} was added. Tap to see it.",
-               open_target=f"/farmer/crops/{crop['crop_id']}", source_type="crops", source_id=crop["crop_id"])
+               open_target=f"/farmer/crops/{crop['crop_id']}", source_type="crops", source_id=crop["crop_id"],
+               ceb=(push_texts.text("suggestion.title"), push_texts.text("suggestion.approved", crop=push_texts.name(crop))))

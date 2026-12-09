@@ -30,5 +30,6 @@
   "advice.harvestEarly": "ania og sayo kon hinog na",
   "advice.protect": "panalipdi ang imong tanom",
   "months": ["Ene", "Peb", "Mar", "Abr", "May", "Hun", "Hul", "Ago", "Sep", "Okt", "Nob", "Dis"],
-  "loginCode": "Ang imong SAKA code: {{code}}. Magamit kini sulod sa 5 ka minuto. Ayaw kini ihatag kang bisan kinsa."
+  "loginCode": "Ang imong SAKA code: {{code}}. Magamit kini sulod sa 5 ka minuto. Ayaw kini ihatag kang bisan kinsa.",
+  "stopped": "SAKA: Dili na ka makadawat og SMS alert niini nga numero. Mahimo nimo kining i-on pag-usab sa SAKA app."
 }

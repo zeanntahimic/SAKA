@@ -5,6 +5,9 @@ subscribed_at = empty). It becomes active when the phone number is verified, wit
 alert types on and no second code (CLAUDE.md section 5). Later the user can subscribe the account
 number or unsubscribe in Settings > SMS Alerts (business/sms_alerts.py).
 language ('en'/'ceb') and psgc_code follow the account (added 8 Dec 2026).
+Another number (added 9 Dec 2026, UC10): a row waiting for its code has is_active = false,
+subscribed_at = empty and code_sent_at set; verify_code holds the code's hash (never the code),
+wrong_code_tries / locked_until the same limits as every code. One such row per user.
 """
 
 from datetime import datetime, timezone
@@ -37,6 +40,7 @@ def activate_pending(user_id: str) -> None:
         .eq("user_id", user_id)
         .eq("is_active", False)
         .is_("subscribed_at", "null")
+        .is_("code_sent_at", "null")  # never a number still waiting for its own code
         .execute()
     )
 
@@ -130,3 +134,17 @@ def update(subscription_id: int, fields: dict) -> dict:
         get_client().table(TABLE).update({**fields, "updated_at": _now()})
         .eq("subscription_id", subscription_id).execute().data[0]
     )
+
+
+def waiting_for_code(user_id: str) -> dict | None:
+    """The user's other number that still waits for its verification code."""
+    rows = (
+        get_client().table(TABLE).select("*").eq("user_id", user_id).eq("is_active", False)
+        .is_("subscribed_at", "null").not_.is_("code_sent_at", "null")
+        .order("subscription_id", desc=True).limit(1).execute().data
+    )
+    return rows[0] if rows else None
+
+
+def add(fields: dict) -> dict:
+    return get_client().table(TABLE).insert({**fields, "updated_at": _now()}).execute().data[0]

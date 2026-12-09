@@ -1,12 +1,17 @@
 """Alerts and Notifications Subsystem: SMS Alerts Subscription Function (UC10, Lucid page 46),
 and the SMS copies of the other alerts (UC5, UC9, UC11, UC12).
 
-Subscription (team decision 8 Dec 2026, the simple version):
-  * subscribe at sign-up ("Send me SMS alerts", data/sms_subscriptions.py) or later in
-    Settings > SMS Alerts; the account's own number, all three types on;
-  * unsubscribe in Settings (is_active = false). Inactive subscribers never get texts.
-  Not yet: another number with a verification code, choosing types, the STOP reply (it needs the
-  gateway's webhook, which needs a public HTTPS address for the backend).
+Subscription:
+  * subscribe at sign-up ("Send me SMS alerts", data/sms_subscriptions.py, all three types, no second
+    code) or later in Settings > SMS Alerts, choosing the types (POST /sms/subscribe);
+  * another number (e.g. a parent's phone, added 9 Dec 2026): POST /sms/other-number/send-code texts a
+    code to it, POST /sms/other-number/verify turns it on (same limits as every code: 60 s between
+    codes, 5 wrong tries lock for 15 minutes). The old subscription stays until the code is right;
+  * choose the types later (PATCH /sms/types). Turning off all of them unsubscribes (the app asks first);
+  * unsubscribe in Settings (is_active = false). Inactive subscribers never get texts;
+  * the STOP reply (POST /sms/incoming, SMSGate's "sms:received" webhook): that number is
+    unsubscribed, gets one confirmation text, and the account holder gets a push. It needs the backend
+    on a public HTTPS address and SMS_WEBHOOK_TOKEN in .env (see the route).
 
 SMS copies: each goes only to active subscribers who chose that type, in the subscriber's language,
 at most 160 characters with the STOP line (services/sms.py):
@@ -21,16 +26,18 @@ Admin tools: POST /admin/sms/test, GET /admin/sms/status/{sms_id}, GET /admin/sm
 """
 
 import logging
+import secrets
 import threading
 from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+import config
 from access import ADMIN, FARMER, MASTER_ADMIN, CurrentUser, require
 from business.notifications import notify
 from data import notifications, sms_messages, sms_subscriptions, users
-from services import clock, sms, sms_texts, weather_rules
+from services import clock, otp, sms, sms_texts, weather_rules
 
 log = logging.getLogger("saka.sms_alerts")
 
@@ -261,40 +268,202 @@ def run_sms_job() -> dict:
 # --- Settings > SMS Alerts (subscribe / unsubscribe) -------------------------------------------------
 
 
-def subscription_view(subscription: dict | None) -> dict:
+class SmsTypes(BaseModel):
+    weather_alerts: bool = True
+    planting_season_updates: bool = True
+    harvest_reminders: bool = True
+
+
+def subscription_view(subscription: dict | None, user_id: str | None = None) -> dict:
     active = bool(subscription and subscription.get("is_active"))
+    account_phone = (users.get(user_id) or {}).get("phone_number") if user_id else None
+    waiting = sms_subscriptions.waiting_for_code(user_id) if user_id else None
     return {
         "subscribed": active,
         "phone_number": subscription.get("phone_number") if subscription else None,
+        "account_number": account_phone,
         "types": {sms_type: bool(subscription.get(sms_type)) for sms_type in sms_subscriptions.SMS_TYPES} if active else None,
+        "waiting_number": waiting.get("phone_number") if waiting else None,
     }
+
+
+def sms_fail(code: str, status: int, message: str, **extra) -> HTTPException:
+    return HTTPException(status_code=status, detail={"code": code, "message": message, **extra})
+
+
+def number_or_fail(raw: str) -> str:
+    try:
+        return sms.to_e164(raw)
+    except sms.InvalidPhone:
+        raise sms_fail("invalid_phone", 400, "Please enter a valid mobile number.")
+
+
+def free_number_or_fail(phone: str, user_id: str) -> None:
+    taken = sms_subscriptions.active_for_phone(phone)
+    if taken and taken.get("user_id") != user_id:
+        raise sms_fail("already_subscribed", 409, "This number is already subscribed.")
+
+
+def no_types_chosen(types: SmsTypes) -> bool:
+    return not any(types.model_dump().values())
 
 
 @router.get("/subscription")
 def view_subscription(user: CurrentUser = Depends(require(FARMER))):
-    return subscription_view(sms_subscriptions.latest_for_user(user.user_id))
+    return subscription_view(sms_subscriptions.latest_for_user(user.user_id), user.user_id)
+
+
+class SubscribeRequest(BaseModel):
+    types: SmsTypes = Field(default_factory=SmsTypes)
 
 
 @router.post("/subscribe")
-def subscribe(user: CurrentUser = Depends(require(FARMER))):
-    """Subscribe the account's own number, with all three types on. Free."""
-    account = users.get(user.user_id) or {}
-    phone = account.get("phone_number") or ""
-    try:
-        phone = sms.to_e164(phone)
-    except sms.InvalidPhone:
-        raise HTTPException(status_code=400, detail={"code": "invalid_phone", "message": "Please enter a valid mobile number."})
-    taken = sms_subscriptions.active_for_phone(phone)
-    if taken and taken.get("user_id") != user.user_id:
-        raise HTTPException(status_code=409, detail={"code": "already_subscribed", "message": "This number is already subscribed."})
+def subscribe(body: SubscribeRequest | None = None, user: CurrentUser = Depends(require(FARMER))):
+    """Subscribe the account's own number (no code: it was verified at log in). Free."""
+    types = (body or SubscribeRequest()).types
+    if no_types_chosen(types):
+        raise sms_fail("no_sms_types", 400, "Please choose at least one kind of SMS alert.")
+    phone = number_or_fail((users.get(user.user_id) or {}).get("phone_number") or "")
+    free_number_or_fail(phone, user.user_id)
     saved = sms_subscriptions.subscribe(user.user_id, phone, sms_texts.language_code(user.language), user.psgc_code)
-    return subscription_view(saved)
+    if not all(types.model_dump().values()):
+        saved = sms_subscriptions.update(saved["subscription_id"], types.model_dump())
+    return subscription_view(saved, user.user_id)
+
+
+class OtherNumberRequest(BaseModel):
+    phone_number: str = Field(max_length=30)
+    types: SmsTypes = Field(default_factory=SmsTypes)
+
+
+@router.post("/other-number/send-code")
+def send_other_number_code(body: OtherNumberRequest, user: CurrentUser = Depends(require(FARMER))):
+    """Texts to another number: first a code to that number, to check it is right and reachable."""
+    if no_types_chosen(body.types):
+        raise sms_fail("no_sms_types", 400, "Please choose at least one kind of SMS alert.")
+    phone = number_or_fail(body.phone_number)
+    if phone == (users.get(user.user_id) or {}).get("phone_number"):
+        return subscribe(SubscribeRequest(types=body.types), user)  # the account's own number needs no code
+    free_number_or_fail(phone, user.user_id)
+
+    waiting = sms_subscriptions.waiting_for_code(user.user_id)
+    now = otp.now()
+    if waiting:
+        locked_until = otp.parse_time(waiting.get("locked_until"))
+        if otp.is_locked(locked_until, now):
+            raise sms_fail("locked", 423, "Too many wrong tries", locked_until=locked_until.isoformat())
+        sent_at = otp.parse_time(waiting.get("code_sent_at"))
+        if sent_at and otp.resend_wait_left(sent_at + otp.CODE_LIFETIME, now) > 0:
+            raise sms_fail("resend_too_soon", 429, "Please wait before asking for a new code.")
+    try:
+        code = otp.text_code(phone, user.language, user.user_id)
+    except otp.OtpError as error:
+        raise sms_fail(error.code, error.status, error.message)
+    fields = {
+        "phone_number": phone,
+        "language": sms_texts.language_code(user.language),
+        "psgc_code": user.psgc_code,
+        "verify_code": otp.code_hash(phone, code),
+        "code_sent_at": now.isoformat(),
+        **body.types.model_dump(),
+    }
+    if waiting:
+        sms_subscriptions.update(waiting["subscription_id"], fields)
+    else:
+        sms_subscriptions.add({"user_id": user.user_id, "is_active": False, "wrong_code_tries": 0, **fields})
+    return {"sent_to": phone, "resend_wait_seconds": otp.RESEND_WAIT_SECONDS}
+
+
+class OtherNumberCode(BaseModel):
+    code: str = Field(max_length=10)
+
+
+@router.post("/other-number/verify")
+def verify_other_number(body: OtherNumberCode, user: CurrentUser = Depends(require(FARMER))):
+    """Right code: texts go to the other number from now on (the old subscription is turned off)."""
+    waiting = sms_subscriptions.waiting_for_code(user.user_id)
+    if waiting is None:
+        raise sms_fail("no_code_sent", 404, "Please ask for a code first.")
+    now = otp.now()
+    locked_until = otp.parse_time(waiting.get("locked_until"))
+    if otp.is_locked(locked_until, now):
+        raise sms_fail("locked", 423, "Too many wrong tries", locked_until=locked_until.isoformat())
+    sent_at = otp.parse_time(waiting.get("code_sent_at"))
+    expires = sent_at + otp.CODE_LIFETIME if sent_at else None
+    if not otp.is_right_code(waiting.get("verify_code"), expires, waiting["phone_number"], body.code, now):
+        tries, locked_until = otp.after_wrong_try(waiting.get("wrong_code_tries") or 0, now)
+        sms_subscriptions.update(waiting["subscription_id"], {
+            "wrong_code_tries": tries, "locked_until": locked_until.isoformat() if locked_until else None})
+        if locked_until:
+            raise sms_fail("locked", 423, "Too many wrong tries", locked_until=locked_until.isoformat())
+        raise sms_fail("wrong_code", 400, "Wrong or expired code.", tries_left=otp.MAX_WRONG_TRIES - tries)
+
+    free_number_or_fail(waiting["phone_number"], user.user_id)
+    sms_subscriptions.unsubscribe(user.user_id)
+    saved = sms_subscriptions.update(waiting["subscription_id"], {
+        "is_active": True, "subscribed_at": now.isoformat(), "verify_code": None,
+        "code_sent_at": None, "wrong_code_tries": 0, "locked_until": None})
+    return subscription_view(saved, user.user_id)
+
+
+@router.patch("/types")
+def choose_types(body: SmsTypes, user: CurrentUser = Depends(require(FARMER))):
+    """Which alerts come by SMS. None at all = unsubscribe (the app asks first, CLAUDE.md "SMS")."""
+    current = sms_subscriptions.latest_for_user(user.user_id)
+    if not current or not current.get("is_active"):
+        raise sms_fail("not_subscribed", 404, "You are not subscribed to SMS alerts.")
+    if no_types_chosen(body):
+        sms_subscriptions.unsubscribe(user.user_id)
+        return subscription_view(sms_subscriptions.latest_for_user(user.user_id), user.user_id)
+    return subscription_view(sms_subscriptions.update(current["subscription_id"], body.model_dump()), user.user_id)
 
 
 @router.post("/unsubscribe", status_code=204)
 def unsubscribe(user: CurrentUser = Depends(require(FARMER))):
     """No more texts to this number; push notifications stay."""
     sms_subscriptions.unsubscribe(user.user_id)
+
+
+# --- STOP reply (UC10 "The Receiving Phone Replies STOP") -------------------------------------------
+
+STOP_WORDS = {"STOP", "UNSUBSCRIBE", "HUNONG"}  # "hunong" = stop in Cebuano
+STOPPED_PUSH = "SMS alerts to {phone} were stopped because STOP was sent from that phone. You can turn them on again in Settings > SMS Alerts."
+
+
+def stop_reply(phone: str, message: str) -> bool:
+    """A text came in. STOP from a subscribed number: unsubscribe it, text one confirmation (no STOP
+    line), and tell the account holder by push. Returns True when a subscription was stopped."""
+    if (message or "").strip().upper().rstrip(".!") not in STOP_WORDS:
+        return False
+    try:
+        number = sms.to_e164(phone)
+    except sms.InvalidPhone:
+        return False
+    subscription = sms_subscriptions.active_for_phone(number)
+    if subscription is None:
+        return False
+    sms_subscriptions.update(subscription["subscription_id"], {"is_active": False})
+    language = subscription.get("language")
+    sms.send_sms(number, sms.to_gsm7(sms_texts.text(language, "stopped")), sms.STOP_REPLY,
+                 user_id=subscription.get("user_id"), subscription_id=subscription["subscription_id"], language=language)
+    if subscription.get("user_id"):
+        notify(subscription["user_id"], notification_type="sms stopped", setting=None, title="SMS alerts stopped",
+               message=STOPPED_PUSH.format(phone=number), open_target="/farmer/settings/sms")
+    log.info("SMS alerts to %s stopped by a STOP reply", sms.mask(number))
+    return True
+
+
+@router.post("/incoming", status_code=204)
+def incoming_sms(payload: dict, token: str = ""):
+    """SMSGate webhook for received texts (event "sms:received"). Register it once with SMSGate:
+      POST https://api.sms-gate.app/3rdparty/v1/webhooks  (basic auth: SMS_CLOUD_USER / SMS_CLOUD_PASS)
+      {"url": "https://<public backend address>/sms/incoming?token=<SMS_WEBHOOK_TOKEN>", "event": "sms:received"}
+    The token (a long random text in .env) keeps strangers from stopping someone's alerts."""
+    expected = config.SMS_WEBHOOK_TOKEN
+    if not expected or not secrets.compare_digest(token, expected):
+        raise HTTPException(status_code=403, detail={"code": "forbidden", "message": "Wrong token."})
+    data = payload.get("payload") or payload
+    stop_reply(str(data.get("phoneNumber") or data.get("phone_number") or ""), str(data.get("message") or ""))
 
 
 # --- Admin tools ---------------------------------------------------------------------------------------

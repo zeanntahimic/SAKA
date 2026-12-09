@@ -55,6 +55,7 @@ GATEWAY_STATES = {"Pending": PENDING, "Processed": PENDING, "Sent": SENT, "Deliv
 
 TEST = "test"  # purpose of the admin test text: never retried, nobody is notified
 LOGIN_CODE = "login code"  # sign-up / log in codes (services/otp.py): never retried, code hidden in logs
+STOP_REPLY = "stop reply"  # the one confirmation after a STOP reply: never retried
 
 # The characters one GSM-7 text can carry (basic set). Anything else is replaced or left out,
 # so a text never turns into a 70-character Unicode text.
@@ -273,7 +274,7 @@ def _try_send(row: dict, cfg: SmsSettings, text: str | None = None) -> dict:
 
 def next_try(row: dict, now: datetime) -> str | None:
     """30 minutes later, unless this was the 3rd try (or an admin test text)."""
-    if row.get("purpose") in (TEST, LOGIN_CODE) or (row.get("tries") or 1) >= MAX_TRIES:
+    if row.get("purpose") in (TEST, LOGIN_CODE, STOP_REPLY) or (row.get("tries") or 1) >= MAX_TRIES:
         return None
     return (now + RETRY_EVERY).isoformat()
 

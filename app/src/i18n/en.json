@@ -402,7 +402,8 @@
       "sms failure": "SMS not sent",
       "new suggestion": "New crop suggestion",
       "suggestion result": "Crop suggestion",
-      "other": "SAKA"
+      "other": "SAKA",
+      "sms stopped": "SMS alerts stopped"
     },
     "newCount": "{{count}} new",
     "newCount_one": "{{count}} new",
@@ -507,7 +508,15 @@
       "onBody": "You get free SMS alerts at {{phone}}.",
       "offBody": "You do not get SMS alerts. You still get alerts in the app.",
       "subscribed": "You are now subscribed to SMS alerts.",
-      "unsubscribed": "SMS alerts stopped."
+      "unsubscribed": "SMS alerts stopped.",
+      "stopHint": "To stop, reply STOP to any SAKA text.",
+      "typesTitle": "What to text me",
+      "sendTo": "Send the texts to",
+      "myNumber": "My number ({{phone}})",
+      "theirNumber": "Their mobile number",
+      "otherHint": "For example, a family member's phone. We will text a code to it first.",
+      "checkNumber": "Enter the code sent to that number",
+      "changeNumber": "Send to a different number"
     },
     "offline": {
       "storageUsed": "Storage used: {{used}} (free: {{free}})",
@@ -820,7 +829,10 @@
     "wrong_admin_status": "This admin account was already changed. The list was updated.",
     "invite_not_unused": "Only unused invite links can be cancelled.",
     "same_number": "This is already your number.",
-    "number_taken": "This number already has an account."
+    "number_taken": "This number already has an account.",
+    "no_sms_types": "Please choose at least one kind of SMS alert.",
+    "not_subscribed": "You are not subscribed to SMS alerts.",
+    "no_code_sent": "Please ask for a code first."
   },
   "crops": {
     "searchLabel": "Search crops",

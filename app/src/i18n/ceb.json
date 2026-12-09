@@ -402,7 +402,8 @@
       "sms failure": "Wala mapadala ang SMS",
       "new suggestion": "Bag-ong sugyot nga tanom",
       "suggestion result": "Sugyot nga tanom",
-      "other": "SAKA"
+      "other": "SAKA",
+      "sms stopped": "Nahunong ang SMS alert"
     },
     "newCount": "{{count}} bag-o",
     "newCount_one": "{{count}} bag-o",
@@ -507,7 +508,15 @@
       "onBody": "Makadawat ka og libreng SMS alerts sa {{phone}}.",
       "offBody": "Wala kay madawat nga SMS alerts. Makadawat gihapon ka og alerto sa app.",
       "subscribed": "Naka-subscribe na ka sa SMS alerts.",
-      "unsubscribed": "Nahunong na ang SMS alerts."
+      "unsubscribed": "Nahunong na ang SMS alerts.",
+      "stopHint": "Aron mohunong, tubaga og STOP ang bisan unsang text sa SAKA.",
+      "typesTitle": "Unsa ang i-text nako",
+      "sendTo": "Ipadala ang mga text sa",
+      "myNumber": "Akong numero ({{phone}})",
+      "theirNumber": "Ilang numero sa mobile",
+      "otherHint": "Pananglitan, ang telepono sa usa ka sakop sa pamilya. Magpadala una kami og code niini.",
+      "checkNumber": "Isulod ang code nga gipadala niana nga numero",
+      "changeNumber": "Ipadala sa laing numero"
     },
     "offline": {
       "storageUsed": "Nagamit nga storage: {{used}} (bakante: {{free}})",
@@ -820,7 +829,10 @@
     "wrong_admin_status": "Nausab na kini nga admin account. Na-update na ang lista.",
     "invite_not_unused": "Ang wala pa magamit nga invite link lang ang makansela.",
     "same_number": "Kini na ang imong numero.",
-    "number_taken": "Kini nga numero naa nay account."
+    "number_taken": "Kini nga numero naa nay account.",
+    "no_sms_types": "Palihug pagpili og bisan usa ka klase sa SMS alert.",
+    "not_subscribed": "Wala ka naka-subscribe sa SMS alert.",
+    "no_code_sent": "Palihug pangayo una og code."
   },
   "crops": {
     "searchLabel": "Pangitaa ang tanom",

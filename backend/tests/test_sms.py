@@ -478,6 +478,7 @@ def as_user(monkeypatch):
         main.app.dependency_overrides[get_current_user] = lambda: user
 
     monkeypatch.setattr(users, "get", lambda user_id: {"user_id": user_id, "phone_number": "+639179999999"})
+    monkeypatch.setattr(sms_subscriptions, "waiting_for_code", lambda user_id: None)
     yield login
     main.app.dependency_overrides.clear()
 

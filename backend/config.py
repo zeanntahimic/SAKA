@@ -36,5 +36,9 @@ GOOGLE_AI_MODEL = os.getenv("GOOGLE_AI_MODEL") or "gemma-4-31b-it"
 # Off unless DEMO_MODE=true; when off, the demo routes and screen do not exist.
 DEMO_MODE = os.getenv("DEMO_MODE", "false").strip().lower() == "true"
 
+# SMSGate webhook for STOP replies (business/sms_alerts.py, POST /sms/incoming?token=...): a long random
+# text only SAKA and the webhook know. Empty = STOP replies are not accepted.
+SMS_WEBHOOK_TOKEN = os.getenv("SMS_WEBHOOK_TOKEN", "")
+
 # Everything in SAKA runs on Philippine time (CLAUDE.md section 3).
 TIME_ZONE = "Asia/Manila"

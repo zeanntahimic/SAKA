@@ -30,5 +30,6 @@
   "advice.harvestEarly": "harvest early if mature",
   "advice.protect": "protect your crop",
   "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-  "loginCode": "Your SAKA code is {{code}}. It works for 5 minutes. Do not share it with anyone."
+  "loginCode": "Your SAKA code is {{code}}. It works for 5 minutes. Do not share it with anyone.",
+  "stopped": "SAKA: You will no longer get SMS alerts on this number. You can turn them on again in the SAKA app."
 }

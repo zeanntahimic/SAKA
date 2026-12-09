@@ -1,32 +1,76 @@
 /**
  * The weather box on the home screen (wireframe wf_02, Figma draft "02 Home"): the farm location,
  * the temperature now, rain and wind this hour, and the next four days.
- * (The draft also shows words like "Partly cloudy" and weather pictures; SAKA does not save
- * that information yet, so rain and wind are shown as numbers.)
+ * Each has a word and a picture like the draft ("Partly cloudy", C37), from Open-Meteo's weather code.
+ * Pictures are symbols, not emoji (CLAUDE.md section 12); the word is always shown next to them.
  */
+import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import type { HomeWeather } from '@/lib/weatherCheck';
+import type { HomeWeather, WeatherDescription } from '@/lib/weatherCheck';
 
 import { AppText } from './AppText';
 import { ForecastNote } from './ForecastNote';
 import { colors, headerGradient, radii, spacing } from './theme';
 
+/** Picture for each description: SF Symbol on iPhone, Material Symbol on Android and web. */
+const WEATHER_SYMBOLS: Record<WeatherDescription, { ios: SymbolViewProps['name']; android: string }> = {
+  clear: { ios: 'sun.max.fill', android: 'sunny' },
+  mostly_clear: { ios: 'sun.max.fill', android: 'sunny' },
+  partly_cloudy: { ios: 'cloud.sun.fill', android: 'partly_cloudy_day' },
+  cloudy: { ios: 'cloud.fill', android: 'cloud' },
+  fog: { ios: 'cloud.fog.fill', android: 'foggy' },
+  windy: { ios: 'wind', android: 'air' },
+  drizzle: { ios: 'cloud.drizzle.fill', android: 'rainy_light' },
+  light_rain: { ios: 'cloud.drizzle.fill', android: 'rainy_light' },
+  showers: { ios: 'cloud.sun.rain.fill', android: 'rainy' },
+  rain: { ios: 'cloud.rain.fill', android: 'rainy' },
+  heavy_rain: { ios: 'cloud.heavyrain.fill', android: 'rainy_heavy' },
+  thunderstorm: { ios: 'cloud.bolt.rain.fill', android: 'thunderstorm' },
+};
+
+function WeatherSymbol({ description, size }: { description: WeatherDescription | null; size: number }) {
+  if (!description) return null;
+  const symbol = WEATHER_SYMBOLS[description];
+  return (
+    <SymbolView
+      name={{ ios: symbol.ios, android: symbol.android, web: symbol.android } as SymbolViewProps['name']}
+      size={size}
+      tintColor={colors.onPrimary}
+      accessible={false}
+    />
+  );
+}
+
 export function HomeWeatherCard({ weather }: { weather: HomeWeather }) {
   const { t } = useTranslation();
   const { location, now } = weather;
   const place = [location.city_municipality, location.province].filter(Boolean).join(', ');
+  const nowWords = now.description ? t(`weatherDesc.${now.description}`) : null;
 
   return (
     <View style={{ gap: spacing.xs }}>
-      <View style={styles.card} accessible accessibilityLabel={t('home.weatherSummary', { place, temp: now.temperature, rain: now.rain, wind: now.wind })}>
+      <View
+        style={styles.card}
+        accessible
+        accessibilityLabel={[nowWords, t('home.weatherSummary', { place, temp: now.temperature, rain: now.rain, wind: now.wind })]
+          .filter(Boolean)
+          .join('. ')}>
         <AppText variant="small" style={styles.light}>
           {t('home.placeToday', { place })}
         </AppText>
         <View style={styles.nowRow}>
           <AppText style={styles.bigTemp}>{now.temperature !== null ? `${now.temperature}°` : '–'}</AppText>
-          <AppText style={styles.light}>{t('home.rainWind', { rain: now.rain ?? 0, wind: now.wind ?? 0 })}</AppText>
+          <View style={{ flexShrink: 1, gap: 2 }}>
+            {nowWords ? (
+              <View style={styles.wordsRow}>
+                <WeatherSymbol description={now.description} size={26} />
+                <AppText style={[styles.light, { fontWeight: '700' }]}>{nowWords}</AppText>
+              </View>
+            ) : null}
+            <AppText style={styles.light}>{t('home.rainWind', { rain: now.rain ?? 0, wind: now.wind ?? 0 })}</AppText>
+          </View>
         </View>
         <View style={styles.days}>
           {weather.days.map((day) => {
@@ -36,7 +80,13 @@ export function HomeWeatherCard({ weather }: { weather: HomeWeather }) {
                 <AppText variant="small" style={styles.light}>
                   {t(`weekdaysMid.${date.getDay()}`)}
                 </AppText>
+                <WeatherSymbol description={day.description} size={24} />
                 <AppText style={[styles.light, { fontWeight: '700' }]}>{`${day.temp_max}°`}</AppText>
+                {day.description ? (
+                  <AppText variant="small" style={[styles.light, { textAlign: 'center' }]}>
+                    {t(`weatherDesc.${day.description}`)}
+                  </AppText>
+                ) : null}
                 <AppText variant="small" style={styles.light}>
                   {t('home.rainMm', { mm: day.rain_total })}
                 </AppText>
@@ -54,6 +104,7 @@ const styles = StyleSheet.create({
   card: { backgroundImage: headerGradient, borderRadius: radii.card, padding: spacing.md, gap: spacing.sm },
   light: { color: colors.onPrimary },
   nowRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, flexWrap: 'wrap' },
+  wordsRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   bigTemp: { color: colors.onPrimary, fontSize: 52, lineHeight: 60, fontWeight: '700' },
   days: { flexDirection: 'row', gap: spacing.sm },
   day: {

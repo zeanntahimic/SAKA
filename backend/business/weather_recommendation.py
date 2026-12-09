@@ -148,8 +148,9 @@ HOME_FORECAST_DAYS = 4  # the wireframe shows a four-day forecast; the rules sti
 
 @router.get("/home")
 def home_weather(user: CurrentUser = Depends(require(FARMER))):
-    """Weather for the farmer's location: now, the next 4 days, the storm level for the next 3 days,
-    and the 7-day level used for the "In season this month" advice."""
+    """Weather for the farmer's location: now, the next 4 days (each with a description such as
+    "partly_cloudy", C37), the storm level for the next 3 days, and the 7-day level used for the
+    "In season this month" advice."""
     forecast = forecast_for(user)
     location = locations.get(user.psgc_code) or {}
     now = clock.now()
@@ -171,6 +172,7 @@ def home_weather(user: CurrentUser = Depends(require(FARMER))):
                     "temp_max": round(max(hours["temperature"])),
                     "temp_min": round(min(hours["temperature"])),
                     "rain_total": round(sum(hours["rain"])),
+                    "description": weather_data.describe(hours),
                 }
             )
 
@@ -180,6 +182,7 @@ def home_weather(user: CurrentUser = Depends(require(FARMER))):
             "temperature": round(current["temperature"][0]) if current["temperature"] else None,
             "rain": round(current["rain"][0], 1) if current["rain"] else None,
             "wind": round(current["wind"][0]) if current["wind"] else None,
+            "description": weather_data.describe(current),
         },
         "days": days,
         "storm_level": weather_rules.weather_level(upcoming["wind"], upcoming["rain"], limits),

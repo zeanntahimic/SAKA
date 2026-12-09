@@ -13,9 +13,15 @@ The simulated forecast is kept in the backend's memory only (never saved in weat
 returned by get_forecast() for that location, so Home and the planting/harvest checks show it too.
 The real scheduled jobs never use it: the storm check calls refresh() and the season check asks for
 real_only. "Reset demo" (or restarting the backend) goes back to Open-Meteo.
+
+Weather descriptions (C37, 9 Dec 2026): Open-Meteo's hourly weather_code (WMO code) is saved too, and
+describe() turns some hours into one word for the Home screen ("partly_cloudy", "rain", ...; the app
+translates them). Like Open-Meteo's own daily summary, a day gets the worst weather of its hours.
+Forecasts without codes (saved before C37, or simulated in demo mode) are described from the rain
+and wind numbers instead. Descriptions are only for showing: the rule engine never uses them.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
 import httpx
@@ -41,6 +47,7 @@ class Forecast:
     hourly_wind: list[float]        # km/h
     hourly_rain: list[float]        # mm in each hour
     hourly_temperature: list[float]  # °C
+    hourly_weather_code: list[int] = field(default_factory=list)  # WMO codes (empty = not saved)
     outdated: bool = False          # True = Open-Meteo failed, this is the last saved forecast
     simulated: bool = False         # True = demo mode, made up by an admin (not Open-Meteo)
 
@@ -54,6 +61,7 @@ class Forecast:
             "wind": self.hourly_wind[start:end],
             "rain": self.hourly_rain[start:end],
             "temperature": self.hourly_temperature[start:end],
+            "weather_code": self.hourly_weather_code[start:end],
         }
 
     def next_hours(self, now: datetime, hours: int) -> dict:
@@ -79,6 +87,7 @@ def _from_row(row: dict, outdated: bool) -> Forecast:
         hourly_wind=[float(value) for value in row["hourly_wind"]],
         hourly_rain=[float(value) for value in row["hourly_rain"]],
         hourly_temperature=[float(value) for value in row["hourly_temperature"]],
+        hourly_weather_code=[int(value) for value in row.get("hourly_weather_code") or []],
         outdated=outdated,
     )
 
@@ -90,7 +99,7 @@ def fetch_open_meteo(latitude: float, longitude: float) -> dict:
         params={
             "latitude": latitude,
             "longitude": longitude,
-            "hourly": "wind_speed_10m,precipitation,temperature_2m",
+            "hourly": "wind_speed_10m,precipitation,temperature_2m,weather_code",
             "wind_speed_unit": "kmh",
             "forecast_days": FORECAST_DAYS,
             "timezone": "Asia/Manila",
@@ -104,6 +113,7 @@ def fetch_open_meteo(latitude: float, longitude: float) -> dict:
         "hourly_wind": [value or 0 for value in hourly["wind_speed_10m"]],
         "hourly_rain": [value or 0 for value in hourly["precipitation"]],
         "hourly_temperature": hourly["temperature_2m"],
+        "hourly_weather_code": [value or 0 for value in hourly.get("weather_code") or []],
     }
 
 
@@ -150,9 +160,59 @@ def refresh(psgc_code: str, saved: dict | None = None) -> Forecast:
         row = weather_forecasts.add(
             {"psgc_code": psgc_code, "retrieved_at": clock.now().isoformat(), "source": "Open-Meteo", **hourly}
         )
+        row.setdefault("hourly_weather_code", hourly.get("hourly_weather_code", []))
         return _from_row(row, outdated=False)
     except Exception:
         saved = saved if saved is not None else weather_forecasts.latest(psgc_code)
         if saved is None:
             raise ForecastUnavailable(psgc_code)
         return _from_row(saved, outdated=True)
+
+
+# --- Weather descriptions (C37) ------------------------------------------------------------------------
+
+# From mildest to worst: a day is described by the worst weather of its hours.
+DESCRIPTIONS = (
+    "clear", "mostly_clear", "partly_cloudy", "cloudy", "fog", "windy",
+    "drizzle", "light_rain", "showers", "rain", "heavy_rain", "thunderstorm",
+)
+
+# WMO weather codes used by Open-Meteo (https://open-meteo.com/en/docs, "WMO Weather interpretation codes").
+# Snow and freezing codes do not happen in Cebu; they count as rain.
+WMO_CODES = {
+    0: "clear", 1: "mostly_clear", 2: "partly_cloudy", 3: "cloudy", 45: "fog", 48: "fog",
+    51: "drizzle", 53: "drizzle", 55: "drizzle", 56: "drizzle", 57: "drizzle",
+    61: "light_rain", 63: "rain", 65: "heavy_rain", 66: "light_rain", 67: "heavy_rain",
+    71: "light_rain", 73: "rain", 75: "heavy_rain", 77: "light_rain",
+    80: "showers", 81: "showers", 82: "heavy_rain", 85: "showers", 86: "showers",
+    95: "thunderstorm", 96: "thunderstorm", 99: "thunderstorm",
+}
+
+# Only for forecasts without codes: usual rain intensity groups (mm per hour) and SAKA's caution wind.
+HEAVY_RAIN_MM = 7.5
+RAIN_MM = 2.5
+LIGHT_RAIN_MM = 0.2
+WINDY_KMH = 39
+
+
+def _worst(descriptions: list[str]) -> str | None:
+    found = [d for d in descriptions if d in DESCRIPTIONS]
+    return max(found, key=DESCRIPTIONS.index) if found else None
+
+
+def describe(hours: dict) -> str | None:
+    """One word for some hours of a forecast (a slice from next_hours / next_days), or None if unknown."""
+    codes = hours.get("weather_code") or []
+    if codes:
+        return _worst([WMO_CODES.get(int(code), "cloudy") for code in codes])
+    rain = max(hours.get("rain") or [0])
+    wind = max(hours.get("wind") or [0])
+    if rain >= HEAVY_RAIN_MM:
+        return "heavy_rain"
+    if rain >= RAIN_MM:
+        return "rain"
+    if rain >= LIGHT_RAIN_MM:
+        return "light_rain"
+    if wind >= WINDY_KMH:
+        return "windy"
+    return None

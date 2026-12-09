@@ -969,5 +969,19 @@
     "sendSeason": "Send seasonal notification now",
     "reset": "Reset demo",
     "resetConfirm": "Go back to the real weather forecast for every location?"
+  },
+  "weatherDesc": {
+    "clear": "Clear sky",
+    "mostly_clear": "Mostly clear",
+    "partly_cloudy": "Partly cloudy",
+    "cloudy": "Cloudy",
+    "fog": "Foggy",
+    "windy": "Windy",
+    "drizzle": "Drizzle",
+    "light_rain": "Light rain",
+    "showers": "Rain showers",
+    "rain": "Rain",
+    "heavy_rain": "Heavy rain",
+    "thunderstorm": "Thunderstorm"
   }
 }

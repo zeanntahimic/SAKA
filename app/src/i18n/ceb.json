@@ -969,5 +969,19 @@
     "sendSeason": "Ipadala karon ang pahibalo",
     "reset": "I-reset ang demo",
     "resetConfirm": "Mobalik sa tinuod nga forecast sa panahon sa tanang lugar?"
+  },
+  "weatherDesc": {
+    "clear": "Hayag ang langit",
+    "mostly_clear": "Kasagaran hayag",
+    "partly_cloudy": "Medyo panganuron",
+    "cloudy": "Dag-om",
+    "fog": "Gabonon",
+    "windy": "Hanginon",
+    "drizzle": "Taligsik",
+    "light_rain": "Hinay nga ulan",
+    "showers": "Pabalik-balik nga ulan",
+    "rain": "Ulan",
+    "heavy_rain": "Kusog nga ulan",
+    "thunderstorm": "Dalugdog ug kilat"
   }
 }

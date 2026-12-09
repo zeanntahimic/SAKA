@@ -196,3 +196,45 @@ def test_home_weather_storm_gives_its_time(fakes):
     body = client.get("/weather/home").json()
     assert body["storm_level"] == "Storm"
     assert datetime.fromisoformat(body["storm_expected"]) == datetime(2026, 12, 6, 5, tzinfo=clock.MANILA)
+
+
+# --- Weather descriptions (C37) --------------------------------------------------------------
+
+
+def test_weather_codes_become_words():
+    assert weather_data.describe({"weather_code": [0]}) == "clear"
+    assert weather_data.describe({"weather_code": [2]}) == "partly_cloudy"
+    assert weather_data.describe({"weather_code": [3, 61, 2]}) == "light_rain"  # the worst hour of the day
+    assert weather_data.describe({"weather_code": [63, 95, 1]}) == "thunderstorm"
+    assert weather_data.describe({"weather_code": [55, 3]}) == "drizzle"
+
+
+def test_forecast_without_codes_is_described_from_numbers():
+    assert weather_data.describe({"weather_code": [], "rain": [0, 9.0], "wind": [10]}) == "heavy_rain"
+    assert weather_data.describe({"rain": [3.0], "wind": [10]}) == "rain"
+    assert weather_data.describe({"rain": [0.5], "wind": [10]}) == "light_rain"
+    assert weather_data.describe({"rain": [0.0], "wind": [45]}) == "windy"
+    assert weather_data.describe({"rain": [0.0], "wind": [10]}) is None  # cloudiness unknown: show nothing
+
+
+def test_home_weather_has_descriptions(fakes):
+    row = saved_forecast()
+    row["hourly_weather_code"] = [2] * 168
+    row["hourly_weather_code"][9] = 1          # this hour: mostly clear
+    row["hourly_weather_code"][24 + 15] = 95   # tomorrow 3:00 PM: thunderstorm
+    fakes.forecast = row
+    body = client.get("/weather/home").json()
+    assert body["now"]["description"] == "mostly_clear"
+    assert [day["description"] for day in body["days"]] == ["thunderstorm", "partly_cloudy", "partly_cloudy", "partly_cloudy"]
+
+
+def test_open_meteo_weather_codes_are_saved(monkeypatch):
+    class Answer:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"hourly": {"wind_speed_10m": [5], "precipitation": [None], "temperature_2m": [27], "weather_code": [3]}}
+
+    monkeypatch.setattr(weather_data.httpx, "get", lambda *args, **kwargs: Answer())
+    assert weather_data.fetch_open_meteo(10.3, 123.9)["hourly_weather_code"] == [3]

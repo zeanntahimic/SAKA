@@ -46,10 +46,25 @@ export function checkHarvest(entryId: number): Promise<HarvestCheck> {
 }
 
 /** The home screen weather (wireframe wf_02). Not recorded as a weather check. */
+/** One word for the weather (C37), from Open-Meteo's weather code; null when not known. */
+export type WeatherDescription =
+  | 'clear'
+  | 'mostly_clear'
+  | 'partly_cloudy'
+  | 'cloudy'
+  | 'fog'
+  | 'windy'
+  | 'drizzle'
+  | 'light_rain'
+  | 'showers'
+  | 'rain'
+  | 'heavy_rain'
+  | 'thunderstorm';
+
 export type HomeWeather = {
   location: { city_municipality: string | null; province: string | null };
-  now: { temperature: number | null; rain: number | null; wind: number | null };
-  days: { date: string; temp_max: number; temp_min: number; rain_total: number }[];
+  now: { temperature: number | null; rain: number | null; wind: number | null; description: WeatherDescription | null };
+  days: { date: string; temp_max: number; temp_min: number; rain_total: number; description: WeatherDescription | null }[];
   /** Level for the next 3 days, and when the first storm hour is (null when no storm). */
   storm_level: WeatherLevel;
   storm_expected: string | null;

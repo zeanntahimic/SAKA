@@ -24,6 +24,7 @@ from business import (
     ai_planning,
     auth,
     crop_changes,
+    quick_tour,
     crops,
     daily_jobs,
     demo,
@@ -64,6 +65,7 @@ app.include_router(auth.router)
 app.include_router(admin_accounts.invite_router)
 app.include_router(admin_accounts.router)
 app.include_router(crop_changes.router)
+app.include_router(quick_tour.router)
 app.include_router(usage.router)
 app.include_router(my_crops.router)
 app.include_router(weather_recommendation.router)

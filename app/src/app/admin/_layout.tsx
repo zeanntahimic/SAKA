@@ -3,12 +3,21 @@
  * Requests = crop suggestions from farmers (UC7). Stats = crop usage statistics (UC16).
  */
 import { Tabs } from 'expo-router/js-tabs';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { tabIcon, tabScreenOptions } from '@/components/tabBar';
+import { useSession } from '@/state/session';
+import { useTour } from '@/state/tour';
 
 export default function AdminTabs() {
   const { t } = useTranslation();
+  const { tourSeen } = useSession();
+  const { start } = useTour();
+  // UC15: the admin Quick Tour at the first log in after the Master Admin approved the account.
+  useEffect(() => {
+    if (!tourSeen) start('admin');
+  }, [tourSeen, start]);
   return (
     <Tabs screenOptions={tabScreenOptions}>
       <Tabs.Screen

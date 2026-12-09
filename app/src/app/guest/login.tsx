@@ -48,6 +48,13 @@ export default function LoginScreen() {
 
   // "Sign Up" from an account-only prompt opens the Sign Up tab.
   const [mode, setMode] = useState<Mode>(params.mode === 'signup' ? 'signup' : 'login');
+  // "Sign Up" at the end of the guest Quick Tour comes back here with mode=signup
+  // (React's "adjust state when a prop changes" pattern, without an effect).
+  const [modeParam, setModeParam] = useState(params.mode);
+  if (params.mode !== modeParam) {
+    setModeParam(params.mode);
+    if (params.mode === 'signup') setMode('signup');
+  }
   const [digits, setDigits] = useState(''); // the 10 digits after +63, e.g. "9171234567"
   const [province, setProvince] = useState<string | null>(null);
   const [psgcCode, setPsgcCode] = useState<string | null>(null);

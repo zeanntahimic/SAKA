@@ -815,3 +815,6 @@ alerts.type.sms stopped,SMS alerts stopped,Nahunong ang SMS alert,,,"yes (SMS al
 admin.inMyCropsCount_one,In 1 farmer's My Crops,Anaa sa My Crops sa 1 ka mag-uuma,,,"yes (Crop Database counts, 9 Dec 2026)"
 admin.inMyCropsCount_other,In {{count}} My Crops,Anaa sa {{count}} ka My Crops,,,"yes (Crop Database counts, 9 Dec 2026)"
 myCrops.addedNoOffline,"Added to My Crops, but not enough storage to keep it offline.","Nadugang sa My Crops, apan kulang ang storage aron i-offline kini.",,,"yes (storage check, 9 Dec 2026)"
+tour.stepOf,STEP {{step}} OF {{count}},LAKANG {{step}} SA {{count}},,,"yes (Quick Tour, 9 Dec 2026)"
+tour.admin.alerts,Admin alerts tell you about crop changes and new suggestions. They are in the Alerts list on Home (Farmer view).,Ang mga alerto sa admin magsulti kanimo bahin sa kausaban sa tanom ug bag-ong sugyot. Anaa kini sa Alerts sa Home (Farmer view).,,,"yes (Quick Tour, 9 Dec 2026)"
+tour.admin.settings,"Change your profile, alerts, language and more in Settings.","Usba ang imong profile, alerto, pinulongan ug uban pa sa Settings.",,,"yes (Quick Tour, 9 Dec 2026)"

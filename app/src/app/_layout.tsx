@@ -15,6 +15,7 @@ import { MyCropsProvider } from '@/state/myCrops';
 import { SavedCropsProvider } from '@/state/savedCrops';
 import { SessionProvider, useSession } from '@/state/session';
 import { SettingsProvider } from '@/state/settings';
+import { TourProvider } from '@/state/tour';
 
 function RoleRoutes() {
   const { role, userId } = useSession();
@@ -54,7 +55,10 @@ export default function RootLayout() {
         <SavedCropsProvider>
           <MyCropsProvider>
             <StatusBar style="dark" />
-            <RoleRoutes />
+            {/* The Quick Tour card is drawn over every screen (UC15). */}
+            <TourProvider>
+              <RoleRoutes />
+            </TourProvider>
           </MyCropsProvider>
         </SavedCropsProvider>
       </SessionProvider>

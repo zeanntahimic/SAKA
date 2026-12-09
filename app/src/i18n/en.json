@@ -591,8 +591,11 @@
       "dashboard": "This is the admin dashboard.",
       "crops": "Add, edit, hide, or delete crops in Crop Management.",
       "suggestions": "Review crops suggested by farmers.",
-      "stats": "See how farmers use SAKA in Statistics."
-    }
+      "stats": "See how farmers use SAKA in Statistics.",
+      "alerts": "Admin alerts tell you about crop changes and new suggestions. They are in the Alerts list on Home (Farmer view).",
+      "settings": "Change your profile, alerts, language and more in Settings."
+    },
+    "stepOf": "STEP {{step}} OF {{count}}"
   },
   "admin": {
     "dashboard": "Admin Dashboard",

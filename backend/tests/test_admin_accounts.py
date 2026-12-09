@@ -277,3 +277,12 @@ def test_undo_hide_and_admins_are_told(fakes):
     client.post("/master-admin/change-log/1/undo", json={"reason": "Still in season"})
     assert fakes.crops[4]["is_hidden"] is False
     assert fakes.notified[-1][0] == "admin-1" and "Still in season" in fakes.notified[-1][2]
+
+
+def test_verified_admin_gets_the_admin_tour_next(fakes):
+    """UC15: verifying sets tour_seen back to false, so the admin tour starts at the next log in
+    (even for a farmer who already saw the farmer tour)."""
+    fakes.add_person("a1", "+639170000001", role="admin", status="Pending")
+    fakes.people["a1"]["tour_seen"] = True
+    client.post("/master-admin/admins/a1/verify")
+    assert fakes.people["a1"]["tour_seen"] is False

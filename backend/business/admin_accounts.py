@@ -203,7 +203,8 @@ def checked_admin(user_id: str, allowed_status: str) -> dict:
 @router.post("/admins/{user_id}/verify")
 def verify_admin(user_id: str, master: CurrentUser = Depends(require(MASTER_ADMIN))):
     row = checked_admin(user_id, "Pending")
-    users.update(user_id, {"admin_status": "Active", "verified_by": master.user_id})
+    # tour_seen false: the admin Quick Tour starts at the first log in after approval (UC15).
+    users.update(user_id, {"admin_status": "Active", "verified_by": master.user_id, "tour_seen": False})
     notify(user_id, "admin account", None, "Admin account verified",
            "Your SAKA admin account was verified. You can now manage crops.", open_target="/admin/crop-database",
            ceb=push_texts.pair("adminVerified"))

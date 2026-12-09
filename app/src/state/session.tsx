@@ -34,9 +34,10 @@ type Account = {
   userId: string | null; // null for guests
   offlineSetting: OfflineSetting;
   adminStatus: AdminStatus | null; // shown to a Pending / Declined / Deactivated admin on the farmer Home
+  tourSeen: boolean; // UC15: the account's Quick Tour was seen (guests: kept on the phone, state/tour.tsx)
 };
 
-const GUEST: Account = { role: 'guest', userId: null, offlineSetting: 'Ask me each time', adminStatus: null };
+const GUEST: Account = { role: 'guest', userId: null, offlineSetting: 'Ask me each time', adminStatus: null, tourSeen: true };
 
 type Session = Account & {
   ready: boolean; // false while we are still checking the saved login
@@ -60,7 +61,7 @@ async function loadAccount(userId: string | undefined): Promise<Account> {
   if (!userId) return GUEST;
   const { data } = await supabase
     .from('users')
-    .select('role, admin_status, offline_setting')
+    .select('role, admin_status, offline_setting, tour_seen')
     .eq('user_id', userId)
     .maybeSingle();
   if (!data) return GUEST;
@@ -69,6 +70,7 @@ async function loadAccount(userId: string | undefined): Promise<Account> {
     userId,
     offlineSetting: data.offline_setting as OfflineSetting,
     adminStatus: data.role === 'admin' ? (data.admin_status as AdminStatus | null) : null,
+    tourSeen: data.tour_seen !== false,
   };
 }
 

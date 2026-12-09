@@ -591,8 +591,11 @@
       "dashboard": "Mao kini ang admin dashboard.",
       "crops": "Pagdugang, pag-usab, pagtago, o pagpapas og tanom sa Crop Management.",
       "suggestions": "Susiha ang mga tanom nga gisugyot sa mga mag-uuma.",
-      "stats": "Tan-awa kon giunsa paggamit sa mga mag-uuma ang SAKA sa Statistics."
-    }
+      "stats": "Tan-awa kon giunsa paggamit sa mga mag-uuma ang SAKA sa Statistics.",
+      "alerts": "Ang mga alerto sa admin magsulti kanimo bahin sa kausaban sa tanom ug bag-ong sugyot. Anaa kini sa Alerts sa Home (Farmer view).",
+      "settings": "Usba ang imong profile, alerto, pinulongan ug uban pa sa Settings."
+    },
+    "stepOf": "LAKANG {{step}} SA {{count}}"
   },
   "admin": {
     "dashboard": "Admin Dashboard",

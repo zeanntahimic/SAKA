@@ -1,6 +1,8 @@
 /**
  * The Statistics page (UC16; wireframe wf_13 / Figure 126; activity diagrams 16.2.2 and 16.2.3).
  * Used by Active admins (Stats tab) and the Master Admin (their dashboard): the same page.
+ * Real time (C34): the backend adds the totals up again on every load, and while the page is open it
+ * loads again every 30 seconds, so a crop planted or harvested a moment ago shows up by itself.
  *   * Period: this week, this month, this year, all time. Place: all of Cebu or one city/municipality.
  *   * No data for the period -> "No data for this period yet."
  *   * Otherwise: totals, most-viewed and most-planted crops, searches with no results, farmers and
@@ -14,8 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 
 import { ApiError } from '@/lib/api';
-import { toIsoDate } from '@/lib/dates';
-import { formatDay } from '@/lib/formatDay';
+import { formatDateTime } from '@/lib/weatherCheck';
 import {
   barMax,
   downloadReport,
@@ -41,6 +42,8 @@ import { Tag } from './Tag';
 import { colors, minTouchSize, radii, spacing } from './theme';
 
 const ALL_CEBU = 'all';
+/** While a statistics page is open it loads again this often (real time, C34). */
+export const REFRESH_SECONDS = 30;
 
 /** "fewer than 5" in the user's language; other counts as numbers with commas. */
 export function useCountText() {
@@ -83,7 +86,13 @@ export function StatisticsView({ badge, cropHref }: Props) {
         else setOffline(true);
       });
   }, [period, psgcCode, t]);
-  useFocusEffect(load);
+  useFocusEffect(
+    useCallback(() => {
+      load();
+      const timer = setInterval(load, REFRESH_SECONDS * 1000);
+      return () => clearInterval(timer);
+    }, [load]),
+  );
 
   async function download(fileFormat: ReportFormat) {
     setDownloading(true);
@@ -147,7 +156,7 @@ export function StatisticsView({ badge, cropHref }: Props) {
           <>
             {stats.updated_at ? (
               <AppText variant="small" muted>
-                {t('stats.updated', { date: formatDay(toIsoDate(new Date(stats.updated_at)), t) })}
+                {t('stats.updated', { date: formatDateTime(stats.updated_at, t) })}
               </AppText>
             ) : null}
 

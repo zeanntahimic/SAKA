@@ -1,9 +1,10 @@
 /**
  * One crop's statistics in detail (UC16 "Does the admin tap a crop? -> Show that crop's statistics in
  * detail"; Lab 12 getCropDetails(cropId)). Same period and place as the Statistics page it came from.
+ * Loads again every 30 seconds while open, like the Statistics page (real time, C34).
  */
-import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -14,7 +15,7 @@ import { BackHeader } from './BackHeader';
 import { Card } from './Card';
 import { OfflineBanner } from './OfflineBanner';
 import { Screen } from './Screen';
-import { useCountText, useCropLabel } from './StatisticsView';
+import { REFRESH_SECONDS, useCountText, useCropLabel } from './StatisticsView';
 import { colors, spacing } from './theme';
 
 const COUNT_KEYS: Record<CountName, string> = {
@@ -46,11 +47,20 @@ export function CropStatisticsView() {
   const [crop, setCrop] = useState<CropStats | null>(null);
   const [offline, setOffline] = useState(false);
 
-  useEffect(() => {
-    loadCropStatistics(Number(params.cropId), period, psgcCode)
-      .then((result) => setCrop(result.crop))
-      .catch(() => setOffline(true));
-  }, [params.cropId, period, psgcCode]);
+  useFocusEffect(
+    useCallback(() => {
+      const load = () =>
+        loadCropStatistics(Number(params.cropId), period, psgcCode)
+          .then((result) => {
+            setCrop(result.crop);
+            setOffline(false);
+          })
+          .catch(() => setOffline(true));
+      load();
+      const timer = setInterval(load, REFRESH_SECONDS * 1000);
+      return () => clearInterval(timer);
+    }, [params.cropId, period, psgcCode]),
+  );
 
   return (
     <Screen>

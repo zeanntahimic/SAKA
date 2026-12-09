@@ -547,7 +547,14 @@
     "profileSaved": "Natipig ang profile.",
     "profileNote": "Pahibaw-on ang SAKA team (Master Admin) kon usbon nimo ang imong profile.",
     "smsTest": "Test SMS",
-    "demo": "Demo mode"
+    "demo": "Demo mode",
+    "phone": {
+      "current": "Imong numero karon: {{phone}}",
+      "newNumber": "Bag-ong numero sa mobile",
+      "hint": "Magpadala kami og code sa bag-ong numero. Ang imong account magpabilin sa daan nga numero hangtod imong isulod ang code.",
+      "changed": "Ang imong numero karon kay {{phone}}. Gamita kini sa sunod nimong pag-log in.",
+      "smsMoved": "Ang imong mga SMS alert moadto na usab sa bag-ong numero."
+    }
   },
   "tour": {
     "next": "Sunod",
@@ -811,7 +818,9 @@
     "already_undone": "Nabawi na kini nga kausaban.",
     "cannot_undo_undo": "Ang pagbawi dili na mabawi.",
     "wrong_admin_status": "Nausab na kini nga admin account. Na-update na ang lista.",
-    "invite_not_unused": "Ang wala pa magamit nga invite link lang ang makansela."
+    "invite_not_unused": "Ang wala pa magamit nga invite link lang ang makansela.",
+    "same_number": "Kini na ang imong numero.",
+    "number_taken": "Kini nga numero naa nay account."
   },
   "crops": {
     "searchLabel": "Pangitaa ang tanom",

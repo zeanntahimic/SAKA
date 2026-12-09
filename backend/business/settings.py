@@ -14,19 +14,29 @@ RLS allows only the user's own rows):
   * DELETE /settings/account       Delete account: the login and all the user's records are deleted;
                                    past actions stay only as anonymous totals (usage_events has no user id).
                                    An admin's deletion is reported to every Master Admin.
-Change phone number comes later (team decision 6 Dec 2026).
+  * POST   /settings/phone/send-code, /settings/phone/verify
+                                   Change phone number (added 9 Dec 2026): a code is texted to the NEW number
+                                   (same rules as every code: 60 s between codes, 5 wrong tries lock for
+                                   15 minutes). Right code: the login and the account move to the new number.
+                                   SMS alerts move too, but only if they went to the old account number
+                                   (CLAUDE.md "SMS"); alerts sent to another number (e.g. a parent's) stay.
 """
 
+import logging
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from access import ADMIN, FARMER, CurrentUser, require
+from business.auth import fail, stop_if_locked, valid_phone_or_fail
 from business.my_crops import own_entry_or_404
 from business.notifications import notify
 from data import locations, my_crops, notification_settings, saved_crops, sms_subscriptions, users
-from services import sms_texts
+from data.supabase_client import get_client
+from services import otp, sms_texts
+
+log = logging.getLogger("saka.settings")
 
 router = APIRouter(prefix="/settings", tags=["settings"])
 
@@ -160,3 +170,73 @@ def delete_account(user: CurrentUser = Depends(require(FARMER))):
     if user.role == ADMIN:
         tell_master_admins(f"{users.display_name(user.user_id)} deleted their admin account.")
     users.delete_account(user.user_id)
+
+
+# --- Change phone number (UC13 "The User Manages Their Account") ------------------------------------
+
+
+class NewPhoneRequest(BaseModel):
+    phone_number: str = Field(max_length=30)
+
+
+class NewPhoneCodeRequest(BaseModel):
+    phone_number: str = Field(max_length=30)
+    code: str = Field(max_length=10)
+
+
+def new_number_or_fail(raw: str, account: dict) -> str:
+    """The new number must be a valid PH mobile number, not the current one, and have no account."""
+    phone = valid_phone_or_fail(raw)
+    if phone == account.get("phone_number"):
+        raise fail("same_number", 400, "This is already your number.")
+    if users.find_by_phone(phone):
+        raise fail("number_taken", 409, "This number already has an account.")
+    return phone
+
+
+@router.post("/phone/send-code")
+def send_new_phone_code(body: NewPhoneRequest, user: CurrentUser = Depends(require(FARMER))):
+    """changePhoneNumber(): text a code to the new number (the account keeps the old one until it is right)."""
+    account = users.get(user.user_id) or {}
+    phone = new_number_or_fail(body.phone_number, account)
+    stop_if_locked(account)
+    current = otp.now()
+    if account.get("otp_code") and otp.resend_wait_left(otp.parse_time(account.get("otp_expires_at")), current) > 0:
+        raise fail("resend_too_soon", 429, "Please wait before asking for a new code.")
+    try:
+        code = otp.text_code(phone, account.get("language"), user.user_id)
+    except otp.OtpError as error:
+        raise fail(error.code, error.status, error.message)
+    users.update(user.user_id, {"otp_code": otp.code_hash(phone, code),
+                                "otp_expires_at": (current + otp.CODE_LIFETIME).isoformat()})
+    return {"sent_to": phone, "resend_wait_seconds": otp.RESEND_WAIT_SECONDS}
+
+
+@router.post("/phone/verify")
+def verify_new_phone(body: NewPhoneCodeRequest, user: CurrentUser = Depends(require(FARMER))):
+    """Right code: the login and the account use the new number from now on."""
+    account = users.get(user.user_id) or {}
+    phone = new_number_or_fail(body.phone_number, account)
+    stop_if_locked(account)
+    if not otp.is_right_code(account.get("otp_code"), otp.parse_time(account.get("otp_expires_at")),
+                             phone, body.code, otp.now()):
+        tries, locked_until = otp.after_wrong_try(account.get("wrong_otp_tries") or 0, otp.now())
+        users.update(user.user_id, {"wrong_otp_tries": tries,
+                                    "locked_until": locked_until.isoformat() if locked_until else None})
+        if locked_until:
+            raise fail("locked", 423, "Too many wrong tries", locked_until=locked_until.isoformat())
+        raise fail("wrong_code", 400, "Wrong or expired code.", tries_left=otp.MAX_WRONG_TRIES - tries)
+
+    old_phone = account.get("phone_number")
+    get_client().auth.admin.update_user_by_id(user.user_id, {"phone": phone, "phone_confirm": True})
+    users.update(user.user_id, {"phone_number": phone, "otp_code": None, "otp_expires_at": None,
+                                "wrong_otp_tries": 0, "locked_until": None})
+    sms_moved = False
+    subscription = sms_subscriptions.latest_for_user(user.user_id)
+    if subscription and subscription.get("is_active") and subscription.get("phone_number") == old_phone:
+        try:
+            sms_subscriptions.update(subscription["subscription_id"], {"phone_number": phone})
+            sms_moved = True
+        except Exception:  # noqa: BLE001  (e.g. the new number already gets SAKA texts for someone else)
+            log.exception("SMS alerts of %s could not move to the new number", user.user_id)
+    return {"phone_number": phone, "sms_moved": sms_moved}

@@ -10,6 +10,9 @@ Who makes and texts the 6-digit code (team decision 8 Dec 2026, docs/changes-fro
 SAKA's own rules for both:
   * 5 wrong tries lock codes for 15 minutes (counted in users.wrong_otp_tries / users.locked_until)
   * 60 seconds between codes
+The same rules (CLAUDE.md: "Same limits for every OTP and verification code") are used by the codes
+that only check a number, without logging in: a new account number (Settings > Account, UC13) and
+another number for SMS alerts (UC10). text_code() texts those; the caller keeps the hash.
 """
 
 import hashlib
@@ -169,26 +172,31 @@ def send_code(phone: str) -> None:
 
 def send_own_code(phone: str) -> None:
     """Make a code, text it through SMSGate, and keep its hash for 5 minutes."""
-    from services import sms, sms_texts  # here, because services/sms.py imports this file
-
     user = users.find_by_phone(phone)
     if user is None:
         raise OtpError("no_account", 404, "This number has no account. Please sign up.")
     current = now()
     if user.get("otp_code") and resend_wait_left(parse_time(user.get("otp_expires_at")), current) > 0:
         raise OtpError("resend_too_soon", 429, "Please wait before asking for a new code.")
-    if sms.settings().mode == sms.MOCK:
-        log.warning("Login code for %s not sent: SMS_MODE=mock. Use cloud or local, or a Supabase test number.", sms.mask(phone))
-        raise OtpError("sms_failed", 502, SMS_COULD_NOT_SEND)
-
-    code = make_code()
-    language = user.get("language")
-    row = sms.send_sms(phone, sms_texts.text(language, "loginCode", code=code), sms.LOGIN_CODE,
-                       user_id=user["user_id"], language=language)
-    if row.get("status") == sms.FAILED:
-        raise OtpError("sms_failed", 502, SMS_COULD_NOT_SEND)
+    code = text_code(phone, user.get("language"), user["user_id"])
     users.update(user["user_id"], {"otp_code": code_hash(phone, code),
                                    "otp_expires_at": (current + CODE_LIFETIME).isoformat()})
+
+
+def text_code(phone: str, language: str | None, user_id: str | None) -> str:
+    """Make a 6-digit code and text it to the number through SMSGate. Returns the code (the caller
+    keeps only its hash). Needs SMS_MODE cloud or local: in mock mode nothing could reach the phone."""
+    from services import sms, sms_texts  # here, because services/sms.py imports this file
+
+    if sms.settings().mode == sms.MOCK:
+        log.warning("Code for %s not sent: SMS_MODE=mock. Use cloud or local.", sms.mask(phone))
+        raise OtpError("sms_failed", 502, SMS_COULD_NOT_SEND)
+    code = make_code()
+    row = sms.send_sms(phone, sms_texts.text(language, "loginCode", code=code), sms.LOGIN_CODE,
+                       user_id=user_id, language=language)
+    if row.get("status") == sms.FAILED:
+        raise OtpError("sms_failed", 502, SMS_COULD_NOT_SEND)
+    return code
 
 
 def check_code(phone: str, code: str) -> dict | None:

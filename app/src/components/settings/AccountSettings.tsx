@@ -1,6 +1,6 @@
 /**
  * Settings > Account (UC13 "The User Manages Their Account"):
- *  - Change phone number: comes later (team decision 6 Dec 2026), so the row is shown but cannot be opened yet.
+ *  - Change phone number (a code to the new number, ChangePhoneSettings).
  *  - Edit profile (admins only; the Master Admin is notified).
  *  - Log out (asks first; clears the offline library and saved lists from the phone).
  *  - Delete account (asks first and explains what is deleted; past actions stay only as anonymous totals).
@@ -53,7 +53,7 @@ export function AccountSettings({ base }: { base: '/farmer/settings' | '/admin/s
     <Screen>
       <BackHeader title={t('settings.account')} />
       <RowGroup>
-        <NavRow label={t('settings.changeNumber')} detail={t('settings.comingLater')} disabled onPress={() => undefined} />
+        <NavRow label={t('settings.changeNumber')} onPress={() => router.push(`${base}/phone` as Href)} />
         {role === 'admin' ? <NavRow label={t('settings.editProfile')} onPress={() => router.push(`${base}/profile` as Href)} /> : null}
         <NavRow label={t('settings.logOut')} onPress={confirmLogOut} disabled={busy} />
         <NavRow label={t('settings.deleteAccount')} onPress={confirmDelete} disabled={busy} danger />

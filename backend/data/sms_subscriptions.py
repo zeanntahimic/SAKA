@@ -123,3 +123,10 @@ def active_count_by_location() -> dict[str, int]:
         done += len(page)
         if len(page) < 1000:
             return counts
+
+
+def update(subscription_id: int, fields: dict) -> dict:
+    return (
+        get_client().table(TABLE).update({**fields, "updated_at": _now()})
+        .eq("subscription_id", subscription_id).execute().data[0]
+    )

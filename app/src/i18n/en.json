@@ -547,7 +547,14 @@
     "profileSaved": "Profile saved.",
     "profileNote": "The SAKA team (Master Admin) is told when you change your profile.",
     "smsTest": "Test SMS",
-    "demo": "Demo mode"
+    "demo": "Demo mode",
+    "phone": {
+      "current": "Your number now: {{phone}}",
+      "newNumber": "New mobile number",
+      "hint": "We will text a code to the new number. Your account keeps the old number until you enter the code.",
+      "changed": "Your number is now {{phone}}. Use it the next time you log in.",
+      "smsMoved": "Your SMS alerts will go to the new number too."
+    }
   },
   "tour": {
     "next": "Next",
@@ -811,7 +818,9 @@
     "already_undone": "This change was already undone.",
     "cannot_undo_undo": "An undo cannot be undone.",
     "wrong_admin_status": "This admin account was already changed. The list was updated.",
-    "invite_not_unused": "Only unused invite links can be cancelled."
+    "invite_not_unused": "Only unused invite links can be cancelled.",
+    "same_number": "This is already your number.",
+    "number_taken": "This number already has an account."
   },
   "crops": {
     "searchLabel": "Search crops",
